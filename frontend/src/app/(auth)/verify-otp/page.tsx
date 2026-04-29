@@ -1,23 +1,65 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { CursorGlow } from "@/components/cursor-glow";
-import { TerminalAuth } from "@/components/terminal-auth";
+import {
+  requestPasswordReset,
+  resendVerificationCode,
+  resetPassword,
+  verifyEmailCode,
+} from "@/lib/api/endpoints/auth/auth.feature";
+import { passwordSchema } from "@/lib/api/endpoints/auth/auth.schema";
+import { ApiRequestError } from "@/lib/api/errors";
 import {
   ShieldCheck,
   ArrowRight,
   RefreshCw,
-  Terminal as TerminalIcon,
   Eye,
+  EyeOff,
+  Lock,
+  CheckCircle2,
   ChevronLeft,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 
-export default function VerifyOtpPage() {
-  const [viewMode, setViewMode] = useState<"visual" | "terminal">("visual");
+function VerifyOtpPageContent() {
+  const searchParams = useSearchParams();
+  const email = searchParams.get("email") ?? "";
+  const intent =
+    searchParams.get("intent") === "reset-password"
+      ? "reset-password"
+      : "verify-email";
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [timer, setTimer] = useState(60);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPasswords, setShowPasswords] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+
+  const isResetFlow = intent === "reset-password";
+  const code = otp.join("");
+  const backHref = isResetFlow ? "/forgot-password" : "/login";
+  const pageTitle = isResetFlow ? "Redefinir Password" : "Verificar Código";
+  const pageDescription = isResetFlow
+    ? email
+      ? `Insere o código de 6 dígitos enviado para ${email} e define uma nova password.`
+      : "Precisamos do email para concluir a redefinição da password."
+    : email
+      ? `Insere o código de 6 dígitos enviado para ${email} para activar a conta.`
+      : "Precisamos do email para concluir a verificação da conta.";
+  const submitLabel = isResetFlow ? "ATUALIZAR PASSWORD" : "VALIDAR CÓDIGO";
+  const resendLabel = isResetFlow
+    ? "Reenviar código de reset"
+    : "Reenviar código de verificação";
+  const successTitle = isResetFlow ? "Password actualizada" : "Conta verificada";
+  const successDescription = isResetFlow
+    ? "Já podes iniciar sessão com a nova password."
+    : "O teu email foi verificado. Já podes iniciar sessão.";
 
   useEffect(() => {
     if (timer > 0) {
@@ -27,19 +69,379 @@ export default function VerifyOtpPage() {
   }, [timer]);
 
   const handleOtpChange = (index: number, value: string) => {
-    if (value.length > 1) value = value[0];
-    if (!/^\d*$/.test(value)) return;
+    const digits = value.replace(/\D/g, "");
 
-    const newOtp = [...otp];
-    newOtp[index] = value;
-    setOtp(newOtp);
+    setOtp((current) => {
+      const next = [...current];
 
-    if (value && index < 5) {
+      if (!digits) {
+        next[index] = "";
+        return next;
+      }
+
+      digits
+        .slice(0, 6 - index)
+        .split("")
+        .forEach((digit, offset) => {
+          next[index + offset] = digit;
+        });
+
+      return next;
+    });
+
+    if (digits) {
+      const nextIndex = Math.min(index + digits.length, 5);
+      requestAnimationFrame(() => {
+        const nextInput = document.getElementById(`otp-${nextIndex}`);
+        nextInput?.focus();
+      });
+    }
+  };
+
+  const handleOtpKeyDown = (
+    index: number,
+    event: React.KeyboardEvent<HTMLInputElement>,
+  ) => {
+    if (event.key === "Backspace" && !otp[index] && index > 0) {
+      requestAnimationFrame(() => {
+        const previousInput = document.getElementById(`otp-${index - 1}`);
+        previousInput?.focus();
+      });
+    }
+
+    if (event.key === "ArrowLeft" && index > 0) {
+      event.preventDefault();
+      const previousInput = document.getElementById(`otp-${index - 1}`);
+      previousInput?.focus();
+    }
+
+    if (event.key === "ArrowRight" && index < 5) {
+      event.preventDefault();
       const nextInput = document.getElementById(`otp-${index + 1}`);
       nextInput?.focus();
     }
   };
 
+  const handleOtpPaste = (event: React.ClipboardEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    const digits = event.clipboardData
+      .getData("text")
+      .replace(/\D/g, "")
+      .slice(0, 6);
+
+    if (!digits) return;
+
+    const nextOtp = ["", "", "", "", "", ""];
+    digits.split("").forEach((digit, index) => {
+      nextOtp[index] = digit;
+    });
+    setOtp(nextOtp);
+
+    requestAnimationFrame(() => {
+      const nextInput = document.getElementById(
+        `otp-${Math.min(digits.length - 1, 5)}`,
+      );
+      nextInput?.focus();
+    });
+  };
+
+  const validateResetPassword = () => {
+    const passwordResult = passwordSchema.safeParse(newPassword);
+    if (!passwordResult.success) {
+      return passwordResult.error.issues[0]?.message || "Password inválida.";
+    }
+
+    if (confirmPassword !== newPassword) {
+      return "As passwords não coincidem.";
+    }
+
+    return null;
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setError(null);
+    setInfo(null);
+
+    if (!email) {
+      setError("Email em falta. Volta ao passo anterior e tenta novamente.");
+      return;
+    }
+
+    if (code.length !== 6) {
+      setError("Introduz o código completo de 6 dígitos.");
+      return;
+    }
+
+    if (isResetFlow) {
+      const passwordError = validateResetPassword();
+      if (passwordError) {
+        setError(passwordError);
+        return;
+      }
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      if (isResetFlow) {
+        const response = await resetPassword({
+          email,
+          code,
+          newPassword,
+        });
+
+        setSuccessMessage(
+          response.data.message || "Password actualizada com sucesso.",
+        );
+      } else {
+        await verifyEmailCode({
+          email,
+          code,
+        });
+
+        setSuccessMessage("Email verificado com sucesso.");
+      }
+    } catch (apiError) {
+      if (apiError instanceof ApiRequestError) {
+        setError(apiError.message);
+      } else {
+        setError("Não foi possível concluir esta operação. Tenta novamente.");
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleResend = async () => {
+    if (!email) {
+      setError("Email em falta. Volta ao passo anterior e tenta novamente.");
+      return;
+    }
+
+    setError(null);
+    setInfo(null);
+    setIsResending(true);
+
+    try {
+      const response = isResetFlow
+        ? await requestPasswordReset(email)
+        : await resendVerificationCode(email);
+
+      setTimer(60);
+      setInfo(
+        response.data.message ||
+          "Se o email existir, receberás um novo código em breve.",
+      );
+    } catch (apiError) {
+      if (apiError instanceof ApiRequestError) {
+        setError(apiError.message);
+      } else {
+        setError("Não foi possível reenviar o código. Tenta novamente.");
+      }
+    } finally {
+      setIsResending(false);
+    }
+  };
+
+  if (successMessage) {
+    return (
+      <main className="relative min-h-screen overflow-hidden scanlines flex flex-col bg-background">
+        <CursorGlow />
+
+        <div className="absolute top-6 left-6 z-20">
+          <Link
+            href="/login"
+            className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
+          >
+            <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            VOLTAR AO LOGIN
+          </Link>
+        </div>
+
+        <div className="flex-1 flex flex-col items-center justify-center px-4 relative z-10">
+          <div className="w-full max-w-md space-y-8 animate-fade-in-up text-center">
+            <div className="p-8 rounded-2xl border border-primary/20 bg-primary/5 glass space-y-4">
+              <CheckCircle2 className="h-12 w-12 text-primary mx-auto" />
+              <div className="space-y-2">
+                <h1 className="text-3xl font-bold tracking-tight text-gradient">
+                  {successTitle}
+                </h1>
+                <p className="text-sm text-muted-foreground font-mono">
+                  {successMessage}
+                </p>
+                <p className="text-xs text-muted-foreground font-mono">
+                  {successDescription}
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/login"
+              className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3"
+            >
+              IR PARA O LOGIN <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="relative min-h-screen overflow-hidden scanlines flex flex-col bg-background">
+      <CursorGlow />
+
+      <div className="absolute top-6 left-6 z-20">
+        <Link
+          href={backHref}
+          className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
+        >
+          <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+          VOLTAR
+        </Link>
+      </div>
+
+      <div className="flex-1 flex flex-col items-center justify-center px-4 relative z-10">
+        <div className="w-full max-w-md space-y-8 animate-fade-in-up">
+          <div className="text-center space-y-2">
+            <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/20 mb-4 mx-auto">
+              <ShieldCheck className="h-6 w-6 text-primary" />
+            </div>
+            <h1 className="text-3xl font-bold tracking-tight text-gradient">
+              {pageTitle}
+            </h1>
+            <p className="text-xs text-muted-foreground font-mono max-w-xs mx-auto text-center">
+              {pageDescription}
+            </p>
+          </div>
+
+          <form className="space-y-8" onSubmit={handleSubmit}>
+            {error && (
+              <div className="rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-3">
+                <p className="text-xs font-mono text-orange-200">{error}</p>
+              </div>
+            )}
+
+            {info && (
+              <div className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3">
+                <p className="text-xs font-mono text-primary">{info}</p>
+              </div>
+            )}
+
+            <div className="space-y-3">
+              <div
+                className="flex justify-between gap-2"
+                onPaste={handleOtpPaste}
+              >
+                {otp.map((digit, i) => (
+                  <input
+                    key={i}
+                    id={`otp-${i}`}
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete={i === 0 ? "one-time-code" : "off"}
+                    maxLength={1}
+                    value={digit}
+                    onChange={(e) => handleOtpChange(i, e.target.value)}
+                    onKeyDown={(e) => handleOtpKeyDown(i, e)}
+                    className="w-12 h-14 sm:w-14 sm:h-16 text-center text-xl font-bold bg-card/40 border border-border rounded-xl focus:border-primary/50 outline-none transition-all font-mono"
+                  />
+                ))}
+              </div>
+              <p className="text-[10px] text-center font-mono text-muted-foreground">
+                Cola o código completo ou preenche os 6 dígitos manualmente.
+              </p>
+            </div>
+
+            {isResetFlow && (
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
+                    Nova Password
+                  </label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <input
+                      type={showPasswords ? "text" : "password"}
+                      value={newPassword}
+                      onChange={(event) => setNewPassword(event.target.value)}
+                      placeholder="NewPass@1234"
+                      className="w-full bg-card/40 border border-border rounded-xl py-4 pl-10 pr-12 outline-none focus:border-primary/50 transition-all font-mono text-sm"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPasswords((current) => !current)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 h-6 w-6 flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {showPasswords ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
+                    Confirmar Password
+                  </label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <input
+                      type={showPasswords ? "text" : "password"}
+                      value={confirmPassword}
+                      onChange={(event) => setConfirmPassword(event.target.value)}
+                      placeholder="Repete a nova password"
+                      className="w-full bg-card/40 border border-border rounded-xl py-4 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
+                    />
+                  </div>
+                </div>
+
+                <p className="text-[10px] font-mono text-muted-foreground">
+                  A password deve ter pelo menos 8 caracteres, 1 maiúscula, 1
+                  número e 1 caracter especial.
+                </p>
+              </div>
+            )}
+
+            <div className="space-y-4">
+              <button
+                type="submit"
+                disabled={isSubmitting || !email}
+                className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3 disabled:opacity-60"
+              >
+                {isSubmitting ? "A VALIDAR..." : submitLabel}{" "}
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              <div className="text-center space-y-2">
+                {timer > 0 ? (
+                  <p className="text-[10px] font-mono text-muted-foreground">
+                    Reenviar em <span className="text-primary">{timer}s</span>
+                  </p>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={isResending || !email}
+                    onClick={handleResend}
+                    className="text-[10px] font-mono text-primary hover:underline flex items-center gap-2 mx-auto disabled:opacity-60"
+                  >
+                    <RefreshCw className="h-3 w-3" />
+                    {isResending ? "A reenviar..." : resendLabel}
+                  </button>
+                )}
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+function VerifyOtpLoading() {
   return (
     <main className="relative min-h-screen overflow-hidden scanlines flex flex-col bg-background">
       <CursorGlow />
@@ -55,86 +457,26 @@ export default function VerifyOtpPage() {
       </div>
 
       <div className="flex-1 flex flex-col items-center justify-center px-4 relative z-10">
-        <div className="w-full max-w-md space-y-8 animate-fade-in-up">
-          <div className="text-center space-y-2">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/20 mb-4 mx-auto">
-              <ShieldCheck className="h-6 w-6 text-primary" />
-            </div>
-            <h1 className="text-3xl font-bold tracking-tight text-gradient">
-              Verificar Código
-            </h1>
-            <p className="text-xs text-muted-foreground font-mono max-w-xs mx-auto text-center">
-              Inserir o código de 6 dígitos enviado para o seu dispositivo.
-            </p>
+        <div className="w-full max-w-md space-y-4 text-center animate-fade-in-up">
+          <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/20 mx-auto">
+            <ShieldCheck className="h-6 w-6 text-primary" />
           </div>
-
-          <div className="flex justify-center gap-4">
-            <button
-              onClick={() => setViewMode("visual")}
-              className={cn(
-                "px-4 py-2 rounded-lg border font-mono text-[10px] uppercase transition-all",
-                viewMode === "visual"
-                  ? "border-primary bg-primary/10 text-primary"
-                  : "border-border bg-card/40 text-muted-foreground",
-              )}
-            >
-              <Eye className="h-3 w-3 inline mr-2" /> Visual
-            </button>
-            <button
-              onClick={() => setViewMode("terminal")}
-              className={cn(
-                "px-4 py-2 rounded-lg border font-mono text-[10px] uppercase transition-all",
-                viewMode === "terminal"
-                  ? "border-primary bg-primary/10 text-primary"
-                  : "border-border bg-card/40 text-muted-foreground",
-              )}
-            >
-              <TerminalIcon className="h-3 w-3 inline mr-2" /> Terminal
-            </button>
-          </div>
-
-          {viewMode === "visual" ? (
-            <div className="space-y-8">
-              <div className="flex justify-between gap-2">
-                {otp.map((digit, i) => (
-                  <input
-                    key={i}
-                    id={`otp-${i}`}
-                    type="text"
-                    maxLength={1}
-                    value={digit}
-                    onChange={(e) => handleOtpChange(i, e.target.value)}
-                    className="w-12 h-14 sm:w-14 sm:h-16 text-center text-xl font-bold bg-card/40 border border-border rounded-xl focus:border-primary/50 outline-none transition-all font-mono"
-                  />
-                ))}
-              </div>
-
-              <div className="space-y-4">
-                <button
-                  onClick={() => (window.location.href = "/")}
-                  className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3"
-                >
-                  AUTENTICAR <ArrowRight className="h-4 w-4" />
-                </button>
-
-                <div className="text-center">
-                  {timer > 0 ? (
-                    <p className="text-[10px] font-mono text-muted-foreground">
-                      Reenviar em <span className="text-primary">{timer}s</span>
-                    </p>
-                  ) : (
-                    <button className="text-[10px] font-mono text-primary hover:underline flex items-center gap-2 mx-auto">
-                      <RefreshCw className="h-3 w-3" /> Reenviar código
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          ) : (
-            <TerminalAuth mode="verify-otp" onSwitchMode={setViewMode} />
-          )}
+          <h1 className="text-3xl font-bold tracking-tight text-gradient">
+            Verificar Codigo
+          </h1>
+          <p className="text-xs text-muted-foreground font-mono">
+            Carregando verificacao...
+          </p>
         </div>
       </div>
     </main>
+  );
+}
+
+export default function VerifyOtpPage() {
+  return (
+    <Suspense fallback={<VerifyOtpLoading />}>
+      <VerifyOtpPageContent />
+    </Suspense>
   );
 }

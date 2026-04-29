@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Terminal } from "lucide-react";
 import { signIn } from "next-auth/react";
+import { useRegister } from "@/features/auth/hooks/use-register";
+import { ApiClientError } from "@/features/apiClient";
 
 interface TerminalAuthProps {
   mode: "login" | "register" | "forgot-password" | "verify-otp" | "activate";
@@ -33,6 +35,7 @@ export function TerminalAuth({ mode, onSwitchMode }: TerminalAuthProps) {
     password: "",
     username: "",
   });
+  const registerMutation = useRegister();
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -77,9 +80,44 @@ export function TerminalAuth({ mode, onSwitchMode }: TerminalAuthProps) {
 
     if (terminalState === "WAITING_PASSWORD") {
       addLine("Password: ••••••••");
-      addLine("Authenticating...");
       setIsProcessing(true);
 
+      if (mode === "register") {
+        addLine("Registering...");
+        try {
+          const response = await registerMutation.mutateAsync({
+            name: sessionData.username,
+            email: sessionData.email,
+            password: rawInput,
+          });
+          addLine(
+            `SUCCESS: ${
+              response?.data?.message ||
+              "Conta criada. Verifica o teu email para activar a conta."
+            }`,
+          );
+          setTerminalState("IDLE");
+          setTimeout(
+            () =>
+              router.push(
+                `/verify-otp?email=${encodeURIComponent(sessionData.email)}`,
+              ),
+            800,
+          );
+        } catch (error) {
+          if (error instanceof ApiClientError) {
+            addLine(`ERRO: ${error.getMessage()}`);
+          } else {
+            addLine("ERRO: Falha na conexao com o servidor.");
+          }
+          setTerminalState("IDLE");
+        } finally {
+          setIsProcessing(false);
+        }
+        return;
+      }
+
+      addLine("Authenticating...");
       try {
         const result = await signIn("credentials", {
           email: sessionData.email,
@@ -95,7 +133,7 @@ export function TerminalAuth({ mode, onSwitchMode }: TerminalAuthProps) {
           setTimeout(() => router.push("/"), 1000);
         }
       } catch {
-        addLine(`ERRO: Falha na conexão com o servidor.`);
+        addLine("ERRO: Falha na conexao com o servidor.");
         setTerminalState("IDLE");
       }
       setIsProcessing(false);

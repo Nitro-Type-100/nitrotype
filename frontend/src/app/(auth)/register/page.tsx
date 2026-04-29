@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { CursorGlow } from "@/components/cursor-glow";
 import { TerminalAuth } from "@/components/terminal-auth";
 import {
@@ -17,10 +18,52 @@ import {
   ChevronLeft,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  registerInputSchema,
+  type RegisterInput,
+} from "@/features/auth/inputs/register.input";
+import { useRegister } from "@/features/auth/hooks/use-register";
+import { ApiClientError } from "@/features/apiClient";
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [viewMode, setViewMode] = useState<"visual" | "terminal">("visual");
   const [showPassword, setShowPassword] = useState(false);
+  const [apiError, setApiError] = useState<string | null>(null);
+  const [apiMessage, setApiMessage] = useState<string | null>(null);
+  const registerMutation = useRegister();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<RegisterInput>({
+    resolver: zodResolver(registerInputSchema),
+  });
+
+  const onSubmit = async (data: RegisterInput) => {
+    setApiError(null);
+    setApiMessage(null);
+
+    try {
+      const response = await registerMutation.mutateAsync(data);
+      setApiMessage(
+        response?.data?.message ||
+          "Conta criada. Verifica o teu email para activar a conta.",
+      );
+      router.push(
+        `/verify-otp?intent=verify-email&email=${encodeURIComponent(data.email)}`,
+      );
+      router.refresh();
+    } catch (error) {
+      if (error instanceof ApiClientError) {
+        setApiError(error.getMessage());
+        return;
+      }
+      setApiError("Falha na conexao. Tenta novamente.");
+    }
+  };
 
   return (
     <main className="relative min-h-screen overflow-hidden scanlines flex flex-col bg-background">
@@ -74,7 +117,7 @@ export default function RegisterPage() {
 
           {viewMode === "visual" ? (
             <div className="space-y-6">
-              <form className="space-y-4">
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="space-y-2">
                   <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
                     Nome
@@ -84,9 +127,13 @@ export default function RegisterPage() {
                     <input
                       type="text"
                       placeholder="Coder Smith"
+                      {...register("name")}
                       className="w-full bg-card/40 border border-border rounded-xl py-3 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
                     />
                   </div>
+                  {errors.name && (
+                    <p className="text-red-500 text-xs">{errors.name.message}</p>
+                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -98,9 +145,13 @@ export default function RegisterPage() {
                     <input
                       type="email"
                       placeholder="coder@nhc.io"
+                      {...register("email")}
                       className="w-full bg-card/40 border border-border rounded-xl py-3 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
                     />
                   </div>
+                  {errors.email && (
+                    <p className="text-red-500 text-xs">{errors.email.message}</p>
+                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -112,6 +163,7 @@ export default function RegisterPage() {
                     <input
                       type={showPassword ? "text" : "password"}
                       placeholder="••••••••"
+                      {...register("password")}
                       className="w-full bg-card/40 border border-border rounded-xl py-3 pl-10 pr-12 outline-none focus:border-primary/50 transition-all font-mono text-sm"
                     />
                     <button
@@ -126,15 +178,32 @@ export default function RegisterPage() {
                       )}
                     </button>
                   </div>
+                  {errors.password && (
+                    <p className="text-red-500 text-xs">
+                      {errors.password.message}
+                    </p>
+                  )}
                 </div>
 
                 <button
-                  type="button"
-                  onClick={() => (window.location.href = "/verify-otp")}
-                  className="w-full rounded-xl bg-primary py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all shadow-lg shadow-primary/20"
+                  type="submit"
+                  disabled={isSubmitting || registerMutation.isPending}
+                  className="w-full rounded-xl bg-primary py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all shadow-lg shadow-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  Registar & Validar
+                  {isSubmitting || registerMutation.isPending
+                    ? "A processar..."
+                    : "Registar & Validar"}
                 </button>
+                {apiError && (
+                  <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs font-mono text-red-400">
+                    {apiError}
+                  </div>
+                )}
+                {apiMessage && (
+                  <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-xs font-mono text-emerald-400">
+                    {apiMessage}
+                  </div>
+                )}
               </form>
 
               <div className="relative">

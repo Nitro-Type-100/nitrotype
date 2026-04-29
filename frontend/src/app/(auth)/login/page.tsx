@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CursorGlow } from "@/components/cursor-glow";
 import { signIn } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { FcGoogle } from "react-icons/fc";
 import {
   Github,
@@ -23,11 +24,14 @@ import { signInSchema } from "@/lib/api/endpoints/auth/auth.schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "@/lib/i18n";
+import { AUTH_ERROR_CODES } from "@/lib/auth/credentials-errors";
 
 export default function LoginPage() {
+  const router = useRouter();
   const { t, locale, setLocale } = useTranslation();
   const [viewMode, setViewMode] = useState<"visual" | "terminal">("visual");
   const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const {
     register,
@@ -38,15 +42,37 @@ export default function LoginPage() {
   });
 
   const onSubmit = async (data: SignInInput) => {
+    setAuthError(null);
+
     try {
-      await signIn("credentials", {
+      const result = await signIn("credentials", {
         email: data.email,
         password: data.password,
-        redirect: true,
-        callbackUrl: "/dashboard",
+        redirect: false,
+        redirectTo: "/dashboard",
       });
-    } catch (error) {
-      console.log(error);
+
+      if (result?.error) {
+        if (result.code === AUTH_ERROR_CODES.EMAIL_NOT_VERIFIED) {
+          router.push(
+            `/verify-otp?intent=verify-email&email=${encodeURIComponent(data.email)}`,
+          );
+          return;
+        }
+
+        if (result.code === AUTH_ERROR_CODES.INVALID_CREDENTIALS) {
+          setAuthError("Credenciais inválidas.");
+          return;
+        }
+
+        setAuthError("Falha ao iniciar sessão. Tenta novamente.");
+        return;
+      }
+
+      router.push(result?.url ?? "/dashboard");
+      router.refresh();
+    } catch {
+      setAuthError("Falha ao iniciar sessão. Tenta novamente.");
     }
   };
   return (
@@ -138,6 +164,14 @@ export default function LoginPage() {
 
             <div className="space-y-6">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                {authError && (
+                  <div className="rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-3">
+                    <p className="text-xs font-mono text-orange-200">
+                      {authError}
+                    </p>
+                  </div>
+                )}
+
                 <div className="space-y-2">
                   <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
                     {t("auth.email")}

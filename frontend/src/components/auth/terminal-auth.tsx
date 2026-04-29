@@ -11,6 +11,9 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
+import { useRegister } from "@/features/auth/hooks/use-register";
+import { ApiClientError } from "@/features/apiClient";
+import { AUTH_ERROR_CODES } from "@/lib/auth/credentials-errors";
 
 const labelsByLocale = {
   pt: {
@@ -35,8 +38,13 @@ const labelsByLocale = {
     authFailed: (err: string) => `Autenticação falhou: ${err}`,
     authSuccess: "Autenticação bem-sucedida! A carregar perfil...",
     systemError: (err: string) => `Erro de sistema durante auth: ${err}`,
+    invalidCredentials: "Credenciais inválidas.",
+    emailNotVerified:
+      "Email não verificado. Verifica o teu email para continuar.",
     registrationNotImplemented:
       "Processo de registo ainda não implementado no CLI. Use o modo tradicional.",
+    registrationSuccess:
+      "Conta criada. Verifica o teu email para activar a conta.",
     processing: "A processar pedido...",
     usr: "UTIL: ANÓNIMO",
     host: "HOST: AUTH-42NHC",
@@ -66,8 +74,12 @@ const labelsByLocale = {
     authFailed: (err: string) => `Authentication failed: ${err}`,
     authSuccess: "Authentication successful! Loading profile...",
     systemError: (err: string) => `System error during auth: ${err}`,
+    invalidCredentials: "Invalid credentials.",
+    emailNotVerified: "Email not verified. Check your email to continue.",
     registrationNotImplemented:
       "Registration process not implemented in CLI yet. Use Traditional mode.",
+    registrationSuccess:
+      "Account created. Check your email to activate the account.",
     processing: "Processing request...",
     usr: "USR: ANONYMOUS",
     host: "HOST: AUTH-42NHC",
@@ -97,8 +109,13 @@ const labelsByLocale = {
     authFailed: (err: string) => `Échec d'authentification : ${err}`,
     authSuccess: "Authentification réussie ! Chargement du profil...",
     systemError: (err: string) => `Erreur système pendant l'auth : ${err}`,
+    invalidCredentials: "Identifiants invalides.",
+    emailNotVerified:
+      "Email non verifie. Verifiez votre email pour continuer.",
     registrationNotImplemented:
       "L'inscription n'est pas encore disponible dans le CLI. Utilisez le mode classique.",
+    registrationSuccess:
+      "Compte cree. Verifiez votre email pour activer le compte.",
     processing: "Traitement de la requête...",
     usr: "USR : ANONYME",
     host: "HÔTE : AUTH-42NHC",
@@ -128,6 +145,7 @@ export function TerminalAuth2() {
   const router = useRouter();
   const { locale } = useTranslation();
   const labels = labelsByLocale[locale];
+  const registerMutation = useRegister();
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [inputValue, setInputValue] = useState("");
   const [step, setStep] = useState<Step>("COMMAND");
@@ -147,6 +165,18 @@ export function TerminalAuth2() {
       },
     ]);
   }, []);
+
+  const getLoginErrorMessage = (code?: string, fallback?: string) => {
+    if (code === AUTH_ERROR_CODES.EMAIL_NOT_VERIFIED) {
+      return labels.emailNotVerified;
+    }
+
+    if (code === AUTH_ERROR_CODES.INVALID_CREDENTIALS) {
+      return labels.invalidCredentials;
+    }
+
+    return fallback ? labels.authFailed(fallback) : labels.authFailed("unknown");
+  };
 
   // Initial Boot Sequence
   useEffect(() => {
@@ -254,7 +284,7 @@ export function TerminalAuth2() {
       });
 
       if (result?.error) {
-        addLog(labels.authFailed(result.error), "error");
+        addLog(getLoginErrorMessage(result.code, result.error), "error");
         setStep("COMMAND");
       } else {
         addLog(labels.authSuccess, "success");
@@ -265,6 +295,29 @@ export function TerminalAuth2() {
       }
     } catch (err) {
       addLog(labels.systemError(String(err)), "error");
+      setStep("COMMAND");
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleRegister = async (data: { name: string; email: string; password: string }) => {
+    setIsProcessing(true);
+    addLog(labels.processing, "system");
+    try {
+      const response = await registerMutation.mutateAsync(data);
+      const message = response?.data?.message || labels.registrationSuccess;
+      addLog(message, "success");
+      setTimeout(() => {
+        router.push(`/verify-otp?email=${encodeURIComponent(data.email)}`);
+        router.refresh();
+      }, 800);
+    } catch (error) {
+      if (error instanceof ApiClientError) {
+        addLog(error.getMessage(), "error");
+      } else {
+        addLog(labels.systemError(String(error)), "error");
+      }
       setStep("COMMAND");
     } finally {
       setIsProcessing(false);
@@ -297,9 +350,11 @@ export function TerminalAuth2() {
       setStep("REGISTER_PWD");
       addLog(labels.enterPassword, "output");
     } else if (step === "REGISTER_PWD") {
-      // Logic for registration can go here
-      addLog(labels.registrationNotImplemented, "error");
-      setStep("COMMAND");
+      handleRegister({
+        name: tempData.name,
+        email: tempData.email,
+        password: val,
+      });
     }
   };
 

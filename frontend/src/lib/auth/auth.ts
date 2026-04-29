@@ -9,6 +9,11 @@ import {
   signInProvider,
 } from "../api/endpoints/auth/auth.feature";
 import { forwardCookiesToBrowser } from "../api/helpers/forward-cookies.helper";
+import { ApiRequestError } from "../api/errors";
+import {
+  EmailNotVerifiedError,
+  InvalidCredentialsError,
+} from "./credentials-errors";
 
 const PROVIDER_MAP = {
   google: "google",
@@ -80,7 +85,17 @@ export const {
 
           return null;
         } catch (error) {
-          return null;
+          if (error instanceof ApiRequestError) {
+            if (error.status === 403) {
+              throw new EmailNotVerifiedError();
+            }
+
+            if (error.status === 401) {
+              throw new InvalidCredentialsError();
+            }
+          }
+
+          throw error;
         }
       },
     }),
