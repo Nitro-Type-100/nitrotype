@@ -1,16 +1,17 @@
 import { ApiEnvelope } from "../../api";
 import { UserRole, UserStatus } from "../user/user.type";
 
+export interface AuthUser {
+  id: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  status: UserStatus;
+  avatarUrl?: string;
+}
+
 interface AuthData {
-  user: {
-    id: string;
-    name: string;
-    email: string;
-    role: UserRole;
-    status: UserStatus;
-    avatarUrl?: string; // Mantendo plano para compatibilidade com NextAuth
-  };
-  accessToken: string;
+  user: AuthUser;
 }
 
 export type AuthResponse = ApiEnvelope<AuthData>;
