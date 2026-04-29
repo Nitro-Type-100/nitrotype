@@ -1,0 +1,52 @@
+[
+  {
+    "id": "anime-ext-001",
+    "text": "t_ninja\t*summon_naruto(t_scroll *scroll)\n{\n\tif (!scroll->chakra)\n\t\treturn (NULL);\n\treturn (create_jutsu(\"Rasengan\"));\n}",
+    "wordCount": 12
+  },
+  {
+    "id": "anime-ext-002",
+    "text": "typedef struct\ts_goku\n{\n\tint\t\t\tlevel;\n\tunsigned long\tpower;\n\tchar\t\t\tssj_color[16];\n\tbool\t\t\tmastered;\n}\tt_saiyan;",
+    "wordCount": 13
+  },
+  {
+    "id": "anime-ext-003",
+    "text": "void\tactivate_devil_fruit(t_pirate *luffy)\n{\n\tif (luffy->fruit_type == PARAMECIA)\n\t\tluffy->is_rubber = true;\n\tluffy->cannot_swim = true;\n}",
+    "wordCount": 18
+  },
+  {
+    "id": "anime-ext-004",
+    "text": "typedef struct\ts_shinigami\n{\n\tbool\tdeath_note;\n\tbool\teyes;\n\tint\t\tlifespan;\n\tchar\t*owner;\n}\tt_shinigami;",
+    "wordCount": 13
+  },
+  {
+    "id": "anime-ext-005",
+    "text": "t_hollow\t*hollow_resurrection(t_ichigo *ichigo)\n{\n\tichigo->form = VASTO_LORDE;\n\treturn (merge_powers(ichigo));\n}",
+    "wordCount": 11
+  },
+  {
+    "id": "anime-ext-006",
+    "text": "t_titan\t*titan_shift(t_eldian *hero)\n{\n\tif (hero->willpower < 100)\n\t\treturn (NULL);\n\treturn (transform(hero->coordinates));\n}",
+    "wordCount": 16
+  },
+  {
+    "id": "anime-ext-007",
+    "text": "typedef struct\ts_breath\n{\n\tchar\t*form;\n\tchar\t*technique;\n\tint\t\tpower_multiplier;\n\tbool\tsun_comp;\n}\tt_breath;",
+    "wordCount": 14
+  },
+  {
+    "id": "anime-ext-008",
+    "text": "typedef enum\te_nen\n{\n\tENHANCER,\n\tEMITTER,\n\tTRANSMUTER,\n\tCONJURER,\n\tMANIPULATOR,\n\tSPECIALIST\n}\tt_nen;",
+    "wordCount": 10
+  },
+  {
+    "id": "anime-ext-009",
+    "text": "void\tautomail_upgrade(t_alchemist *edward)\n{\n\tint\ti = 0;\n\n\twhile (i < 4)\n\t{\n\t\tedward->limbs[i++].material = TITANIUM;\n\t}\n}",
+    "wordCount": 16
+  },
+  {
+    "id": "anime-ext-010",
+    "text": "void\tadd_pirate_member(t_crew *crew, t_pirate *member)\n{\n\tif (crew->count < MAX_MEMBERS)\n\t\tcrew->members[crew->count++] = member;\n}",
+    "wordCount": 16
+  }
+]
