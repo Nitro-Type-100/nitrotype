@@ -1,13 +1,11 @@
-'use client";';
-import { use, useEffect } from "react";
+"use client";
+import { useEffect } from "react";
 import { io, Socket } from "socket.io-client";
 import { useQueryClient } from "@tanstack/react-query";
 import { useUser } from "@/hooks/use-user";
 import { notificationKeys } from "./use-notifications";
 import { Notification, NotificationType } from "../type";
-
-const SOCKET_URL =
-  process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:5000";
+import { getSocketConfig } from "@/features/config";
 
 let socket: Socket | null = null;
 
@@ -19,7 +17,9 @@ export function useNotificationSocket() {
     if (!user?.id) return;
 
     if (!socket || !socket.connected) {
-      socket = io(`${SOCKET_URL}/notifications`, {
+      const { origin, path } = getSocketConfig();
+      socket = io(`${origin}/notifications`, {
+        path,
         auth: { userId: user.id },
         transports: ["websocket"],
       });

@@ -23,6 +23,7 @@ import {
 } from "@common/decorators/current-user.decorator";
 import { CommunityService } from "../../app/services/community.service";
 import { SendDMInput } from "../inputs/send-dm.input";
+import { OpenOrCreateDMInput } from "../inputs/open-or-create-dm.input";
 
 @ApiTags("Community — Direct Messages")
 @ApiBearerAuth()
@@ -45,16 +46,46 @@ export class DMsController {
   @Post("dms")
   @ApiOperation({ summary: "Criar ou abrir conversa DM" })
   @ApiResponse({ status: 201, description: "Conversa criada/aberta" })
+  @ApiResponse({ status: 400, description: "Dados inválidos" })
+  @ApiResponse({ status: 403, description: "Não podes abrir DM contigo mesmo" })
   @ApiResponse({ status: 404, description: "Utilizador não encontrado" })
   async createOrOpenDM(
-    @Body() input: { participantId: string },
+    @Body() input: OpenOrCreateDMInput,
     @CurrentUser() user: AuthUser,
   ) {
-    this.logger.log(`[POST] /community/dms — user: ${user.sub}`);
-    const conversations = await this.communityService.getDMConversations(
-      user.sub,
+    this.logger.log(
+      `[POST] /community/dms — user: ${user.sub}, participant: ${input.participantId}`,
     );
-    return conversations;
+    // Abre ou cria uma conversa DM com o participante
+    return this.communityService.openOrCreateDM(user.sub, input.participantId);
+  }
+
+  @Post("dms/get-id/:participantId")
+  @ApiOperation({
+    summary: "Obter ID da conversa DM com um participante",
+    description:
+      "Retorna o ID da conversa DM existente ou cria uma nova e retorna seu ID",
+  })
+  @ApiParam({ name: "participantId", description: "ID do participante" })
+  @ApiResponse({
+    status: 200,
+    description: "ID da conversa DM",
+    schema: { example: { dmId: "conversation-id-123" } },
+  })
+  @ApiResponse({ status: 403, description: "Não podes abrir DM contigo mesmo" })
+  @ApiResponse({ status: 404, description: "Participante não encontrado" })
+  async getDMId(
+    @Param("participantId") participantId: string,
+    @CurrentUser() user: AuthUser,
+  ) {
+    this.logger.log(
+      `[POST] /community/dms/get-id/${participantId} — user: ${user.sub}`,
+    );
+    const dm = await this.communityService.openOrCreateDM(
+      user.sub,
+      participantId,
+    );
+    return { dmId: dm.id };
   }
 
   @Get("dms/:dmId/messages")
@@ -73,20 +104,30 @@ export class DMsController {
     return this.communityService.getDMMessages(dmId, user.sub, limit);
   }
 
-  @Post("dms/:dmId/messages")
+  @Post("dms/:participantId/messages")
   @ApiOperation({ summary: "Enviar mensagem numa conversa DM" })
-  @ApiParam({ name: "dmId", description: "ID da conversa" })
+  @ApiParam({ name: "participantId", description: "ID do participante" })
   @ApiResponse({ status: 201, description: "Mensagem enviada" })
+  @ApiResponse({ status: 400, description: "Dados inválidos" })
   @ApiResponse({ status: 403, description: "Sem acesso a esta conversa" })
+  @ApiResponse({ status: 404, description: "Participante não encontrado" })
   async sendDMMessage(
-    @Param("dmId") dmId: string,
+    @Param("participantId") participantId: string,
     @Body() input: SendDMInput,
     @CurrentUser() user: AuthUser,
   ) {
     this.logger.log(
-      `[POST] /community/dms/${dmId}/messages — user: ${user.sub}`,
+      `[POST] /community/dms/${participantId}/messages — user: ${user.sub}`,
     );
-    return this.communityService.sendDM(input, user.sub);
+    // Abre ou cria DM e envia a mensagem
+    const dm = await this.communityService.openOrCreateDM(
+      user.sub,
+      participantId,
+    );
+    return this.communityService.sendDM(
+      { ...input, toUserId: participantId },
+      user.sub,
+    );
   }
 
   // ─── PRESENCE ────────────────────────────────────────────────────────

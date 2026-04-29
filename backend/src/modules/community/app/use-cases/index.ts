@@ -23,6 +23,7 @@ export { RemoveReactionUseCase } from "./remove-reaction.use-case";
 export { SendDMUseCase } from "./send-dm.use-case";
 export { GetDMConversationsUseCase } from "./get-dm-conversations.use-case";
 export { GetDMMessagesUseCase } from "./get-dm-messages.use-case";
+export { OpenOrCreateDMUseCase } from "./open-or-create-dm.use-case";
 
 // Invites
 export { InviteToChannelUseCase } from "./invite-to-channel.use-case";

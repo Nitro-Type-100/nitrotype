@@ -7,7 +7,7 @@ import {
   EventStatus,
   TypingEvent,
 } from "@/features/events/types";
-import { API_URL } from "@/features/config";
+import { getSocketConfig } from "@/features/config";
 
 // ─── Socket Payload Types ─────────────────────────────────────────────────────
 // Estes tipos descrevem os payloads vindos do WebSocket.
@@ -103,7 +103,9 @@ export function useEventSocket({
   // ─── Lifecycle ──────────────────────────────────────────────────────────────
 
   useEffect(() => {
-    const socket = io(`${API_URL}/events`, {
+    const { origin, path } = getSocketConfig();
+    const socket = io(`${origin}/events`, {
+      path,
       transports: ["websocket"],
       autoConnect: true,
       withCredentials: true,
@@ -113,6 +115,7 @@ export function useEventSocket({
 
     socket.on("connect", () => {
       patch({ connected: true });
+      console.log("[WS] connect");
       if (autoJoin) socket.emit("event:join", { eventId });
     });
 

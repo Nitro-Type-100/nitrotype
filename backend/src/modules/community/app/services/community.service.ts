@@ -27,6 +27,7 @@ import {
   SendDMUseCase,
   GetDMConversationsUseCase,
   GetDMMessagesUseCase,
+  OpenOrCreateDMUseCase,
   InviteToChannelUseCase,
   AcceptInviteUseCase,
   GetMyInvitesUseCase,
@@ -75,6 +76,7 @@ export class CommunityService {
     private readonly sendDMUseCase: SendDMUseCase,
     private readonly getDMConversationsUseCase: GetDMConversationsUseCase,
     private readonly getDMMessagesUseCase: GetDMMessagesUseCase,
+    private readonly openOrCreateDMUseCase: OpenOrCreateDMUseCase,
 
     // Invites
     private readonly inviteToChannelUseCase: InviteToChannelUseCase,
@@ -171,6 +173,10 @@ export class CommunityService {
 
   async getDMMessages(dmId: string, userId: string, limit = 50) {
     return this.getDMMessagesUseCase.execute(dmId, userId, limit);
+  }
+
+  async openOrCreateDM(userId: string, participantId: string) {
+    return this.openOrCreateDMUseCase.execute(userId, participantId);
   }
 
   // ─── CONVITES ────────────────────────────────────────────────────────

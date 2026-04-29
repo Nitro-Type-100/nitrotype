@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { io, type Socket } from "socket.io-client";
 import { API_URL } from "@/lib/api/config";
+import { getSocketConfig } from "@/features/config";
 import type {
   DMConversation,
   Message,
@@ -66,7 +67,7 @@ interface UseCommunitySocketOptions {
   handlers?: CommunitySocketHandlers;
 }
 
-const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || API_URL;
+
 
 function resolveSocketErrorMessage(payload: unknown): string | null {
   if (payload instanceof Error) return payload.message;
@@ -98,9 +99,11 @@ export function useCommunitySocket({
   }, [handlers]);
 
   useEffect(() => {
-    if (!enabled || !userId || !SOCKET_URL) return;
+    if (!enabled || !userId) return;
 
-    const socket = io(`${SOCKET_URL}/community`, {
+    const { origin, path } = getSocketConfig();
+    const socket = io(`${origin}/community`, {
+      path,
       auth: { userId },
       transports: ["websocket"],
       withCredentials: true,

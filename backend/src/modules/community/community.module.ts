@@ -18,6 +18,7 @@ import { MembersController } from "./presentation/controllers/members.controller
 import { DMsController } from "./presentation/controllers/dms.controller";
 import { InvitesController } from "./presentation/controllers/invites.controller";
 import { OnCommunityListener } from "./infra/listeners/on-community.listener";
+import { CommunityGateway } from "./infra/gateways/community.gateway";
 import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
 import { EventBusAdapter } from "@shared/adapters/event-bus/event-bus.adapter";
 import { UserModule } from "@modules/user/user.module";
@@ -38,6 +39,7 @@ import {
   SendDMUseCase,
   GetDMConversationsUseCase,
   GetDMMessagesUseCase,
+  OpenOrCreateDMUseCase,
   InviteToChannelUseCase,
   AcceptInviteUseCase,
   GetMyInvitesUseCase,
@@ -103,6 +105,7 @@ import { AddMemberPublicChannelUseCase } from "./app/use-cases/add-member-public
     SendDMUseCase,
     GetDMConversationsUseCase,
     GetDMMessagesUseCase,
+    OpenOrCreateDMUseCase,
 
     // Use Cases - Invites
     InviteToChannelUseCase,
@@ -115,6 +118,9 @@ import { AddMemberPublicChannelUseCase } from "./app/use-cases/add-member-public
 
     // Service
     CommunityService,
+
+    // Gateways
+    CommunityGateway,
 
     // Listeners
     OnCommunityListener,

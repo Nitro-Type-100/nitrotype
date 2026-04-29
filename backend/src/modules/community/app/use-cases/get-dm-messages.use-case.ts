@@ -6,6 +6,7 @@ import {
 } from "@nestjs/common";
 import { DMConversationRepository } from "../../domain/repository/dm-conversation.repo";
 import { MessageRepository } from "../../domain/repository/message.repo";
+import { UserRepository } from "@modules/user/domain/repository/user.repo";
 
 @Injectable()
 export class GetDMMessagesUseCase {
@@ -14,6 +15,7 @@ export class GetDMMessagesUseCase {
   constructor(
     private readonly dmRepo: DMConversationRepository,
     private readonly messageRepo: MessageRepository,
+    private readonly userRepo: UserRepository,
   ) {}
 
   async execute(dmId: string, userId: string, limit = 50) {
@@ -27,6 +29,20 @@ export class GetDMMessagesUseCase {
     }
 
     const messages = await this.messageRepo.findByDMId(dmId, limit);
-    return messages.map((m) => m.publicData());
+    
+    // Obter nome do outro participante
+    const otherParticipantId = dm.getOtherParticipant(userId);
+    const participant = otherParticipantId
+      ? await this.userRepo.findById(otherParticipantId)
+      : null;
+
+    return {
+      conversation: {
+        id: dm.id,
+        participantId: otherParticipantId,
+        participantName: participant?.name || "Utilizador desconhecido",
+      },
+      messages: messages.map((m) => m.publicData()),
+    };
   }
 }
