@@ -1,0 +1,190 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { CursorGlow } from "@/components/cursor-glow";
+import { TerminalAuth } from "@/components/terminal-auth";
+import {
+  User,
+  Mail,
+  Lock,
+  Chrome,
+  Github,
+  Terminal as TerminalIcon,
+  Eye,
+  EyeOff,
+  ShieldCheck,
+  ChevronLeft,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+
+export default function RegisterPage() {
+  const [viewMode, setViewMode] = useState<"visual" | "terminal">("visual");
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <main className="relative min-h-screen overflow-hidden scanlines flex flex-col bg-background">
+      <CursorGlow />
+
+      <div className="absolute top-6 left-6 z-20">
+        <Link
+          href="/"
+          className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
+        >
+          <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+          VOLTAR AO DASHBOARD
+        </Link>
+      </div>
+
+      <div className="flex-1 flex flex-col items-center justify-center px-4 relative z-10">
+        <div className="w-full max-w-md space-y-8 animate-fade-in-up">
+          <div className="text-center space-y-2">
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-gradient">
+              Criar Código
+            </h1>
+            <p className="text-sm text-muted-foreground font-mono">
+              Inicia o teu percurso no 42 NHC
+            </p>
+          </div>
+
+          <div className="flex justify-center gap-4 mb-8">
+            <button
+              onClick={() => setViewMode("visual")}
+              className={cn(
+                "flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-[10px] uppercase transition-all",
+                viewMode === "visual"
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-border bg-card/40 text-muted-foreground",
+              )}
+            >
+              <Eye className="h-3 w-3" /> Visual
+            </button>
+            <button
+              onClick={() => setViewMode("terminal")}
+              className={cn(
+                "flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-[10px] uppercase transition-all",
+                viewMode === "terminal"
+                  ? "border-primary bg-primary/10 text-primary"
+                  : "border-border bg-card/40 text-muted-foreground",
+              )}
+            >
+              <TerminalIcon className="h-3 w-3" /> Terminal
+            </button>
+          </div>
+
+          {viewMode === "visual" ? (
+            <div className="space-y-6">
+              <form className="space-y-4">
+                <div className="space-y-2">
+                  <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
+                    Nome
+                  </label>
+                  <div className="relative">
+                    <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <input
+                      type="text"
+                      placeholder="Coder Smith"
+                      className="w-full bg-card/40 border border-border rounded-xl py-3 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
+                    Email
+                  </label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <input
+                      type="email"
+                      placeholder="coder@nhc.io"
+                      className="w-full bg-card/40 border border-border rounded-xl py-3 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
+                    Senha
+                  </label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      placeholder="••••••••"
+                      className="w-full bg-card/40 border border-border rounded-xl py-3 pl-10 pr-12 outline-none focus:border-primary/50 transition-all font-mono text-sm"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 h-6 w-6 flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {showPassword ? (
+                        <EyeOff className="h-4 w-4" />
+                      ) : (
+                        <Eye className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => (window.location.href = "/verify-otp")}
+                  className="w-full rounded-xl bg-primary py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all shadow-lg shadow-primary/20"
+                >
+                  Registar & Validar
+                </button>
+              </form>
+
+              <div className="relative">
+                <div className="absolute inset-0 flex items-center">
+                  <span className="w-full border-t border-border/50" />
+                </div>
+                <div className="relative flex justify-center text-[10px] uppercase">
+                  <span className="bg-background px-2 text-muted-foreground font-mono">
+                    ou registar com
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <button className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group">
+                  <Chrome className="h-5 w-5 group-hover:text-primary transition-colors" />
+                </button>
+                <button className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group">
+                  <Github className="h-5 w-5 group-hover:text-primary transition-colors" />
+                </button>
+                <button className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group font-mono font-bold text-sm">
+                  42
+                </button>
+              </div>
+
+              <div className="text-center pt-2">
+                <p className="text-xs text-muted-foreground font-mono">
+                  Já tens conta?{" "}
+                  <Link
+                    href="/login"
+                    className="text-primary font-bold hover:underline"
+                  >
+                    Iniciar Sessão
+                  </Link>
+                </p>
+              </div>
+
+              <div className="p-4 rounded-lg bg-primary/5 border border-primary/20 flex gap-3">
+                <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
+                <p className="text-[10px] leading-relaxed text-muted-foreground">
+                  Após o registo, enviaremos um código OTP para validar a tua
+                  identidade.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <TerminalAuth mode="register" onSwitchMode={setViewMode} />
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

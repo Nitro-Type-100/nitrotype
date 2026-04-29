@@ -1,0 +1,170 @@
+{
+  "home": {
+    "title": "Bem-vindo ao Bulir",
+    "subtitle": "Reserva os teus serviços facilmente",
+    "cta": "Começar agora",
+    "hero": {
+      "tagline": "42 NHC — Onde o Código se Torna Humano",
+      "mastering": "Dominando",
+      "description": "Uma plataforma integrada de aprendizagem de programação para desenvolvimento técnico, prática competitiva e colaboração comunitária. Aprenda, pratique, compita e colabore num único ecossistema.",
+      "start_learning": "começar a aprender",
+      "introduction": "introdução",
+      "scroll": "rolar",
+      "roles": [
+        "aprendendo a programar",
+        "programando para viver",
+        "competitividade",
+        "colaboração",
+        "dominando bugs"
+      ]
+    },
+    "footer": {
+      "connect": "Conectar",
+      "lets_build": "Vamos construir algo ",
+      "together": "juntos",
+      "description": "Sempre interessado em colaborações, problemas interessantes e conversas sobre código, design e tudo o que está entremédio.",
+      "send_signal": "enviar um sinal",
+      "elsewhere": "Encontra-me noutros lugares",
+      "forged_with": "Forjado com",
+      "and_code": "& código",
+      "rights_reserved": "Todos os direitos reservados"
+    }
+  },
+  "auth": {
+    "login": "Entrar",
+    "login_title": "Iniciar Sessão",
+    "login_subtitle": "Aceda ao seu ambiente 42 NHC",
+    "register": "Criar conta",
+    "logout": "Sair",
+    "email": "Email",
+    "password": "Senha",
+    "forgot_password": "Recuperar senha?",
+    "loading": "Entrando...",
+    "or_connect_with": "ou conectar com",
+    "new_here": "Novo aqui?",
+    "inactive_account": "Conta inativa?",
+    "activate_now": "Ativar agora",
+    "back_to_dashboard": "VOLTAR AO DASHBOARD"
+  },
+  "nav": {
+    "dashboard": "Painel",
+    "typing": "Digitação",
+    "competitive": "Competitivo",
+    "learn": "Aprender",
+    "bugs": "Bugs",
+    "profile": "Perfil",
+    "login": "Login",
+    "register": "Registrar",
+    "logout": "Sair",
+    "my_profile": "Meu Perfil",
+    "community": "Comunidade",
+    "events": "Eventos",
+<<<<<<< HEAD
+    "notifications": "Notificacoes"
+=======
+    "notifications": "Notificações"
+>>>>>>> origin/feature/profile
+  },
+  "common": {
+    "loading": "A carregar...",
+    "error": "Ocorreu um erro",
+    "save": "Guardar"
+  },
+  "errors": {
+    "not_found": {
+      "title": "Página não encontrada",
+      "subtitle": "A página que procuras não existe ou foi movida.",
+      "lead": "Vamos colocar-te de volta no caminho.",
+      "go_home": "Ir para Início",
+      "browse_blog": "Ver Blog",
+      "view_projects": "Ver Projetos",
+      "error_code": "Código de erro:"
+    },
+    "application": {
+      "title": "Erro da Aplicação",
+      "subtitle": "Ocorreu um erro crítico. Pedimos desculpa pelo inconveniente.",
+      "try_again": "Tentar novamente",
+      "go_home": "Ir para início"
+    },
+    "public": {
+      "title": "Algo correu mal!",
+      "subtitle": "Ocorreu um erro inesperado ao carregar esta página.",
+      "try_again": "Tentar novamente",
+      "go_home": "Ir para início"
+    }
+  },
+  "workbench": {
+    "kicker": "Em Progresso",
+    "title": "Workbench",
+    "description": "Experiências e protótipos ativos. Coisas que estão a ser construídas, quebradas e reconstruídas.",
+    "description_full": "Experiências e protótipos ativos. Coisas que estão a ser construídas, quebradas e reconstruídas. Progresso em tempo real em projetos em curso.",
+    "live": "ao vivo",
+    "press_enter": "pressiona Enter para executar",
+    "stats": "Estatísticas",
+    "active": "Ativos",
+    "avg_progress": "Progresso Médio",
+    "recent_activity": "Atividade Recente",
+    "commits": "commits"
+  },
+  "lab_notes": {
+    "kicker": "Notas de Campo",
+    "title": "Notas de Laboratório",
+    "description": "Observações breves, descobertas técnicas e pensamentos da bancada.",
+    "read_more": "ler mais"
+  },
+  "theme": {
+    "select_theme": "Selecionar Tema"
+  },
+  "projects": {
+    "kicker": "Artefatos",
+    "title": "Projetos Open Source",
+    "description": "Uma coleção de ferramentas, experiências e contribuições para a comunidade open source. Construída com paixão, mantida com cuidado.",
+    "source": "código",
+    "live": "ao vivo",
+    "no_results": "Nenhum projeto encontrado com os teus critérios."
+  },
+  "blog": {
+    "kicker": "Diário Digital",
+    "title_prefix": "Blog &",
+    "title_highlight": "Insights",
+    "description": "Análises técnicas, experiências e lições aprendidas no laboratório digital. Explorando código, sistemas e a arte de construir software.",
+    "categories": "Categorias",
+    "popular_tags": "Tags Populares",
+    "newsletter": "Newsletter",
+    "search_placeholder": "Pesquisar artigos...",
+    "newsletter_description": "Recebe notificações sobre novos artigos e experiências. Sem spam, podes cancelar a qualquer momento.",
+    "email_placeholder": "teu@email.com",
+    "subscribe": "Subscrever",
+    "subscribe_rss": "Subscrever via RSS",
+    "back_to_blog": "voltar ao blog",
+    "share": "partilhar",
+    "share_on_twitter": "Partilhar no Twitter",
+    "share_on_linkedin": "Partilhar no LinkedIn",
+    "copy_link": "Copiar link",
+    "bookmark": "Guardar",
+    "share_label": "partilhar:",
+    "continue_reading": "Continuar a Ler",
+    "read_article": "ler artigo",
+    "featured": "destaque"
+  },
+  "notes": {
+    "kicker": "Notas de Campo",
+    "title": "Notas de Laboratório",
+    "description": "Observações breves, descobertas técnicas e pensamentos da bancada. Documentação da jornada de aprendizagem.",
+    "categories": "Categorias",
+    "search_placeholder": "Pesquisar notas...",
+    "read_more": "ler mais",
+    "no_results": "Nenhuma nota encontrada com os teus critérios."
+  },
+  "bugs": {
+    "database_active": "base de dados ativa",
+    "kicker": "Aprender com Bugs",
+    "title": "Base de Erros Comuns",
+    "description": "Aprenda através de erros reais e soluções documentadas pela comunidade.",
+    "status": {
+      "solved": "resolvido",
+      "disputed": "em discussão",
+      "active": "ativo"
+    }
+  }
+}

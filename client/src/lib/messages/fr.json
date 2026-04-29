@@ -1,0 +1,171 @@
+{
+  "home": {
+    "title": "Bienvenue sur Bulir",
+    "subtitle": "Réservez vos services facilement",
+    "cta": "Commencer maintenant",
+    "hero": {
+      "tagline": "42 NHC — Là où le code devient humain",
+      "mastering": "Maîtriser",
+      "description": "Une plateforme intégrée d'apprentissage de la programmation pour le développement technique, la pratique compétitive et la collaboration communautaire. Apprenez, pratiquez, concourez et collaborez dans un seul écosystème.",
+      "start_learning": "commencer à apprendre",
+      "introduction": "introduction",
+      "scroll": "défiler",
+      "roles": [
+        "apprendre à coder",
+        "coder pour vivre",
+        "compétitivité",
+        "collaboration",
+        "maîtriser les bugs"
+      ]
+    },
+    "footer": {
+      "connect": "Se connecter",
+      "lets_build": "Construisons quelque chose ",
+      "together": "ensemble",
+      "description": "Toujours intéressé par les collaborations, les problèmes stimulants et les conversations sur le code, le design et tout ce qui se trouve entre les deux.",
+      "send_signal": "envoyer un signal",
+      "elsewhere": "Retrouvez-moi ailleurs",
+      "forged_with": "Forgé avec",
+      "and_code": "& code",
+      "rights_reserved": "Tous droits réservés"
+    }
+  },
+  "auth": {
+    "login": "Connexion",
+    "login_title": "Se connecter",
+    "login_subtitle": "Accédez à votre environnement 42 NHC",
+    "register": "Créer un compte",
+    "logout": "Déconnexion",
+    "email": "Email",
+    "password": "Mot de passe",
+    "forgot_password": "Mot de passe oublié ?",
+    "loading": "Connexion en cours...",
+    "or_connect_with": "ou se connecter avec",
+    "new_here": "Nouveau ici ?",
+    "inactive_account": "Compte inactif ?",
+    "activate_now": "Activer maintenant",
+    "back_to_dashboard": "RETOUR AU TABLEAU DE BORD"
+  },
+  "nav": {
+    "dashboard": "Tableau de bord",
+    "typing": "Dactylographie",
+    "competitive": "Compétitif",
+    "learn": "Apprendre",
+    "bugs": "Bugs",
+    "profile": "Profil",
+    "login": "Connexion",
+    "register": "Inscription",
+    "logout": "Déconnexion",
+    "my_profile": "Mon profil",
+    "community": "Communauté",
+<<<<<<< HEAD
+    "events": "Événements",
+    "notifications": "Notifications"
+=======
+    "notifications": "Notifications",
+    "events": "Événements"
+>>>>>>> origin/feature/profile
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue",
+    "save": "Enregistrer"
+  },
+  "errors": {
+    "not_found": {
+      "title": "Page introuvable",
+      "subtitle": "La page que vous cherchez n'existe pas ou a été déplacée.",
+      "lead": "Remettons-vous sur la bonne voie.",
+      "go_home": "Accueil",
+      "browse_blog": "Parcourir le blog",
+      "view_projects": "Voir les projets",
+      "error_code": "Code d'erreur :"
+    },
+    "application": {
+      "title": "Erreur de l'application",
+      "subtitle": "Une erreur critique est survenue. Nous sommes désolés pour la gêne occasionnée.",
+      "try_again": "Réessayer",
+      "go_home": "Accueil"
+    },
+    "public": {
+      "title": "Une erreur est survenue !",
+      "subtitle": "Une erreur inattendue s'est produite lors du chargement de cette page.",
+      "try_again": "Réessayer",
+      "go_home": "Accueil"
+    }
+  },
+  "workbench": {
+    "kicker": "En cours",
+    "title": "Atelier",
+    "description": "Expériences et prototypes actifs. Des choses qui se construisent, se cassent et se reconstruisent.",
+    "description_full": "Expériences et prototypes actifs. Des choses qui se construisent, se cassent et se reconstruisent. Suivi en temps réel des projets en cours.",
+    "live": "en direct",
+    "press_enter": "appuyez sur Entrée pour exécuter",
+    "stats": "Statistiques",
+    "active": "Actifs",
+    "avg_progress": "Progression moyenne",
+    "recent_activity": "Activité récente",
+    "commits": "commits"
+  },
+  "lab_notes": {
+    "kicker": "Notes de terrain",
+    "title": "Notes de labo",
+    "description": "Observations brèves, découvertes techniques et pensées issues de l'atelier.",
+    "read_more": "lire la suite"
+  },
+  "theme": {
+    "select_theme": "Sélectionner le thème"
+  },
+  "projects": {
+    "kicker": "Artefacts",
+    "title": "Projets Open Source",
+    "description": "Une collection d'outils, d'expériences et de contributions à la communauté open source. Construite avec passion, entretenue avec soin.",
+    "source": "source",
+    "live": "en ligne",
+    "no_results": "Aucun projet ne correspond à vos critères."
+  },
+  "blog": {
+    "kicker": "Journal numérique",
+    "title_prefix": "Blog &",
+    "title_highlight": "Analyses",
+    "description": "Analyses techniques, expériences et leçons tirées du laboratoire numérique. Exploration du code, des systèmes et de l'art de construire des logiciels.",
+    "categories": "Catégories",
+    "popular_tags": "Tags populaires",
+    "newsletter": "Newsletter",
+    "search_placeholder": "Rechercher des articles...",
+    "newsletter_description": "Recevez des notifications sur les nouveaux articles et expériences. Pas de spam, désinscription à tout moment.",
+    "email_placeholder": "votre@email.com",
+    "subscribe": "S'abonner",
+    "subscribe_rss": "S'abonner via RSS",
+    "back_to_blog": "retour au blog",
+    "share": "partager",
+    "share_on_twitter": "Partager sur Twitter",
+    "share_on_linkedin": "Partager sur LinkedIn",
+    "copy_link": "Copier le lien",
+    "bookmark": "Ajouter aux favoris",
+    "share_label": "partager :",
+    "continue_reading": "Continuer la lecture",
+    "read_article": "lire l'article",
+    "featured": "à la une"
+  },
+  "notes": {
+    "kicker": "Notes de terrain",
+    "title": "Notes de labo",
+    "description": "Observations brèves, découvertes techniques et pensées issues de l'atelier. Documentation du parcours d'apprentissage.",
+    "categories": "Catégories",
+    "search_placeholder": "Rechercher des notes...",
+    "read_more": "lire la suite",
+    "no_results": "Aucune note ne correspond à vos critères."
+  },
+  "bugs": {
+    "database_active": "base de données active",
+    "kicker": "Apprendre des bugs",
+    "title": "Base d'erreurs courantes",
+    "description": "Apprenez grâce à des erreurs réelles et des solutions documentées par la communauté.",
+    "status": {
+      "solved": "résolu",
+      "disputed": "contesté",
+      "active": "actif"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+export const communityPageLabelsByLocale = {
+  pt: {
+    channels: "Canais",
+    empty: "Seleciona um canal para comecar",
+  },
+  en: {
+    channels: "Channels",
+    empty: "Select a channel to get started",
+  },
+  fr: {
+    channels: "Canaux",
+    empty: "Selectionnez un canal pour commencer",
+  },
+} as const;
+
+export const communityPageNoticesByLocale = {
+  pt: {
+    inviteSent: (count: number) =>
+      count === 1
+        ? "Convite enviado com sucesso"
+        : `${count} convites enviados com sucesso`,
+    invitePartial: (ok: number, failed: number) =>
+      `${ok} convites enviados, ${failed} falharam`,
+    inviteError: "Nao foi possivel enviar os convites",
+    inviteSelfError: "Nao podes enviar convite para ti mesmo",
+    inviteAccepted: "Convite aceite com sucesso",
+    inviteAcceptError: "Falha ao aceitar convite",
+    dmReady: "Conversa aberta com sucesso",
+    dmPending: "Pedido enviado. A conversa aparece quando for aceite",
+    dmError: "Nao foi possivel iniciar conversa",
+    dmSelfError: "Nao podes iniciar conversa contigo mesmo",
+    userDirectoryRestricted:
+      "Lista de utilizadores indisponivel para este perfil. Contacta um admin ou inicia interacao com o utilizador alvo.",
+  },
+  en: {
+    inviteSent: (count: number) =>
+      count === 1
+        ? "Invite sent successfully"
+        : `${count} invites sent successfully`,
+    invitePartial: (ok: number, failed: number) =>
+      `${ok} invites sent, ${failed} failed`,
+    inviteError: "Could not send invites",
+    inviteSelfError: "You cannot invite yourself",
+    inviteAccepted: "Invite accepted successfully",
+    inviteAcceptError: "Failed to accept invite",
+    dmReady: "Conversation opened successfully",
+    dmPending: "Request sent. Conversation appears after acceptance",
+    dmError: "Could not start conversation",
+    dmSelfError: "You cannot start a conversation with yourself",
+    userDirectoryRestricted:
+      "User directory is unavailable for this role. Ask an admin or interact with the target user first.",
+  },
+  fr: {
+    inviteSent: (count: number) =>
+      count === 1
+        ? "Invitation envoyee avec succes"
+        : `${count} invitations envoyees avec succes`,
+    invitePartial: (ok: number, failed: number) =>
+      `${ok} invitations envoyees, ${failed} echecs`,
+    inviteError: "Impossible d'envoyer les invitations",
+    inviteSelfError: "Tu ne peux pas t'inviter toi-meme",
+    inviteAccepted: "Invitation acceptee avec succes",
+    inviteAcceptError: "Echec lors de l'acceptation de l'invitation",
+    dmReady: "Conversation ouverte avec succes",
+    dmPending: "Demande envoyee. La conversation apparait apres acceptation",
+    dmError: "Impossible de demarrer la conversation",
+    dmSelfError: "Tu ne peux pas demarrer une conversation avec toi-meme",
+    userDirectoryRestricted:
+      "L'annuaire des utilisateurs est indisponible pour ce role. Demande a un admin ou interagis d'abord avec l'utilisateur cible.",
+  },
+} as const;

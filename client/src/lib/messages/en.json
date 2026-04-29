@@ -1,0 +1,166 @@
+{
+  "home": {
+    "title": "Welcome to Bulir",
+    "subtitle": "Book your services easily",
+    "cta": "Start now",
+    "hero": {
+      "tagline": "42 NHC — Where Code Becomes Human",
+      "mastering": "Mastering",
+      "description": "An integrated programming learning platform for technical development, competitive practice, and community collaboration. Learn, practice, compete, and collaborate in a single ecosystem.",
+      "start_learning": "start learning",
+      "introduction": "introduction",
+      "scroll": "scroll",
+      "roles": [
+        "learning to code",
+        "coding to live",
+        "competitiveness",
+        "collaboration",
+        "mastering bugs"
+      ]
+    },
+    "footer": {
+      "connect": "Connect",
+      "lets_build": "Let's build something ",
+      "together": "together",
+      "description": "Always interested in collaborations, interesting problems, and conversations about code, design, and everything in between.",
+      "send_signal": "send a signal",
+      "elsewhere": "Find me elsewhere",
+      "forged_with": "Forged with",
+      "and_code": "& code",
+      "rights_reserved": "All rights reserved"
+    }
+  },
+  "auth": {
+    "login": "Login",
+    "login_title": "Sign In",
+    "login_subtitle": "Access your 42 NHC environment",
+    "register": "Create account",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "forgot_password": "Forgot password?",
+    "loading": "Signing in...",
+    "or_connect_with": "or connect with",
+    "new_here": "New here?",
+    "inactive_account": "Inactive account?",
+    "activate_now": "Activate now",
+    "back_to_dashboard": "BACK TO DASHBOARD"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "typing": "Typing",
+    "competitive": "Competitive",
+    "learn": "Learn",
+    "bugs": "Bugs",
+    "profile": "Profile",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "my_profile": "My Profile",
+    "notifications": "Notifications",
+    "community": "Community",
+    "events": "Events"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save"
+  },
+  "errors": {
+    "not_found": {
+      "title": "Page Not Found",
+      "subtitle": "The page you're looking for doesn't exist or has been moved.",
+      "lead": "Let's get you back on track.",
+      "go_home": "Go Home",
+      "browse_blog": "Browse Blog",
+      "view_projects": "View Projects",
+      "error_code": "Error code:"
+    },
+    "application": {
+      "title": "Application Error",
+      "subtitle": "A critical error occurred. We apologize for the inconvenience.",
+      "try_again": "Try again",
+      "go_home": "Go home"
+    },
+    "public": {
+      "title": "Something went wrong!",
+      "subtitle": "An unexpected error occurred while loading this page.",
+      "try_again": "Try again",
+      "go_home": "Go home"
+    }
+  },
+  "workbench": {
+    "kicker": "Work in Progress",
+    "title": "Workbench",
+    "description": "Active experiments and prototypes. Things that are being built, broken, and rebuilt.",
+    "description_full": "Active experiments and prototypes. Things that are being built, broken, and rebuilt. Real-time progress on ongoing projects.",
+    "live": "live",
+    "press_enter": "press enter to run",
+    "stats": "Stats",
+    "active": "Active",
+    "avg_progress": "Avg Progress",
+    "recent_activity": "Recent Activity",
+    "commits": "commits"
+  },
+  "lab_notes": {
+    "kicker": "Field Notes",
+    "title": "Lab Notes",
+    "description": "Brief observations, technical findings, and thoughts from the workbench.",
+    "read_more": "read more"
+  },
+  "theme": {
+    "select_theme": "Select Theme"
+  },
+  "projects": {
+    "kicker": "Artifacts",
+    "title": "Open Source Projects",
+    "description": "A collection of tools, experiments, and contributions to the open source community. Built with passion, maintained with care.",
+    "source": "source",
+    "live": "live",
+    "no_results": "No projects found matching your criteria."
+  },
+  "blog": {
+    "kicker": "Digital Journal",
+    "title_prefix": "Blog &",
+    "title_highlight": "Insights",
+    "description": "Technical deep-dives, experiments, and lessons learned from the digital laboratory. Exploring code, systems, and the craft of building software.",
+    "categories": "Categories",
+    "popular_tags": "Popular Tags",
+    "newsletter": "Newsletter",
+    "search_placeholder": "Search articles...",
+    "newsletter_description": "Get notified about new articles and experiments. No spam, unsubscribe anytime.",
+    "email_placeholder": "your@email.com",
+    "subscribe": "Subscribe",
+    "subscribe_rss": "Subscribe via RSS",
+    "back_to_blog": "back to blog",
+    "share": "share",
+    "share_on_twitter": "Share on Twitter",
+    "share_on_linkedin": "Share on LinkedIn",
+    "copy_link": "Copy link",
+    "bookmark": "Bookmark",
+    "share_label": "share:",
+    "continue_reading": "Continue Reading",
+    "read_article": "read article",
+    "featured": "featured"
+  },
+  "notes": {
+    "kicker": "Field Notes",
+    "title": "Lab Notes",
+    "description": "Brief observations, technical findings, and thoughts from the workbench. Documentation of the learning journey.",
+    "categories": "Categories",
+    "search_placeholder": "Search notes...",
+    "read_more": "read more",
+    "no_results": "No notes found matching your criteria."
+  },
+  "bugs": {
+    "database_active": "database active",
+    "kicker": "Learning from Bugs",
+    "title": "Common Error Database",
+    "description": "Learn through real mistakes and documented solutions from the community.",
+    "status": {
+      "solved": "solved",
+      "disputed": "disputed",
+      "active": "active"
+    }
+  }
+}
