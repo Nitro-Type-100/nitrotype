@@ -13,7 +13,7 @@ import { forwardCookiesToBrowser } from "../api/helpers/forward-cookies.helper";
 const PROVIDER_MAP = {
   google: "google",
   github: "github",
-  "42-school": "42-school"
+  "42-school": "42-school",
 };
 
 type OAuthProfile = {
@@ -95,9 +95,9 @@ export const {
       if (!account?.provider) return false;
       const providerName =
         PROVIDER_MAP[account.provider as keyof typeof PROVIDER_MAP];
-        if (!providerName) return false;
-        
-      console.log("Provider Profile:", profile);
+      if (!providerName) return false;
+
+      // console.log("Provider Profile:", profile);
       const oauthProfile = (profile ?? {}) as OAuthProfile;
       const avatarUrl =
         user.avatarUrl ??
@@ -108,15 +108,23 @@ export const {
 
       try {
         const res = await signInProvider({
-          provider: providerName.toLowerCase() == "42-school" ? "intra42" : providerName,
+          provider:
+            providerName.toLowerCase() == "42-school"
+              ? "intra42"
+              : providerName,
           providerId: account.providerAccountId,
           name: user.name ?? "",
           email: user.email ?? "",
           emailVerified: true,
           avatarUrl: avatarUrl ?? undefined,
         });
-        if (!res.success || !res.data) return false;
+        if (!res.success || !res.data) {
+          console.log("ERROR!!!");
+          console.log(res);
+          return false;
+        }
 
+        console.log("Response Data:", res.data);
         await forwardCookiesToBrowser(res._rawHeaders);
         user.id = res.data.user.id.toString();
         user.role = res.data.user.role;
@@ -125,6 +133,8 @@ export const {
 
         return true;
       } catch (error) {
+        console.log("ERROR!!!");
+        console.log(error);
         return false;
       }
     },

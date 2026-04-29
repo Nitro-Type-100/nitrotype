@@ -6,7 +6,7 @@ export function getCookieOptions(config: ConfigService) {
 
   return {
     httpOnly: true,
-    secure: isProd,
+    secure: true,
     sameSite: isProd ? "strict" : "none",
     path: "/",
   } as const;

@@ -1,7 +1,7 @@
 import { AuthResponse } from "@/lib/api/endpoints/auth/auth.response";
 import { ApiSuccess } from "@/lib/api/api";
 import { apiFetch } from "@/lib/api/client";
-import { API_URL } from "../../config";
+import { API_URL, INTERNAL_API_URL } from "../../config";
 
 export async function signInEmail(credentials: {
   email: string;
@@ -11,7 +11,7 @@ export async function signInEmail(credentials: {
   //   method: "POST",
   //   body: JSON.stringify(credentials),
   // });
-  const response = await fetch(`${API_URL}/auth/sign-in/email`, {
+  const response = await fetch(`${INTERNAL_API_URL}/auth/sign-in/email`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -44,7 +44,7 @@ export async function signInProvider(credentials: {
   emailVerified: boolean;
   avatarUrl?: string;
 }) {
-  const response = await fetch(`${API_URL}/auth/provider`, {
+  const response = await fetch(`${INTERNAL_API_URL}/auth/provider`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

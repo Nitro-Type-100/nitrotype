@@ -59,11 +59,7 @@
     "my_profile": "Meu Perfil",
     "community": "Comunidade",
     "events": "Eventos",
-<<<<<<< HEAD
     "notifications": "Notificacoes"
-=======
-    "notifications": "Notificações"
->>>>>>> origin/feature/profile
   },
   "common": {
     "loading": "A carregar...",

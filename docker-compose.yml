@@ -29,7 +29,7 @@ services:
     build: ./backend
     image: backend
     env_file:
-      - .env.local
+      - .env.backend
     expose:
       - 5000
     depends_on:
@@ -54,7 +54,7 @@ services:
     build: ./frontend
     image: frontend
     env_file:
-      - ./.env.local
+      - ./.env.frontend
     expose:
       - 3000
     depends_on:
@@ -78,7 +78,7 @@ services:
     ports:
       - "6380:6379"
     env_file:
-      - .env.local
+      - .env.backend
     networks:
       - ft_transcendence
     healthcheck:
@@ -91,7 +91,7 @@ services:
   postgres:
     image: postgres:16-alpine
     env_file:
-      - .env.local
+      - .env.backend
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
