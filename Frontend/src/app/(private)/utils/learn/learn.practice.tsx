@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { VirtualKeyboard } from "../keyboard";
 import { MOCK_SESSION_DATA } from "./monkeyLearnSetion";
-import { Lesson } from "../../utils/learn/stages";
+import { Lesson } from "./stages";
 
 interface LearnPracticeProps {
     selectedLesson: Lesson | null;

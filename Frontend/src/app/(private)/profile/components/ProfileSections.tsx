@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import { EventsShowcase } from "../components/EventsShowcase";
+import { EventsShowcase } from "./EventsShowcase";
 import { Clock, Target, Trophy, Zap, Star } from "lucide-react";
 import type { ApiUser } from "@/features/users/type";
 import type { TypingSessionResult } from "@/lib/api/endpoints/typing/typing.type";
