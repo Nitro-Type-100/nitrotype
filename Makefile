@@ -40,6 +40,6 @@ logs-nginx:
 	docker compose -f $(COMPOSE_FILE) logs -f nginx
 
 db:
-	docker compose -f $(COMPOSE_FILE) exec backend npm run prisma:studio
+	docker compose -f $(COMPOSE_FILE) exec backend npx prisma studio
 
 re: mata build up

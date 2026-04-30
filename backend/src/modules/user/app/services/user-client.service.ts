@@ -10,7 +10,7 @@ import { UpdateUserProgressUseCase } from "../use-case/update-user-progress.use-
 import { DeleteUserUseCase } from "../use-case/delete-user.use-case";
 import { BlockUserUseCase } from "../use-case/block-user.use-case";
 import { SuspendUserUseCase } from "../use-case/suspend-user.use-case";
-import { UpdateUserProgressInput } from "@modules/user/presentation/dtos/user-progress.dto";
+import { UpdateUserProgressInput } from "@modules/user/presentation/responses/user-progress.dto";
 import { GetRecentXpUseCase } from "../use-case/get-recent-xp.use-case";
 
 @Injectable()

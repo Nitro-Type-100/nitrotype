@@ -10,7 +10,6 @@ interface EventParticipantProps {
   userId: string;
   status: ParticipantStatus;
   totalScore: number; // sum(score) de todas as rodadas
-  winCount: number;
   joinedAt: Date;
   createdAt: Date;
   updatedAt?: Date;
@@ -36,7 +35,6 @@ export class EventParticipantEntity extends BaseEntity {
       id: randomUUID(),
       status: ParticipantStatus.INVITED,
       totalScore: 0,
-      winCount: 0,
       joinedAt: new Date(),
       createdAt: new Date(),
       ...input,
@@ -62,9 +60,6 @@ export class EventParticipantEntity extends BaseEntity {
   }
   get joinedAt() {
     return this.props.joinedAt;
-  }
-  get winCount() {
-    return this.props.winCount;
   }
 
   // ─── Métodos de negócio ─────────────────────────────────────
@@ -98,11 +93,6 @@ export class EventParticipantEntity extends BaseEntity {
     this.touch();
   }
 
-  win(): void {
-    this.props.winCount++;
-    this.touch();
-  }
-
   finish(): void {
     this.props.status = ParticipantStatus.FINISHED;
     this.touch();
@@ -130,7 +120,6 @@ export class EventParticipantEntity extends BaseEntity {
       eventId: this.eventId,
       userId: this.userId,
       status: this.status,
-      winCount: this.winCount,
       user: this.props.user
         ? {
             id: this.props.user.id,

@@ -12,10 +12,6 @@ export abstract class EventRepository {
     type?: EventType,
   ): Promise<EventEntity[]>;
   abstract findByCreatorId(creatorId: string): Promise<EventEntity[]>;
-  abstract findTotalWinParticipant(
-    eventId: string,
-    userId: string,
-  ): Promise<number>;
   abstract findScheduledBefore(date: Date): Promise<EventEntity[]>; // para o scheduler
   abstract delete(id: string): Promise<void>;
 }

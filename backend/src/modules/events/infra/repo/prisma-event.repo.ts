@@ -70,14 +70,12 @@ export class EventRepositoryImpl implements EventRepository {
             userId: participant.userId,
             status: participant.status,
             totalScore: participant.totalScore,
-            winCount: participant.winCount,
             joinedAt: participant.joinedAt,
             createdAt: participant.createdAt,
           },
           update: {
             status: participant.status,
             totalScore: participant.totalScore,
-            winCount: participant.winCount,
           },
         });
       }
@@ -188,22 +186,6 @@ export class EventRepositoryImpl implements EventRepository {
     return rows.map((r) => this.reconstitute(r));
   }
 
-  async findTotalWinParticipant(
-    eventId: string,
-    userId: string,
-  ): Promise<number> {
-    const participant = await this.prisma.eventParticipant.findUnique({
-      where: {
-        eventId_userId: {
-          eventId,
-          userId,
-        },
-      },
-    });
-
-    return participant?.winCount ?? 0;
-  }
-
   // ─── Delete ──────────────────────────────────────────────────
   async delete(id: string): Promise<void> {
     await this.prisma.event.delete({ where: { id } });
@@ -232,7 +214,6 @@ export class EventRepositoryImpl implements EventRepository {
         totalScore: p.totalScore,
         joinedAt: p.joinedAt,
         createdAt: p.createdAt,
-        winCount: p.winCount,
         updatedAt: p.updatedAt ?? undefined,
         user,
       });

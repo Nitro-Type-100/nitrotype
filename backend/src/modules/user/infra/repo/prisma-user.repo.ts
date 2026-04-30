@@ -21,12 +21,12 @@ export class PrismaUserRepository extends UserRepository {
   async findById(id: string): Promise<UserEntity | null> {
     const raw = await this.prisma.user.findUnique({
       where: { id },
-      include: { 
-        profile: true, 
+      include: {
+        profile: true,
         accounts: true,
         userProgress: {
-          include: { xpTransactions: true }
-        }
+          include: { xpTransactions: true },
+        },
       },
     });
     return raw ? this.toDomain(raw) : null;
@@ -34,12 +34,12 @@ export class PrismaUserRepository extends UserRepository {
 
   async findAll(): Promise<UserEntity[] | []> {
     const raws = await this.prisma.user.findMany({
-      include: { 
-        profile: true, 
+      include: {
+        profile: true,
         accounts: true,
         userProgress: {
-          include: { xpTransactions: true }
-        }
+          include: { xpTransactions: true },
+        },
       },
     });
     return raws.map((raw) => this.toDomain(raw));
@@ -48,12 +48,12 @@ export class PrismaUserRepository extends UserRepository {
   async findByEmail(email: string): Promise<UserEntity | null> {
     const raw = await this.prisma.user.findUnique({
       where: { email },
-      include: { 
-        profile: true, 
+      include: {
+        profile: true,
         accounts: true,
         userProgress: {
-          include: { xpTransactions: true }
-        }
+          include: { xpTransactions: true },
+        },
       },
     });
     return raw ? this.toDomain(raw) : null;
@@ -68,12 +68,12 @@ export class PrismaUserRepository extends UserRepository {
         ],
         role: Role.USER,
       },
-      include: { 
-        profile: true, 
+      include: {
+        profile: true,
         accounts: true,
         userProgress: {
-          include: { xpTransactions: true }
-        }
+          include: { xpTransactions: true },
+        },
       },
     });
     return raws.map((raw) => this.toDomain(raw));
@@ -153,18 +153,22 @@ export class PrismaUserRepository extends UserRepository {
             id: user.progress.id,
             userId: user.id,
             totalXp: user.progress.totalXp,
+            totalEvents: user.progress.totalEvents,
             level: user.progress.level,
             rank: user.progress.rank,
             rankTitle: user.progress.rankTitle,
+            eventsWon: user.progress.eventsWon,
             lastActivityAt: user.progress.lastActivityAt,
             createdAt: user.progress.createdAt,
             updatedAt: user.progress.updatedAt,
           },
           update: {
             totalXp: user.progress.totalXp,
+            totalEvents: user.progress.totalEvents,
             level: user.progress.level,
             rank: user.progress.rank,
             rankTitle: user.progress.rankTitle,
+            eventsWon: user.progress.eventsWon,
             lastActivityAt: user.progress.lastActivityAt,
             updatedAt: user.progress.updatedAt,
           },
@@ -225,9 +229,11 @@ export class PrismaUserRepository extends UserRepository {
           id: raw.userProgress.id,
           userId: raw.userProgress.userId,
           totalXp: raw.userProgress.totalXp,
+          totalEvents: raw.userProgress.totalEvents,
           level: raw.userProgress.level,
           rank: raw.userProgress.rank,
           rankTitle: raw.userProgress.rankTitle,
+          eventsWon: raw.userProgress.eventsWon,
           lastActivityAt: raw.userProgress.lastActivityAt,
           createdAt: raw.userProgress.createdAt,
           updatedAt: raw.userProgress.updatedAt,

@@ -36,12 +36,15 @@ export class FinishEventUseCase {
           participant.totalScore > 0
         ) {
           const medal = event.resolveMedalForRank(p.rank);
-          const xp = event.resolveXPForRank(p.rank, p.userId);
+          const xp = event.resolveXPForRank(p.rank);
           user.progress.addXp(
             xp,
             `Medalha de ${medal} no evento ${event.name}`,
             event.id,
           );
+          if (p.rank === 1 && p.totalScore > 0) {
+            user.progress.incrementEventsWon();
+          }
           await this.userRepo.save(user);
           this.logger.log(
             `User ${user.name} recebeu ${xp} XP extra por ficar em ${p.rank}º lugar!`,
@@ -55,7 +58,11 @@ export class FinishEventUseCase {
         const participant = event.getParticipant(p.userId);
         if (participant && participant.totalScore > 0) {
           if (p.rank === 1 && p.totalScore > 0) {
-            event.addWinner(p.userId);
+            const user = await this.userRepo.findById(p.userId);
+            if (user && user.progress) {
+              user.progress.incrementEventsWon();
+              await this.userRepo.save(user);
+            }
             await this.eventRepo.save(event);
           }
         }
