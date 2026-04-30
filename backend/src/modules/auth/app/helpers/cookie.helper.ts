@@ -2,12 +2,10 @@ import { Response } from "express";
 import { ConfigService } from "@nestjs/config";
 
 export function getCookieOptions(config: ConfigService) {
-  const isProd = config.get<boolean>("app.isProd") ?? false;
-
   return {
     httpOnly: true,
-    secure: isProd,
-    sameSite: isProd ? "strict" : "none",
+    secure: true,
+    sameSite: "strict",
     path: "/",
   } as const;
 }
