@@ -70,12 +70,14 @@ export class EventRepositoryImpl implements EventRepository {
             userId: participant.userId,
             status: participant.status,
             totalScore: participant.totalScore,
+            winCount: participant.winCount,
             joinedAt: participant.joinedAt,
             createdAt: participant.createdAt,
           },
           update: {
             status: participant.status,
             totalScore: participant.totalScore,
+            winCount: participant.winCount,
           },
         });
       }

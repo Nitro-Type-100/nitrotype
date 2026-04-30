@@ -54,7 +54,7 @@ export class FinishEventUseCase {
       ranking.ranking.forEach(async (p) => {
         const participant = event.getParticipant(p.userId);
         if (participant && participant.totalScore > 0) {
-          if (p.rank === 1) {
+          if (p.rank === 1 && p.totalScore > 0) {
             event.addWinner(p.userId);
             await this.eventRepo.save(event);
           }
