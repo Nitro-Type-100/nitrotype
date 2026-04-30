@@ -20,6 +20,7 @@ interface EventArenaPageProps {
   hasSubmitted: boolean;
   participantsProgress: Record<string, ParticipantProgressPayload>;
   user: ApiUser | null;
+  roundStartTime: number | null;
 }
 
 export function EventArenaPage({
@@ -30,6 +31,7 @@ export function EventArenaPage({
   onRoundFinish,
   hasSubmitted,
   sendProgress,
+  roundStartTime,
 }: EventArenaPageProps) {
   const [timeLeft, setTimeLeft] = useState<number>(roundStarted.timeLimit);
 
@@ -50,18 +52,28 @@ export function EventArenaPage({
   }, []);
 
   useEffect(() => {
+    // Definimos o instante de início real ou fazemos fallback
+    const startedAt = roundStartTime || Date.now();
+    const timeLimitS = roundStarted.timeLimit;
+
+    // Configura o valor inicial imediato
+    const initialElapsedS = Math.floor((Date.now() - startedAt) / 1000);
+    const initialRemaining = Math.max(0, timeLimitS - initialElapsedS);
+    setTimeLeft(initialRemaining);
+
     const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+      const elapsedS = Math.floor((Date.now() - startedAt) / 1000);
+      const remaining = Math.max(0, timeLimitS - elapsedS);
+
+      setTimeLeft(remaining);
+
+      if (remaining <= 0) {
+        clearInterval(timer);
+      }
+    }, 500);
 
     return () => clearInterval(timer);
-  }, []);
+  }, [roundStartTime, roundStarted.timeLimit]);
 
   if (!user) {
     return <div className="p-4 text-center">Carregando usuário...</div>;

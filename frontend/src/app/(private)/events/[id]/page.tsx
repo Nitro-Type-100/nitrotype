@@ -66,7 +66,7 @@ export default function EventDetailPage() {
     isError,
   } = useEvent(eventId);
   const event = eventData?.data;
-
+  console.log("event!!!!", eventSocket);
   const scheduleMutation = useScheduleEvent();
   const startEventMutation = useStartEvent();
   const inviteMutation = useInviteToEvent();
@@ -147,12 +147,10 @@ export default function EventDetailPage() {
       // console.log("Handling round finish with timeLimit:", timeLimitRef.current);
       // console.log("Event wordCount:", wordCountRef.current);
       console.log("Time of the event", eventSocket.roundStarted?.timeLimit);
-      if (timeLeft === 0)
-      {
+      if (timeLeft === 0) {
         console.log("Finalizing round with timeLeft: %ds", timeLeft);
       }
-      else
-      {
+      else {
         console.log("Finalizing round with provided timeLeft: %ds", timeLeft);
       }
       const timeToSend = (eventSocket.roundStarted?.timeLimit ?? timeLimitRef.current) - timeLeft;
@@ -170,7 +168,7 @@ export default function EventDetailPage() {
         };
         toast.success("Round finalizado! Aguardando resultados...");
 
-        console.log("Submitting round results with data:", data); 
+        console.log("Submitting round results with data:", data);
         await submitRoundRef.current.mutateAsync({
           eventId: event.id,
           input: data,
@@ -304,6 +302,7 @@ export default function EventDetailPage() {
         event={event}
         user={user ?? null}
         roundStarted={eventSocket.roundStarted}
+        roundStartTime={eventSocket.roundStartTime}
         hasSubmitted={hasSubmitted}
         onRoundFinish={handleFinish}
         participantsProgress={eventSocket.participantsProgress}

@@ -59,6 +59,7 @@ interface EventSocketState {
   connected: boolean;
   event: TypingEvent | null;
   roundStarted: EventRoundResponse | null;
+  roundStartTime: number | null;
   roundFinished: RoundFinishedPayload | null;
   roundBetween: RoundBetweenPayload | null;
   lastResult: RoundResultPayload | null;
@@ -70,6 +71,7 @@ const INITIAL_STATE: EventSocketState = {
   connected: false,
   event: null,
   roundStarted: null,
+  roundStartTime: null,
   roundFinished: null,
   roundBetween: null,
   lastResult: null,
@@ -94,7 +96,42 @@ export function useEventSocket({
   autoJoin = true,
 }: UseEventSocketOptions) {
   const socketRef = useRef<Socket | null>(null);
-  const [state, setState] = useState<EventSocketState>(INITIAL_STATE);
+  const storageKey = `event:${eventId}`;
+
+  const [state, setState] = useState<EventSocketState>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const stored = localStorage.getItem(storageKey);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (parsed?.event?.status !== EventStatus.FINISHED) {
+            return {
+              ...INITIAL_STATE,
+              ...parsed,
+              connected: false,
+            };
+          } else {
+            localStorage.removeItem(storageKey);
+          }
+        }
+      } catch (err) {
+        console.error("[WS] Failed to parse stored state:", err);
+      }
+    }
+    return INITIAL_STATE;
+  });
+
+  // Sync to localStorage
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    if (state.event?.status === EventStatus.FINISHED) {
+      localStorage.removeItem(storageKey);
+    } else {
+      const { connected, ...rest } = state;
+      localStorage.setItem(storageKey, JSON.stringify(rest));
+    }
+  }, [state, storageKey]);
 
   const patch = useCallback((partial: Partial<EventSocketState>) => {
     setState((prev) => ({ ...prev, ...partial }));
@@ -150,7 +187,12 @@ export function useEventSocket({
     });
 
     socket.on("round:started", (data: EventRoundResponse) => {
-      patch({ roundStarted: data, roundFinished: null, roundBetween: null });
+      patch({
+        roundStarted: data,
+        roundStartTime: Date.now(),
+        roundFinished: null,
+        roundBetween: null,
+      });
     });
 
     socket.on("round:finished", (data: RoundFinishedPayload) => {

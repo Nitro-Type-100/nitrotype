@@ -40,7 +40,7 @@ export const RoundFinishResults = ({ result }: { result: RoundResultPayload }) =
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-full max-w-3xl mx-auto bg-card/30 glass border border-primary/20 rounded-2xl p-8 overflow-hidden relative"
+      className="w-full max-w-3xl mx-auto my-auto bg-card/30 glass border border-primary/20 rounded-2xl p-8 overflow-hidden relative"
     >
       <div className="absolute top-0 right-0 p-4 opacity-10">
         <Award className="w-32 h-32 text-primary" />

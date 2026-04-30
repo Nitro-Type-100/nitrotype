@@ -157,3 +157,8 @@ export type EventRoundResult = {
   createdAt: string;
   updatedAt?: string;
 };
+
+
+export type TotalWinsByUser = {
+  totalWin: number;
+};
