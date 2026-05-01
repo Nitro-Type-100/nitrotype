@@ -6,54 +6,22 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/header";
 import {
   Trophy,
-  Share2,
   ArrowLeft,
   ChevronUp,
   Star,
   Users,
   Loader2,
-  RotateCcw,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
 import { useUser } from "@/hooks/use-user";
-import { toast } from "sonner";
 import { MedalType } from "@/lib/api/endpoints/events/event.type";
 import { useEvent } from "@/features/events/hooks/use-event";
 import { useEventRanking } from "@/features/events/hooks/use-event-ranking";
 import { TypingEvent } from "@/features/events/types";
 
-const labelsByLocale = {
-  pt: {
-    back: "Voltar aos Eventos",
-    fullRanking: "Ranking Completo",
-    officialResults: "Resultados Oficiais",
-    arenaStats: "Estatísticas Arena",
-    overview: "Contexto Geral",
-    rank: "Rank",
-    programmer: "Programador",
-    score: "Score",
-    time: "Tempo",
-    xp: "XP",
-    restartEvent: "Reiniciar Evento",
-    featureInProgress: "Funcionalidade em desenvolvimento",
-  },
-  en: {
-    back: "Back to Events",
-    fullRanking: "Full Ranking",
-    officialResults: "Official Results",
-    arenaStats: "Arena Stats",
-    overview: "Overview",
-    rank: "Rank",
-    programmer: "Programmer",
-    score: "Score",
-    time: "Time",
-    xp: "XP",
-    restartEvent: "Restart Event",
-    featureInProgress: "Feature in progress",
-  },
-};
+import { labelsByLocale } from "../../components/details/constants";
 
 interface EventFinishResultsProps {
   eventId: string;
@@ -92,7 +60,7 @@ export default function EventFinishResults({
       <div className="min-h-screen bg-background flex flex-col items-center justify-center font-mono">
         <Loader2 className="w-8 h-8 text-primary animate-spin mb-4" />
         <span className="text-xs uppercase tracking-widest opacity-50">
-          Sincronizando Rankings...
+          {labels.syncingRankings}
         </span>
       </div>
     );
@@ -102,7 +70,7 @@ export default function EventFinishResults({
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center font-mono">
         <span className="text-red-500 text-xs uppercase">
-          Erro: Dados do evento não encontrados.
+          {labels.errorEventNotFound}
         </span>
         <Button
           variant="link"
@@ -117,14 +85,6 @@ export default function EventFinishResults({
 
   const ranking = rankingData.ranking;
   const userRank = ranking.find((r) => r.userId === currentUser?.id);
-
-  const handleRestart = () => {
-    toast.info(labels.featureInProgress, {
-      description:
-        "A funcionalidade de reiniciar evento estará disponível brevemente.",
-      icon: <RotateCcw className="w-4 h-4 text-primary" />,
-    });
-  };
 
   return (
     <div className="min-h-screen bg-background flex flex-col overflow-x-hidden scanlines">
@@ -191,7 +151,7 @@ export default function EventFinishResults({
               </div>
 
               <div className="text-[10px] font-mono font-bold text-primary uppercase tracking-widest mb-6">
-                O Teu Desempenho
+                {labels.yourPerformance}
               </div>
 
               <div className="flex items-center gap-4 mb-8">
@@ -203,7 +163,7 @@ export default function EventFinishResults({
                     {currentUser?.name || "Tu"}
                   </h3>
                   <p className="text-[10px] text-muted-foreground uppercase font-mono tracking-tighter">
-                    Status: {userRank ? "Finalizado" : "Não classificado"}
+                    {userRank ? labels.statusFinished : labels.statusUnranked}
                   </p>
                 </div>
               </div>
@@ -211,7 +171,7 @@ export default function EventFinishResults({
               <div className="grid grid-cols-2 gap-4 mb-8">
                 <div className="space-y-1">
                   <span className="text-[9px] font-mono text-muted-foreground uppercase">
-                    Score Total
+                    {labels.totalScore}
                   </span>
                   <div className="text-xl font-mono font-bold">
                     {userRank?.totalScore.toFixed(1) || "0"}
@@ -219,29 +179,18 @@ export default function EventFinishResults({
                 </div>
                 <div className="space-y-1">
                   <span className="text-[10px] font-mono text-muted-foreground uppercase">
-                    Medalha
+                    {labels.medal}
                   </span>
                   <div className="text-xl font-mono font-bold uppercase text-amber-500">
-                    {userRank?.medal || "Nenhuma"}
+                    {userRank?.medal || labels.none}
                   </div>
                 </div>
               </div>
 
               <div className="mt-8 pt-6 border-t border-border/10 flex flex-col gap-3">
-                <Button className="w-full h-11 font-mono font-bold bg-primary text-primary-foreground group">
-                  <Share2 className="h-4 w-4 mr-2" /> Partilhar Arena
-                </Button>
-                <Button
-                  variant="outline"
-                  className="w-full h-11 font-mono text-xs border-primary/30 text-primary hover:bg-primary/5 uppercase font-black tracking-widest"
-                  onClick={handleRestart}
-                >
-                  <RotateCcw className="h-3.5 w-3.5 mr-2" />{" "}
-                  {labels.restartEvent}
-                </Button>
                 <Button
                   variant="ghost"
-                  className="w-full h-11 font-mono text-xs opacity-50 hover:opacity-100"
+                  className="w-full h-11 font-mono text-xs opacity-50 hover:opacity-100 cursor-pointer"
                   onClick={() => router.push("/events")}
                 >
                   <ArrowLeft className="h-3.5 w-3.5 mr-2" /> {labels.back}
@@ -256,7 +205,7 @@ export default function EventFinishResults({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 2.5 }}
-              className="rounded-sm border border-border bg-card/20 overflow-hidden glass"
+              className="rounded-sm border border-border bg-card/20 overflow-hidden glass mt-3"
             >
               <div className="px-6 py-4 border-b border-border bg-muted/10 font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center justify-between">
                 {labels.fullRanking}
@@ -273,7 +222,7 @@ export default function EventFinishResults({
                         {labels.score}
                       </th>
                       <th className="px-6 py-4 font-bold text-right">
-                        Medalha
+                        {labels.medal}
                       </th>
                     </tr>
                   </thead>
@@ -284,7 +233,7 @@ export default function EventFinishResults({
                         className={cn(
                           "border-b border-border/20 last:border-0 hover:bg-muted/5 transition-colors",
                           p.userId === currentUser?.id &&
-                            "bg-primary/5 border-primary/20",
+                          "bg-primary/5 border-primary/20",
                         )}
                       >
                         <td className="px-6 py-4 font-bold">
@@ -362,7 +311,11 @@ function PodiumPosition({
   show: boolean;
   isWinner?: boolean;
 }) {
-  if(!participant) return null;
+  const { locale } = useTranslation();
+  const labels =
+    labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLocale.en;
+
+  if (!participant) return null;
   return (
     <div className="flex flex-col items-center group w-24 md:w-40 relative">
       <AnimatePresence>
@@ -372,11 +325,11 @@ function PodiumPosition({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay }}
-              className="absolute -top-16 flex flex-col items-center gap-2"
+              className="absolute bottom-full mb-6 flex flex-col items-center w-full z-30"
             >
               <div
                 className={cn(
-                  "w-12 h-12 md:w-16 md:h-16 rounded-full border-2 bg-card flex items-center justify-center shadow-xl mb-3",
+                  "w-12 h-12 md:w-16 md:h-16 rounded-full border-2 bg-card flex items-center justify-center shadow-xl mb-2",
                   isWinner
                     ? "border-amber-500"
                     : rank === 2
@@ -388,10 +341,10 @@ function PodiumPosition({
                   {participant.user.name.substring(0, 2).toUpperCase()}
                 </span>
               </div>
-              <span className="text-[10px] font-mono font-bold mb-10 truncate max-w-full">
+              <span className="text-[10px] font-mono font-bold truncate max-w-full">
                 {participant.user.name.substring(0, 8)}...
               </span>
-              <span className="text-[9px] font-mono text-muted-foreground uppercase">
+              <span className="text-[9px] font-mono text-muted-foreground uppercase mt-0.5">
                 {participant.totalScore.toFixed(1)} pts
               </span>
             </motion.div>
@@ -421,7 +374,7 @@ function PodiumPosition({
                 {rank}
               </span>
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest mt-2 opacity-50">
-                Lugar
+                {labels.place}
               </span>
               {isWinner && (
                 <motion.div
