@@ -247,32 +247,69 @@ export function Header() {
         {/* Mobile Menu */}
         <div
           className={cn(
-            " transition-all duration-400 md:hidden bg-background overflow-hidden",
+            "transition-all duration-400 md:hidden bg-background",
             isMobileMenuOpen
-              ? "max-h-125 opacity-100 pt-4"
-              : "max-h-0 opacity-0",
+              ? "max-h-[calc(100vh-6rem)] opacity-100 pt-4 overflow-y-auto"
+              : "max-h-0 opacity-0 overflow-hidden",
           )}
         >
           <div className="flex flex-col gap-1 border-t border-border/50 pt-4">
-            {navItems.map((item, index) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={cn(
-                  "flex items-center gap-3 rounded-lg px-4 py-3.5 font-mono text-sm uppercase tracking-widest transition-all duration-200",
-                  isActive(item.href)
-                    ? "text-primary bg-primary/5"
-                    : "text-muted-foreground active:bg-secondary hover:text-foreground",
-                )}
-                style={{ animationDelay: `${index * 50}ms` }}
-              >
-                <span className="text-primary">{">"}</span>
-                {item.label}
-              </Link>
-            ))}
+            {status === "authenticated" &&
+              navItems.map((item, index) => (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 rounded-lg px-4 py-3.5 font-mono text-sm uppercase tracking-widest transition-all duration-200",
+                    isActive(item.href)
+                      ? "text-primary bg-primary/5"
+                      : "text-muted-foreground active:bg-secondary hover:text-foreground",
+                  )}
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
+                  <span className="text-primary">{">"}</span>
+                  {item.label}
+                </Link>
+              ))}
 
             <div className="mt-4 flex flex-col gap-3 px-4 pb-6 border-t border-border/50 pt-6">
+              <div className="flex bg-secondary/30 rounded-lg p-0.5 border border-border/50">
+                <button
+                  onClick={() => setLocale("pt")}
+                  className={cn(
+                    "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
+                    locale === "pt"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground",
+                  )}
+                >
+                  PT
+                </button>
+                <button
+                  onClick={() => setLocale("en")}
+                  className={cn(
+                    "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
+                    locale === "en"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground",
+                  )}
+                >
+                  EN
+                </button>
+                <button
+                  onClick={() => setLocale("fr")}
+                  className={cn(
+                    "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
+                    locale === "fr"
+                      ? "bg-primary text-primary-foreground shadow-sm"
+                      : "text-muted-foreground",
+                  )}
+                >
+                  FR
+                </button>
+              </div>
+
               {status === "authenticated" ? (
                 <>
                   <Link
@@ -291,30 +328,6 @@ export function Header() {
                 </>
               ) : (
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="col-span-2 flex bg-secondary/30 rounded-lg p-0.5 mb-2 border border-border/50">
-                    <button
-                      onClick={() => setLocale("pt")}
-                      className={cn(
-                        "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
-                        locale === "pt"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      Português
-                    </button>
-                    <button
-                      onClick={() => setLocale("en")}
-                      className={cn(
-                        "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
-                        locale === "en"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      English
-                    </button>
-                  </div>
                   <Link
                     href="/login"
                     onClick={() => setIsMobileMenuOpen(false)}

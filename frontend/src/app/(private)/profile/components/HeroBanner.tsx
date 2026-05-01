@@ -9,9 +9,39 @@ import type { User, UserProfile } from "@/types/user";
 import type { UserModuleProgress } from "@/types/progression";
 
 const labelsByLocale = {
-  pt: { since: "Desde", totalXp: "XP Total", bestModule: "Melhor módulo", sessions: "Sessões", level: "Nível" },
-  en: { since: "Since", totalXp: "Total XP", bestModule: "Best module", sessions: "Sessions", level: "Level" },
-  fr: { since: "Depuis", totalXp: "XP total", bestModule: "Meilleur module", sessions: "Sessions", level: "Niveau" },
+  pt: {
+    since: "Desde",
+    totalXp: "XP Total",
+    bestModule: "Melhor módulo",
+    sessions: "Sessões",
+    level: "Nível",
+    fallbackName: "Neo Coder",
+    fallbackUsername: "recruta",
+    fallbackBio: "Carregando bio...",
+    fallbackCountry: "Terra",
+  },
+  en: {
+    since: "Since",
+    totalXp: "Total XP",
+    bestModule: "Best module",
+    sessions: "Sessions",
+    level: "Level",
+    fallbackName: "Neo Coder",
+    fallbackUsername: "recruit",
+    fallbackBio: "Loading bio...",
+    fallbackCountry: "Earth",
+  },
+  fr: {
+    since: "Depuis",
+    totalXp: "XP total",
+    bestModule: "Meilleur module",
+    sessions: "Sessions",
+    level: "Niveau",
+    fallbackName: "Neo Coder",
+    fallbackUsername: "recrue",
+    fallbackBio: "Chargement de la bio...",
+    fallbackCountry: "Terre",
+  },
 };
 
 interface HeroBannerProps {
@@ -100,7 +130,7 @@ export function HeroBanner({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h1 className="text-2xl font-mono font-bold text-foreground tracking-tight">
-              {user?.name || "Neo Coder"}
+              {user?.name || labels.fallbackName}
             </h1>
             <Badge className="font-mono text-[10px] bg-primary/15 text-primary border border-primary/30 rounded-sm">
               Lv.{topModule.level}
@@ -110,16 +140,16 @@ export function HeroBanner({
             </Badge>
           </div>
           <p className="text-sm text-muted-foreground font-mono mt-0.5">
-            @{profile?.username || "recruta"}
+            @{profile?.username || labels.fallbackUsername}
           </p>
           <p className="text-xs text-muted-foreground mt-1.5 max-w-md">
-            {profile?.bio || "Carregando bio..."}
+            {profile?.bio || labels.fallbackBio}
           </p>
 
           <div className="flex flex-wrap gap-3 mt-3 text-xs text-muted-foreground font-mono">
             <span className="flex items-center gap-1">
               <MapPin className="h-3 w-3" />
-              {profile?.country || "Earth"}
+              {profile?.country || labels.fallbackCountry}
             </span>
             <span className="flex items-center gap-1">
               <Mail className="h-3 w-3" />
@@ -160,7 +190,7 @@ export function HeroBanner({
             />
           </div>
           <span className="text-[10px] font-mono text-primary shrink-0">
-            Nível {topModule.level + 1}
+            {labels.level} {topModule.level + 1}
           </span>
         </div>
         <div className="flex flex-wrap gap-1.5 mt-3">

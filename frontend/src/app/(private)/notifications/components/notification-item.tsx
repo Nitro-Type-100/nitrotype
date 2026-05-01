@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { formatDistanceToNow } from "date-fns";
-import { ptBR, enUS } from "date-fns/locale";
+import { ptBR, enUS, fr } from "date-fns/locale";
 import {
   Notification,
   NotificationType,
@@ -21,16 +21,16 @@ const typeIcons: Record<NotificationType, string> = {
   [NotificationType.DIRECT_MESSAGE]: "💬",
 };
 
-const typeNames: Record<NotificationType, Record<string, string>> = {
-  [NotificationType.SYSTEM]: { pt: "Sistema", en: "System" },
-  [NotificationType.COMMUNITY]: { pt: "Comunidade", en: "Community" },
-  [NotificationType.EVENT]: { pt: "Evento", en: "Event" },
-  [NotificationType.DIRECT_MESSAGE]: { pt: "Mensagem", en: "Message" },
-};
-
 export function NotificationItem({ notification }: NotificationItemProps) {
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const { mutate: readNotification } = useReadNotification();
+
+  const typeLabels: Record<NotificationType, string> = {
+    [NotificationType.SYSTEM]: t("notifications.types.system"),
+    [NotificationType.COMMUNITY]: t("notifications.types.community"),
+    [NotificationType.EVENT]: t("notifications.types.event"),
+    [NotificationType.DIRECT_MESSAGE]: t("notifications.types.message"),
+  };
 
   const handleRead = () => {
     if (!notification.isRead) {
@@ -38,7 +38,7 @@ export function NotificationItem({ notification }: NotificationItemProps) {
     }
   };
 
-  const dateLocale = locale === "pt" ? ptBR : enUS;
+  const dateLocale = locale === "pt" ? ptBR : locale === "fr" ? fr : enUS;
 
   return (
     <motion.div
@@ -59,8 +59,7 @@ export function NotificationItem({ notification }: NotificationItemProps) {
       <div className="flex-1 min-w-0">
         <div className="flex items-center justify-between mb-1">
           <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">
-            {typeNames[notification.type][locale] ||
-              typeNames[notification.type]["en"]}
+            {typeLabels[notification.type]}
           </span>
           <span className="text-[10px] font-mono text-muted-foreground">
             {formatDistanceToNow(new Date(notification.createdAt), {

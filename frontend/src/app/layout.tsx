@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   publisher: "Ehsan Ghaffar",
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "pt_PT",
     url: "/",
     title: "EINCODE — Ehsan Ghaffar's Digital Laboratory",
     description:
@@ -95,7 +95,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="pt"
       suppressHydrationWarning
       className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
     >

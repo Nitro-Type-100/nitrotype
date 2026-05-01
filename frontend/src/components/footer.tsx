@@ -140,7 +140,7 @@ export function Footer() {
           </div>
 
           <p className="font-mono text-xs text-muted-foreground text-center sm:text-right">
-            © {new Date().getFullYear()} 42 NHC — All rights reserved
+            © {new Date().getFullYear()} 42 NHC — {t("home.footer.rights_reserved")}
           </p>
         </div>
       </div>

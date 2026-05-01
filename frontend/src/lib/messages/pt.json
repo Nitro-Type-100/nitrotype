@@ -44,7 +44,15 @@
     "new_here": "Novo aqui?",
     "inactive_account": "Conta inativa?",
     "activate_now": "Ativar agora",
-    "back_to_dashboard": "VOLTAR AO DASHBOARD"
+    "back_to_dashboard": "VOLTAR AO DASHBOARD",
+    "view": {
+      "visual": "Visual",
+      "terminal": "Terminal"
+    },
+    "errors": {
+      "invalid_credentials": "Credenciais inválidas.",
+      "login_failed": "Falha ao iniciar sessão. Tenta novamente."
+    }
   },
   "nav": {
     "dashboard": "Painel",
@@ -89,6 +97,23 @@
       "go_home": "Ir para início"
     }
   },
+  "notifications": {
+    "title": "Notificações",
+    "mark_all_read": "Marcar todas como lidas",
+    "syncing": "Sincronizando feed de notificações...",
+    "load_more": "Carregar transmissões anteriores",
+    "feed_end": "Fim do feed oficial de comunicações",
+    "empty": {
+      "title": "Silêncio total",
+      "subtitle": "Não tens notificações recentes. Nós avisamos-te quando houver novidades."
+    },
+    "types": {
+      "system": "Sistema",
+      "community": "Comunidade",
+      "event": "Evento",
+      "message": "Mensagem"
+    }
+  },
   "workbench": {
     "kicker": "Em Progresso",
     "title": "Workbench",
@@ -109,7 +134,27 @@
     "read_more": "ler mais"
   },
   "theme": {
-    "select_theme": "Selecionar Tema"
+    "select_theme": "Selecionar Tema",
+    "colors": "Cores",
+    "light": "Claro",
+    "dark": "Escuro",
+    "system": "Sistema",
+    "switch_to": "Mudar para",
+    "change_color": "Mudar tema de cor"
+  },
+  "typing": {
+    "rank_titles": {
+      "novice": "Coder Novato",
+      "junior": "Script Júnior",
+      "ninja": "Ninja da Sintaxe",
+      "master": "Mestre Binário",
+      "architect": "Arquiteto de Kernel"
+    }
+  },
+  "events": {
+    "error": {
+      "load_failed": "Falha ao carregar eventos. Tenta novamente mais tarde."
+    }
   },
   "projects": {
     "kicker": "Artefatos",

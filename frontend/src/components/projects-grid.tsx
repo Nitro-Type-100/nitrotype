@@ -218,7 +218,9 @@ export function ProjectsGrid() {
                     project.status === "archived" && "bg-muted-foreground",
                   )}
                 />
-                <span className="font-mono text-xs text-muted-foreground">{project.status}</span>
+                <span className="font-mono text-xs text-muted-foreground">
+                  {labels[project.status as keyof typeof labels]}
+                </span>
               </div>
 
               <div

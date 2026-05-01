@@ -38,6 +38,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("pt");
 
   useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  useEffect(() => {
     const nextLocale = (() => {
       const savedLocale = localStorage.getItem("locale");
       if (savedLocale === "en" || savedLocale === "pt" || savedLocale === "fr") {
@@ -89,7 +93,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ locale, setLocale, t, messages: translations[locale] }}>
+    <LanguageContext.Provider
+      value={{ locale, setLocale, t, messages: translations[locale] }}
+    >
       {children}
     </LanguageContext.Provider>
   );

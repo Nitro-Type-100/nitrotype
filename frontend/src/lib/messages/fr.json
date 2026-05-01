@@ -44,7 +44,15 @@
     "new_here": "Nouveau ici ?",
     "inactive_account": "Compte inactif ?",
     "activate_now": "Activer maintenant",
-    "back_to_dashboard": "RETOUR AU TABLEAU DE BORD"
+    "back_to_dashboard": "RETOUR AU TABLEAU DE BORD",
+    "view": {
+      "visual": "Visuel",
+      "terminal": "Terminal"
+    },
+    "errors": {
+      "invalid_credentials": "Identifiants invalides.",
+      "login_failed": "Échec de la connexion. Veuillez réessayer."
+    }
   },
   "nav": {
     "dashboard": "Tableau de bord",
@@ -89,6 +97,23 @@
       "go_home": "Accueil"
     }
   },
+  "notifications": {
+    "title": "Notifications",
+    "mark_all_read": "Tout marquer comme lu",
+    "syncing": "Synchronisation du fil de notifications...",
+    "load_more": "Charger les diffusions précédentes",
+    "feed_end": "Fin du fil officiel des communications",
+    "empty": {
+      "title": "Silence total",
+      "subtitle": "Vous n'avez pas de notifications récentes. Nous vous préviendrons dès qu'il y aura du nouveau."
+    },
+    "types": {
+      "system": "Système",
+      "community": "Communauté",
+      "event": "Événement",
+      "message": "Message"
+    }
+  },
   "workbench": {
     "kicker": "En cours",
     "title": "Atelier",
@@ -109,7 +134,27 @@
     "read_more": "lire la suite"
   },
   "theme": {
-    "select_theme": "Sélectionner le thème"
+    "select_theme": "Sélectionner le thème",
+    "colors": "Couleurs",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "switch_to": "Basculer vers",
+    "change_color": "Changer le thème de couleur"
+  },
+  "typing": {
+    "rank_titles": {
+      "novice": "Codeur novice",
+      "junior": "Junior Script",
+      "ninja": "Ninja de la syntaxe",
+      "master": "Maître binaire",
+      "architect": "Architecte du noyau"
+    }
+  },
+  "events": {
+    "error": {
+      "load_failed": "Impossible de charger les événements. Veuillez réessayer plus tard."
+    }
   },
   "projects": {
     "kicker": "Artefacts",

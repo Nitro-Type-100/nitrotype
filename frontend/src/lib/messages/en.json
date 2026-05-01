@@ -44,7 +44,15 @@
     "new_here": "New here?",
     "inactive_account": "Inactive account?",
     "activate_now": "Activate now",
-    "back_to_dashboard": "BACK TO DASHBOARD"
+    "back_to_dashboard": "BACK TO DASHBOARD",
+    "view": {
+      "visual": "Visual",
+      "terminal": "Terminal"
+    },
+    "errors": {
+      "invalid_credentials": "Invalid credentials.",
+      "login_failed": "Failed to sign in. Please try again."
+    }
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -89,6 +97,23 @@
       "go_home": "Go home"
     }
   },
+  "notifications": {
+    "title": "Notifications",
+    "mark_all_read": "Mark all as read",
+    "syncing": "Syncing notifications feed...",
+    "load_more": "Load previous broadcasts",
+    "feed_end": "End of the official communications feed",
+    "empty": {
+      "title": "Total silence",
+      "subtitle": "You don't have any recent notifications. We'll let you know when something's up."
+    },
+    "types": {
+      "system": "System",
+      "community": "Community",
+      "event": "Event",
+      "message": "Message"
+    }
+  },
   "workbench": {
     "kicker": "Work in Progress",
     "title": "Workbench",
@@ -109,7 +134,27 @@
     "read_more": "read more"
   },
   "theme": {
-    "select_theme": "Select Theme"
+    "select_theme": "Select Theme",
+    "colors": "Colors",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "switch_to": "Switch to",
+    "change_color": "Change color theme"
+  },
+  "typing": {
+    "rank_titles": {
+      "novice": "Novice Coder",
+      "junior": "Script Junior",
+      "ninja": "Syntax Ninja",
+      "master": "Binary Master",
+      "architect": "Kernel Architect"
+    }
+  },
+  "events": {
+    "error": {
+      "load_failed": "Failed to load events. Please try again later."
+    }
   },
   "projects": {
     "kicker": "Artifacts",

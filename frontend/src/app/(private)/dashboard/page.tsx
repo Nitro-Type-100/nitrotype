@@ -28,6 +28,7 @@ const labelsByLocale = {
     noEventsTitle: "Nenhum evento encontrado",
     noEventsDesc:
       "Tenta ajustar os teus filtros ou pesquisa para encontrar o que procuras.",
+    recentXp: "Últimos XP",
   },
   en: {
     featuredOfficial: "Official Highlight",
@@ -45,6 +46,7 @@ const labelsByLocale = {
     noEventsTitle: "No events found",
     noEventsDesc:
       "Try adjusting your filters or search to find what you are looking for.",
+    recentXp: "Recent XP",
   },
   fr: {
     featuredOfficial: "Sélection officielle",
@@ -62,6 +64,7 @@ const labelsByLocale = {
     noEventsTitle: "Aucun événement trouvé",
     noEventsDesc:
       "Essayez d'ajuster vos filtres ou votre recherche pour trouver ce que vous cherchez.",
+    recentXp: "XP récents",
   },
 };
 
@@ -88,7 +91,7 @@ export default function EventsPage() {
             >
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest">
-                  Últimos XP
+                  {labels.recentXp}
                 </span>
                 <div className="flex-1 h-px bg-border" />
               </div>

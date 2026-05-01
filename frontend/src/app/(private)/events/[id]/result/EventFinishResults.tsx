@@ -38,6 +38,23 @@ const labelsByLocale = {
     xp: "XP",
     restartEvent: "Reiniciar Evento",
     featureInProgress: "Funcionalidade em desenvolvimento",
+    featureInProgressDescription:
+      "A funcionalidade de reiniciar evento estará disponível brevemente.",
+    syncingRankings: "Sincronizando rankings...",
+    eventNotFound: "Erro: Dados do evento não encontrados.",
+    backSimple: "Voltar",
+    yourPerformance: "O Teu Desempenho",
+    statusLabel: "Estado",
+    statusFinished: "Finalizado",
+    statusUnranked: "Não classificado",
+    totalScore: "Score Total",
+    medal: "Medalha",
+    medalNone: "Nenhuma",
+    shareArena: "Partilhar Arena",
+    userLabel: "Utilizador",
+    place: "Lugar",
+    pointsShort: "pts",
+    you: "Tu",
   },
   en: {
     back: "Back to Events",
@@ -52,6 +69,54 @@ const labelsByLocale = {
     xp: "XP",
     restartEvent: "Restart Event",
     featureInProgress: "Feature in progress",
+    featureInProgressDescription:
+      "Restarting the event will be available soon.",
+    syncingRankings: "Syncing rankings...",
+    eventNotFound: "Error: Event data not found.",
+    backSimple: "Back",
+    yourPerformance: "Your Performance",
+    statusLabel: "Status",
+    statusFinished: "Finished",
+    statusUnranked: "Unranked",
+    totalScore: "Total Score",
+    medal: "Medal",
+    medalNone: "None",
+    shareArena: "Share Arena",
+    userLabel: "User",
+    place: "Place",
+    pointsShort: "pts",
+    you: "You",
+  },
+  fr: {
+    back: "Retour aux événements",
+    fullRanking: "Classement complet",
+    officialResults: "Résultats officiels",
+    arenaStats: "Stats d'arène",
+    overview: "Aperçu",
+    rank: "Rang",
+    programmer: "Programmeur",
+    score: "Score",
+    time: "Temps",
+    xp: "XP",
+    restartEvent: "Relancer l'événement",
+    featureInProgress: "Fonctionnalité en cours",
+    featureInProgressDescription:
+      "Le redémarrage de l'événement sera bientôt disponible.",
+    syncingRankings: "Synchronisation des classements...",
+    eventNotFound: "Erreur : données de l'événement introuvables.",
+    backSimple: "Retour",
+    yourPerformance: "Votre performance",
+    statusLabel: "Statut",
+    statusFinished: "Terminé",
+    statusUnranked: "Non classé",
+    totalScore: "Score total",
+    medal: "Médaille",
+    medalNone: "Aucune",
+    shareArena: "Partager l'arène",
+    userLabel: "Utilisateur",
+    place: "Place",
+    pointsShort: "pts",
+    you: "Vous",
   },
 };
 
@@ -92,7 +157,7 @@ export default function EventFinishResults({
       <div className="min-h-screen bg-background flex flex-col items-center justify-center font-mono">
         <Loader2 className="w-8 h-8 text-primary animate-spin mb-4" />
         <span className="text-xs uppercase tracking-widest opacity-50">
-          Sincronizando Rankings...
+          {labels.syncingRankings}
         </span>
       </div>
     );
@@ -102,14 +167,14 @@ export default function EventFinishResults({
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center font-mono">
         <span className="text-red-500 text-xs uppercase">
-          Erro: Dados do evento não encontrados.
+          {labels.eventNotFound}
         </span>
         <Button
           variant="link"
           onClick={() => router.push("/events")}
           className="mt-4"
         >
-          Voltar
+          {labels.backSimple}
         </Button>
       </div>
     );
@@ -120,8 +185,7 @@ export default function EventFinishResults({
 
   const handleRestart = () => {
     toast.info(labels.featureInProgress, {
-      description:
-        "A funcionalidade de reiniciar evento estará disponível brevemente.",
+      description: labels.featureInProgressDescription,
       icon: <RotateCcw className="w-4 h-4 text-primary" />,
     });
   };
@@ -191,7 +255,7 @@ export default function EventFinishResults({
               </div>
 
               <div className="text-[10px] font-mono font-bold text-primary uppercase tracking-widest mb-6">
-                O Teu Desempenho
+                {labels.yourPerformance}
               </div>
 
               <div className="flex items-center gap-4 mb-8">
@@ -200,10 +264,10 @@ export default function EventFinishResults({
                 </div>
                 <div>
                   <h3 className="font-mono font-bold text-lg leading-none mb-1">
-                    {currentUser?.name || "Tu"}
+                    {currentUser?.name || labels.you}
                   </h3>
                   <p className="text-[10px] text-muted-foreground uppercase font-mono tracking-tighter">
-                    Status: {userRank ? "Finalizado" : "Não classificado"}
+                    {labels.statusLabel}: {userRank ? labels.statusFinished : labels.statusUnranked}
                   </p>
                 </div>
               </div>
@@ -211,7 +275,7 @@ export default function EventFinishResults({
               <div className="grid grid-cols-2 gap-4 mb-8">
                 <div className="space-y-1">
                   <span className="text-[9px] font-mono text-muted-foreground uppercase">
-                    Score Total
+                    {labels.totalScore}
                   </span>
                   <div className="text-xl font-mono font-bold">
                     {userRank?.totalScore.toFixed(1) || "0"}
@@ -219,17 +283,17 @@ export default function EventFinishResults({
                 </div>
                 <div className="space-y-1">
                   <span className="text-[10px] font-mono text-muted-foreground uppercase">
-                    Medalha
+                    {labels.medal}
                   </span>
                   <div className="text-xl font-mono font-bold uppercase text-amber-500">
-                    {userRank?.medal || "Nenhuma"}
+                    {userRank?.medal || labels.medalNone}
                   </div>
                 </div>
               </div>
 
               <div className="mt-8 pt-6 border-t border-border/10 flex flex-col gap-3">
                 <Button className="w-full h-11 font-mono font-bold bg-primary text-primary-foreground group">
-                  <Share2 className="h-4 w-4 mr-2" /> Partilhar Arena
+                  <Share2 className="h-4 w-4 mr-2" /> {labels.shareArena}
                 </Button>
                 <Button
                   variant="outline"
@@ -268,12 +332,12 @@ export default function EventFinishResults({
                   <thead>
                     <tr className="border-b border-border/50 text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
                       <th className="px-6 py-4 font-bold">{labels.rank}</th>
-                      <th className="px-6 py-4 font-bold">User</th>
+                      <th className="px-6 py-4 font-bold">{labels.userLabel}</th>
                       <th className="px-6 py-4 font-bold text-right">
                         {labels.score}
                       </th>
                       <th className="px-6 py-4 font-bold text-right">
-                        Medalha
+                        {labels.medal}
                       </th>
                     </tr>
                   </thead>
@@ -392,7 +456,7 @@ function PodiumPosition({
                 {participant.user.name.substring(0, 8)}...
               </span>
               <span className="text-[9px] font-mono text-muted-foreground uppercase">
-                {participant.totalScore.toFixed(1)} pts
+                {participant.totalScore.toFixed(1)} {labels.pointsShort}
               </span>
             </motion.div>
 
@@ -421,7 +485,7 @@ function PodiumPosition({
                 {rank}
               </span>
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest mt-2 opacity-50">
-                Lugar
+                {labels.place}
               </span>
               {isWinner && (
                 <motion.div

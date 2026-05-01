@@ -76,6 +76,19 @@ export default function CommunityPageClient() {
       </div>
     );
   }
+
+  const memberPanelTarget = selectedChannel ?? selectedDM;
+  const memberPanelMembers = selectedChannel
+    ? selectedChannelMembers
+    : selectedDMMembers;
+  const memberPanelRole = selectedChannel ? "GROUP_OWNER" : "GROUP_MEMBER";
+  const memberPanelDescription =
+    selectedChannel?.description ??
+    (selectedDM ? `@${selectedDM.username}` : "");
+  const memberPanelCount =
+    selectedChannel?.memberCount ?? selectedDMMembers.length;
+  const memberPanelPrivate = selectedChannel?.isPrivate ?? true;
+
   return (
     <div className="h-[100dvh] flex flex-col overflow-hidden">
       <Header />
@@ -218,26 +231,31 @@ export default function CommunityPageClient() {
 
           {/* Right — member panel */}
           <AnimatePresence>
-            {memberPanelOpen && (selectedChannel || selectedDM) && (
-              <motion.div
-                key="member-panel"
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: 200 }}
-                exit={{ opacity: 0, width: 0 }}
-                transition={{ duration: 0.2 }}
-                className="hidden lg:flex border-l border-border bg-background overflow-hidden shrink-0"
-              >
-                <div className="w-[200px]">
+            {memberPanelOpen && memberPanelTarget && (
+              <>
+                <motion.div
+                  key="member-panel-overlay"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  className="fixed inset-0 bg-background/60 backdrop-blur-sm z-40 lg:hidden"
+                  onClick={() => setMemberPanelOpen(false)}
+                />
+                <motion.div
+                  key="member-panel-mobile"
+                  initial={{ x: 280 }}
+                  animate={{ x: 0 }}
+                  exit={{ x: 280 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 28 }}
+                  className="fixed right-0 top-0 bottom-0 w-72 border-l border-border bg-background z-50 lg:hidden"
+                >
                   <MemberPanel
-                    members={selectedChannel ? selectedChannelMembers : selectedDMMembers}
-                    currentUserRole={selectedChannel ? "GROUP_OWNER" : "GROUP_MEMBER"}
-                    channelName={selectedChannel?.name ?? selectedDM?.name ?? ""}
-                    channelDescription={
-                      selectedChannel?.description ??
-                      (selectedDM ? `@${selectedDM.username}` : "")
-                    }
-                    memberCount={selectedChannel?.memberCount ?? selectedDMMembers.length}
-                    isPrivate={selectedChannel?.isPrivate ?? true}
+                    members={memberPanelMembers}
+                    currentUserRole={memberPanelRole}
+                    channelName={memberPanelTarget.name}
+                    channelDescription={memberPanelDescription}
+                    memberCount={memberPanelCount}
+                    isPrivate={memberPanelPrivate}
                     onRoleChange={
                       selectedChannel ? handleUpdateChannelMemberRole : undefined
                     }
@@ -246,8 +264,34 @@ export default function CommunityPageClient() {
                     }
                     onBanMember={selectedChannel ? handleBanChannelMember : undefined}
                   />
-                </div>
-              </motion.div>
+                </motion.div>
+                <motion.div
+                  key="member-panel-desktop"
+                  initial={{ opacity: 0, width: 0 }}
+                  animate={{ opacity: 1, width: 200 }}
+                  exit={{ opacity: 0, width: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="hidden lg:flex border-l border-border bg-background overflow-hidden shrink-0"
+                >
+                  <div className="w-[200px]">
+                    <MemberPanel
+                      members={memberPanelMembers}
+                      currentUserRole={memberPanelRole}
+                      channelName={memberPanelTarget.name}
+                      channelDescription={memberPanelDescription}
+                      memberCount={memberPanelCount}
+                      isPrivate={memberPanelPrivate}
+                      onRoleChange={
+                        selectedChannel ? handleUpdateChannelMemberRole : undefined
+                      }
+                      onRemoveMember={
+                        selectedChannel ? handleRemoveChannelMember : undefined
+                      }
+                      onBanMember={selectedChannel ? handleBanChannelMember : undefined}
+                    />
+                  </div>
+                </motion.div>
+              </>
             )}
           </AnimatePresence>
         </div>

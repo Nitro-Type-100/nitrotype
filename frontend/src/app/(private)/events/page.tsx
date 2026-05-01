@@ -34,7 +34,7 @@ function deriveApiParams(filter: ActiveFilter): {
 
 export default function EventsPage() {
   const router = useRouter();
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const [activeFilter, setActiveFilter] = useState<ActiveFilter>({
     kind: "ALL",
   });
@@ -61,9 +61,7 @@ export default function EventsPage() {
   if (isError) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center font-mono text-destructive">
-        <p className="text-center">
-          Failed to load events. Please try again later.
-        </p>
+        <p className="text-center">{t("events.error.load_failed")}</p>
       </div>
     );
   }

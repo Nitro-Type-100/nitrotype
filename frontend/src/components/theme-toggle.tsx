@@ -4,8 +4,10 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { Sun, Moon, Monitor } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/lib/i18n";
 
 export function ThemeToggle() {
+  const { t } = useTranslation();
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -23,8 +25,8 @@ export function ThemeToggle() {
   }
 
   const themes = [
-    { value: "light", icon: Sun, label: "Light" },
-    { value: "dark", icon: Moon, label: "Dark" },
+    { value: "light", icon: Sun, label: t("theme.light") },
+    { value: "dark", icon: Moon, label: t("theme.dark") },
   ];
 
   // Handle undefined theme - default to "dark" as per layout.tsx defaultTheme
@@ -46,6 +48,12 @@ export function ThemeToggle() {
   const themeIndex = themes.findIndex((t) => t.value === currentTheme);
   const nextIndex = themeIndex >= 0 ? (themeIndex + 1) % themes.length : 0;
   const nextTheme = themes[nextIndex];
+  const resolvedThemeLabel =
+    resolvedTheme === "light"
+      ? t("theme.light")
+      : resolvedTheme === "dark"
+        ? t("theme.dark")
+        : t("theme.system");
 
   return (
     <button
@@ -54,11 +62,11 @@ export function ThemeToggle() {
         "group relative flex size-8 items-center justify-center rounded",
         "text-muted-foreground transition-all duration-200 hover:text-primary"
       )}
-      aria-label={`Switch to ${nextTheme.label} theme`}
+      aria-label={`${t("theme.switch_to")} ${nextTheme.label}`}
     >
       <CurrentIcon className="size-4" />
       <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-card px-2 py-0.5 font-mono text-[10px] text-muted-foreground opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-        {resolvedTheme ?? currentTheme}
+        {resolvedThemeLabel}
       </span>
     </button>
   );
