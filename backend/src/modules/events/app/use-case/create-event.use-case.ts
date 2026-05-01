@@ -51,7 +51,8 @@ export class CreateEventUseCase {
     });
 
     if (!user.isAdmin()) event.addParticipant(participant);
-    await this.eventRepo.save(event);
+    user.progress?.addEvent();
+    await Promise.all([this.userRepo.save(user), this.eventRepo.save(event)]);
     return event.publicData();
   }
 }
