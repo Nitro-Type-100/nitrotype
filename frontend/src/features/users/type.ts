@@ -44,6 +44,8 @@ export type ApiUser = {
         rank: number;
         rankTitle: string;
         lastActivityAt: string;
+        totalEvents: number;
+        eventsWon: number;
         createdAt: string;
         updatedAt: string;
     } | null;
