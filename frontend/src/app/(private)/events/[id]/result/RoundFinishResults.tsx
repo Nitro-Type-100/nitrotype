@@ -1,6 +1,7 @@
 import { RoundResultPayload } from "@/features/events/hooks/use-event-socket";
 import { motion } from "framer-motion";
 import { TrendingUp, Target, Award, Clock, Zap } from "lucide-react";
+import { Header } from "@/components/header";
 
 export const RoundFinishResults = ({ result }: { result: RoundResultPayload }) => {
   const stats = [
@@ -42,6 +43,7 @@ export const RoundFinishResults = ({ result }: { result: RoundResultPayload }) =
       animate={{ opacity: 1, y: 0 }}
       className="w-full max-w-3xl mx-auto my-auto bg-card/30 glass border border-primary/20 rounded-2xl p-8 overflow-hidden relative"
     >
+      <Header />
       <div className="absolute top-0 right-0 p-4 opacity-10">
         <Award className="w-32 h-32 text-primary" />
       </div>
