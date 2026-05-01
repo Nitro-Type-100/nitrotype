@@ -19,7 +19,8 @@ import { EventStatus } from "@modules/events/domain/entities/enums/event-status"
 import { EventType } from "@modules/events/domain/entities/enums/event-type";
 import { SubmitResultRoundInput } from "../../presentation/inputs/submit-result-round.input";
 import { SubmitRoundResultsUseCase } from "../use-case/submit-round-results.use-case";
-import { GetTotalWinParticipantUseCase } from "../use-case/get-total-win-participant.use-case";
+import { GetUserEventXpTransactionsUseCase } from "../use-case/get-user-event-xp-transactions.use-case";
+import { GetUserEventWinsUseCase } from "../use-case/get-user-event-wins.use-case";
 
 @Injectable()
 export class EventService {
@@ -37,7 +38,8 @@ export class EventService {
     private readonly _startRound: StartRoundUseCase,
     private readonly getEvents: GetEventsUseCase,
     private readonly submitRound: SubmitRoundResultsUseCase,
-    private readonly getTotalWinParticipant: GetTotalWinParticipantUseCase,
+    private readonly getUserEventXpTransactionsUseCase: GetUserEventXpTransactionsUseCase,
+    private readonly getUserEventWinsUseCase: GetUserEventWinsUseCase,
   ) {}
 
   createNewEvent(input: CreateEventInput, creatorId: string) {
@@ -100,7 +102,11 @@ export class EventService {
     return this._startRound.execute(eventId);
   }
 
-  totalWinParticipant(userId: string, eventId: string) {
-    return this.getTotalWinParticipant.execute(userId, eventId);
+  getUserEventXpTransactions(userId: string) {
+    return this.getUserEventXpTransactionsUseCase.execute(userId);
+  }
+
+  getUserEventWins(userId: string) {
+    return this.getUserEventWinsUseCase.execute(userId);
   }
 }

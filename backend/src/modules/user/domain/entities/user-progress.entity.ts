@@ -23,6 +23,8 @@ interface UserProgressProps {
   level?: number;
   rank?: number;
   rankTitle?: string | null;
+  eventsWon?: number;
+  totalEvents?: number;
   lastActivityAt?: Date | null;
   createdAt?: Date;
   updatedAt?: Date;
@@ -35,6 +37,8 @@ export class UserProgressEntity extends BaseEntity {
   private _level: number;
   private _rank: number;
   private _rankTitle: string;
+  private _eventsWon: number;
+  private _totalEvents: number;
   private _lastActivityAt: Date | null;
   private _transactions: XpTransactionEntity[] = [];
 
@@ -44,7 +48,10 @@ export class UserProgressEntity extends BaseEntity {
     this._totalXp = p.totalXp ?? 0;
     this._level = p.level ?? 1;
     this._rank = p.rank ?? 10;
-    this._rankTitle = p.rankTitle ?? UserProgressEntity.resolveRankTitle(this._rank);
+    this._rankTitle =
+      p.rankTitle ?? UserProgressEntity.resolveRankTitle(this._rank);
+    this._eventsWon = p.eventsWon ?? 0;
+    this._totalEvents = p.totalEvents ?? 0;
     this._lastActivityAt = p.lastActivityAt ?? null;
     this._transactions = p.transactions ?? [];
   }
@@ -57,6 +64,8 @@ export class UserProgressEntity extends BaseEntity {
       level: 1,
       rank: 10,
       rankTitle: RANK_TITLES[10],
+      eventsWon: 0,
+      totalEvents: 0,
       lastActivityAt: null,
       createdAt: new Date(),
       updatedAt: new Date(),
@@ -71,13 +80,33 @@ export class UserProgressEntity extends BaseEntity {
     return RANK_TITLES[rank] ?? "Novato";
   }
 
-  get userId(): string { return this._userId; }
-  get totalXp(): number { return this._totalXp; }
-  get level(): number { return this._level; }
-  get rank(): number { return this._rank; }
-  get rankTitle(): string { return this._rankTitle; }
-  get lastActivityAt(): Date | null { return this._lastActivityAt; }
-  get transactions(): XpTransactionEntity[] { return [...this._transactions]; }
+  get userId(): string {
+    return this._userId;
+  }
+  get totalXp(): number {
+    return this._totalXp;
+  }
+  get totalEvents(): number {
+    return this._totalEvents;
+  }
+  get level(): number {
+    return this._level;
+  }
+  get rank(): number {
+    return this._rank;
+  }
+  get rankTitle(): string {
+    return this._rankTitle;
+  }
+  get eventsWon(): number {
+    return this._eventsWon;
+  }
+  get lastActivityAt(): Date | null {
+    return this._lastActivityAt;
+  }
+  get transactions(): XpTransactionEntity[] {
+    return [...this._transactions];
+  }
 
   /**
    * Adiciona XP e verifica level up.
@@ -103,18 +132,36 @@ export class UserProgressEntity extends BaseEntity {
   }
 
   /**
+   * Incrementa o contador de eventos
+   */
+  addEvent(): void {
+    this._totalEvents += 1;
+    this.touch();
+  }
+
+  /**
+   * Incrementa o contador de eventos vencidos
+   */
+  incrementEventsWon(): void {
+    this._eventsWon += 1;
+    this.touch();
+  }
+
+  /**
    * Verifica se o utilizador subiu de nível com base no XP total.
    */
   private checkLevelUp(): void {
     let nextLevelXp = XpCalculator.getXpForNextLevel(this._level);
-    
+
     // XP atual relativo ao nível atual (XP desde que atingiu o nível atual)
-    let currentLevelXp = this._totalXp - XpCalculator.getTotalXpForLevel(this._level);
+    let currentLevelXp =
+      this._totalXp - XpCalculator.getTotalXpForLevel(this._level);
 
     while (currentLevelXp >= nextLevelXp) {
       this._level++;
       nextLevelXp = XpCalculator.getXpForNextLevel(this._level);
-      currentLevelXp = this._totalXp - XpCalculator.getTotalXpForLevel(this._level);
+      currentLevelXp =
+        this._totalXp - XpCalculator.getTotalXpForLevel(this._level);
     }
 
     // Rank automático baseado no level (exemplo simples: cada 10 levels sobe um rank)
@@ -125,7 +172,11 @@ export class UserProgressEntity extends BaseEntity {
     }
   }
 
-  updateProgress(data: { level?: number; rank?: number; totalXp?: number }): void {
+  updateProgress(data: {
+    level?: number;
+    rank?: number;
+    totalXp?: number;
+  }): void {
     if (data.totalXp !== undefined) this._totalXp = data.totalXp;
     if (data.level !== undefined) this._level = data.level;
     if (data.rank !== undefined) {
@@ -145,6 +196,8 @@ export class UserProgressEntity extends BaseEntity {
       level: this._level,
       rank: this._rank,
       rankTitle: this._rankTitle,
+      totalEvents: this._totalEvents,
+      eventsWon: this._eventsWon,
       lastActivityAt: this._lastActivityAt,
       createdAt: this.createdAt,
       updatedAt: this.updatedAt,

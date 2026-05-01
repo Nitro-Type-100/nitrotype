@@ -23,7 +23,6 @@ export class AcceptInviteUseCase {
    * Muda ParticipantStatus de INVITED → ACCEPTED.
    */
   async execute(eventId: string, userId: string) {
-
     const user = await this.userRepo.findById(userId);
     if (!user) throw new NotFoundException("Usuário não encontrado");
 
@@ -42,19 +41,22 @@ export class AcceptInviteUseCase {
         userId,
       });
       participant.accept();
+      user.progress?.addEvent();
       event.addParticipant(participant);
-      await this.eventRepo.save(event);
+      await Promise.all([this.userRepo.save(user), this.eventRepo.save(event)]);
       return participant.publicData();
     }
     if (isparticipant.status === ParticipantStatus.ACCEPTED) {
       throw new UnauthorizedException("Convite já foi aceito");
     }
     isparticipant.accept();
-    await this.eventRepo.save(event);
+    user.progress?.addEvent();
+    await Promise.all([this.userRepo.save(user), this.eventRepo.save(event)]);
     const message = `O ${user.name} aceitou o convite para o evento ${event.name} - ${event.description}`;
-    this.eventPort.publish([new EventNotificationEvent(
+    this.eventPort.publish([
+      new EventNotificationEvent(
         event.creatorId,
-       "EVENT_ACCEPTED",
+        "EVENT_ACCEPTED",
         eventId,
         event.name,
         message,
@@ -63,7 +65,8 @@ export class AcceptInviteUseCase {
           eventId,
           action: "EVENT_ACCEPTED",
         },
-    )]);
+      ),
+    ]);
     return isparticipant.publicData();
   }
 }

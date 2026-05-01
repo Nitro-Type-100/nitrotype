@@ -237,24 +237,13 @@ export class EventEntity extends BaseEntity {
     return undefined;
   }
 
-  resolveXPForRank(rankPosition: number, userId?: string): number {
-    if (rankPosition == 1) {
-      if (userId) this.addWinner(userId);
-      return this.props.baseXp * 5;
-    }
+  resolveXPForRank(rankPosition: number): number {
+    if (rankPosition == 1) return this.props.baseXp * 5;
     if (rankPosition == 2) return this.props.baseXp * 3;
     if (rankPosition == 3) return this.props.baseXp * 2;
     return this.props.baseXp;
   }
 
-  addWinner(userId: string): void {
-    const participant = this.getParticipant(userId);
-    if (!participant) {
-      throw new BadRequestException("Utilizador nao esta no evento");
-    }
-    participant.win();
-    this.touch();
-  }
   // ─── Ciclo de vida do evento ─────────────────────────────────
 
   schedule(): void {

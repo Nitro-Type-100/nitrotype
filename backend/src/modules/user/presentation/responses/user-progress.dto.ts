@@ -32,6 +32,12 @@ export class UserProgressResponse {
   @ApiProperty({ description: "XP total acumulado" })
   totalXp: number;
 
+  @ApiProperty({ description: "Total de eventos" })
+  totalEvents: number;
+
+  @ApiProperty({ description: "Vitórias em eventos" })
+  eventsWon: number;
+
   @ApiProperty({ description: "Nível atual" })
   level: number;
 

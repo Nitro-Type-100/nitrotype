@@ -149,9 +149,11 @@ model UserProgress {
   id             String    @id @default(uuid())
   userId         String
   totalXp        Int       @default(0)
+  totalEvents    Int       @default(0)
   level          Int       @default(1)
   rank           Int?
   rankTitle      String?
+  eventsWon      Int       @default(0)
   lastActivityAt DateTime?
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
@@ -384,7 +386,6 @@ model EventParticipant {
   userId     String
   status     ParticipantStatus @default(INVITED)
   totalScore Float             @default(0)
-  winCount   Int               @default(0)
   joinedAt   DateTime          @default(now())
   createdAt  DateTime          @default(now())
   updatedAt  DateTime?         @updatedAt

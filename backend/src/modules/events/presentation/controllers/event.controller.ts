@@ -151,26 +151,6 @@ export class EventController {
     return data;
   }
 
-  // ─── Agendar evento ───────────────────────────────────────────
-
-  @Patch(":eventId/schedule")
-  @ApiOperation({
-    summary: "Agendar evento",
-    description:
-      "Move o evento de DRAFT para SCHEDULED. Precisa de ter pelo menos uma rodada.",
-  })
-  @ApiResponse({ status: 200, type: SuccessResponse(EventResponse) })
-  @ApiResponse({ status: 400, type: ErrorResponse })
-  @ApiResponse({ status: 401, type: ErrorResponse })
-  @ApiResponse({ status: 404, type: ErrorResponse })
-  async schedule(
-    @Param("eventId") eventId: string,
-    @CurrentUser() auth: AuthUser,
-  ) {
-    const data = await this.eventService.scheduleAnEvent(eventId, auth.sub);
-    return data;
-  }
-
   // ─── Iniciar evento ───────────────────────────────────────────
 
   @Patch(":eventId/start")
@@ -246,18 +226,20 @@ export class EventController {
     return data;
   }
 
-  @Get(":eventId/total-win")
+  // ─── XP e Vitórias do Usuário ─────────────────────────────────
+
+  @Get("me/xp-transactions")
   @ApiOperation({
-    summary: "Total de vitórias do participante",
-    description: "Retorna o total de vitórias do participante no evento.",
+    summary: "Transações de XP em Eventos",
+    description: "Retorna o histórico de XP do utilizador logado.",
   })
-  @ApiResponse({ status: 200, type: SuccessResponse(EventTotalWinResponse) })
-  @ApiResponse({ status: 404, type: ErrorResponse })
-  async totalWin(
-    @Param("eventId") eventId: string,
-    @CurrentUser() auth: AuthUser,
-  ) {
-    const data = await this.eventService.totalWinParticipant(auth.sub, eventId);
-    return data;
+  @ApiResponse({ status: 200 })
+  @ApiResponse({ status: 401, type: ErrorResponse })
+  async getMyXpTransactions(@CurrentUser() auth: AuthUser) {
+    const data = await this.eventService.getUserEventXpTransactions(auth.sub);
+    return {
+      message: "Transações de XP retornadas com sucesso",
+      data,
+    };
   }
 }

@@ -25,7 +25,8 @@ import { UserModule } from "@modules/user/user.module";
 import { GetEventsUseCase } from "./app/use-case/get-events.use-case";
 import { SubmitRoundResultsUseCase } from "./app/use-case/submit-round-results.use-case";
 import { TextPoolModule } from "@shared/modules/text-pool/text-pool.module";
-import { GetTotalWinParticipantUseCase } from "./app/use-case/get-total-win-participant.use-case";
+import { GetUserEventXpTransactionsUseCase } from "./app/use-case/get-user-event-xp-transactions.use-case";
+import { GetUserEventWinsUseCase } from "./app/use-case/get-user-event-wins.use-case";
 
 @Module({
   imports: [UserModule.register(), TextPoolModule],
@@ -41,7 +42,6 @@ import { GetTotalWinParticipantUseCase } from "./app/use-case/get-total-win-part
     StartEventUseCase,
     InviteParticipantUseCase,
     SubmitRoundResultsUseCase,
-    GetTotalWinParticipantUseCase,
     AcceptInviteUseCase,
     GetEventUseCase,
     GetPublicEventsUseCase,
@@ -49,6 +49,8 @@ import { GetTotalWinParticipantUseCase } from "./app/use-case/get-total-win-part
     FinishEventUseCase,
     StartRoundUseCase,
     GetEventsUseCase,
+    GetUserEventXpTransactionsUseCase,
+    GetUserEventWinsUseCase,
     {
       provide: EventRepository,
       useClass: EventRepositoryImpl,

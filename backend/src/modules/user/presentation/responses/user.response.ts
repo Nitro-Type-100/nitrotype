@@ -1,6 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
 import { Role } from "@modules/user/domain/entities/enums/role.enum";
 import { UserStatus } from "@modules/user/domain/entities/enums/user-status.enum";
+import { UserProgressResponse } from "./user-progress.dto";
 
 export class UserProfileResponse {
   @ApiProperty({
@@ -73,6 +74,13 @@ export class UserResponse {
     type: () => UserProfileResponse,
   })
   profile?: UserProfileResponse;
+
+  @ApiPropertyOptional({
+    title: "Progress",
+    description: "Informações de progresso do usuário",
+    type: () => UserProgressResponse,
+  })
+  progress?: UserProgressResponse;
 
   @ApiProperty({
     title: "Created At",

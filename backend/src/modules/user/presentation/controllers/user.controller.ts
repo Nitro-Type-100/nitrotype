@@ -35,10 +35,11 @@ import { UserResponse } from "../responses/user.response";
 import { UserClientService } from "@modules/user/app/services/user-client.service";
 import { AuthMessageResponse } from "@modules/auth/presentation/responses/message.response";
 import { EmailSignUpInput } from "@modules/auth/presentation/inputs/email-sign-up.input";
-import { UserProgressResponse } from "../dtos/user-progress.dto";
+import { UserProgressResponse } from "../responses/user-progress.dto";
 import { Roles } from "@common/decorators/roles.decorator";
 import { Role } from "@modules/user/domain/entities/enums/role.enum";
-import { XpTransactionResponse } from "../dtos/xp-transaction.dto";
+import { XpTransactionResponse } from "../responses/xp-transaction.dto";
+import { XpTransactionsInput } from "../inputs/xp-transactions.input";
 
 @ApiTags("Users")
 @ApiBearerAuth()
@@ -88,8 +89,11 @@ export class UserController {
     type: SuccessArrayResponse(XpTransactionResponse),
     description: "Lista de transações recentes de XP",
   })
-  async myRecentXp(@CurrentUser() user: AuthUser, @Query('limit') limit?: number) {
-    return this.service.getRecentXp(user.sub, limit ? Number(limit) : 10);
+  async myRecentXp(
+    @CurrentUser() user: AuthUser,
+    @Query() input: XpTransactionsInput,
+  ) {
+    return this.service.getRecentXp(user.sub, input.limit);
   }
 
   @Get("search/:q")
