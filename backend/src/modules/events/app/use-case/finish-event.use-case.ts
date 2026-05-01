@@ -57,7 +57,7 @@ export class FinishEventUseCase {
       ranking.ranking.forEach(async (p) => {
         const participant = event.getParticipant(p.userId);
         if (participant && participant.totalScore > 0) {
-          if (p.rank === 1 && p.totalScore > 0) {
+          if (p.rank === 1) {
             const user = await this.userRepo.findById(p.userId);
             if (user && user.progress) {
               user.progress.incrementEventsWon();
