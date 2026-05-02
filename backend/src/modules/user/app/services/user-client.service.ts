@@ -13,7 +13,7 @@ import { SuspendUserUseCase } from "../use-case/suspend-user.use-case";
 import { UpdateUserProgressInput } from "@modules/user/presentation/responses/user-progress.dto";
 import { GetRecentXpUseCase } from "../use-case/get-recent-xp.use-case";
 
-import { UserGetAllUseCase } from "../use-case/admin/get-user-all.use-case";
+import { UserGetAllUseCase } from "../use-case/admin/user-getAll.use-case";
 
 @Injectable()
 export class UserClientService {
