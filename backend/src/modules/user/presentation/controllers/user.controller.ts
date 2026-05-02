@@ -53,7 +53,7 @@ export class UserController {
   @ApiOperation({ summary: "Lista de usuários" })
   @ApiResponse({
     status: 200,
-    type: SuccessResponse(UserResponse[]),
+    type: SuccessResponse(UserResponse),
     description: "Dados do utilizadores",
   })
   async allUser(@CurrentUser() user: AuthUser) {
