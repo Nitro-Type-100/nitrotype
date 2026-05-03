@@ -119,7 +119,6 @@ export async function fetchRemoveMember(
   input: RemoveMemberInput,
 ) {
   const response = await removeMember(channelId, userId, input);
-  if (!response.success) throw new Error("Falha ao remover membro");
   return response.success;
 }
 
@@ -129,7 +128,6 @@ export async function fetchBanMember(
   input: BanMemberInput,
 ) {
   const response = await banMember(channelId, userId, input);
-  if (!response.success) throw new Error("Falha ao banir membro");
   return response.success;
 }
 
@@ -139,7 +137,6 @@ export async function fetchUpdateMemberRole(
   input: UpdateMemberRoleInput,
 ) {
   const response = await updateMemberRole(channelId, userId, input);
-  if (!response.success) throw new Error("Falha ao atualizar cargo");
   return response.data;
 }
 

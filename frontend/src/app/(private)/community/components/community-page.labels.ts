@@ -31,6 +31,10 @@ export const communityPageNoticesByLocale = {
     dmSelfError: "Nao podes iniciar conversa contigo mesmo",
     userDirectoryRestricted:
       "Lista de utilizadores indisponivel para este perfil. Contacta um admin ou inicia interacao com o utilizador alvo.",
+    noPermission: "Nao tens permissao para realizar esta acao",
+    roleError: "Falha ao alterar o cargo do membro",
+    removeError: "Falha ao remover o membro",
+    banError: "Falha ao banir o membro",
   },
   en: {
     inviteSent: (count: number) =>
@@ -49,6 +53,10 @@ export const communityPageNoticesByLocale = {
     dmSelfError: "You cannot start a conversation with yourself",
     userDirectoryRestricted:
       "User directory is unavailable for this role. Ask an admin or interact with the target user first.",
+    noPermission: "You do not have permission to perform this action",
+    roleError: "Failed to update member role",
+    removeError: "Failed to remove member",
+    banError: "Failed to ban member",
   },
   fr: {
     inviteSent: (count: number) =>
@@ -67,5 +75,9 @@ export const communityPageNoticesByLocale = {
     dmSelfError: "Tu ne peux pas demarrer une conversation avec toi-meme",
     userDirectoryRestricted:
       "L'annuaire des utilisateurs est indisponible pour ce role. Demande a un admin ou interagis d'abord avec l'utilisateur cible.",
+    noPermission: "Vous n'avez pas la permission d'effectuer cette action",
+    roleError: "Echec de la mise a jour du role du membre",
+    removeError: "Echec de la suppression du membre",
+    banError: "Echec du bannissement du membre",
   },
 } as const;

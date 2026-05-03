@@ -10,14 +10,14 @@ export function generateBlogPostStructuredData(post: BlogPost, url: string) {
     datePublished: new Date(post.date).toISOString(),
     dateModified: new Date(post.date).toISOString(),
     author: {
-      '@type': 'Person',
-      name: post.author.name,
-      url: 'https://github.com/ehsanghaffar',
+      '@type': 'Organization',
+      name: '42 NHC',
+      url: url,
     },
     publisher: {
-      '@type': 'Person',
-      name: 'Ehsan Ghaffar',
-      url: 'https://eindev.ir',
+      '@type': 'Organization',
+      name: '42 NHC',
+      url: url,
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
@@ -33,13 +33,13 @@ export function generateWebsiteStructuredData(url: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'EINCODE',
-    description: "A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts by Ehsan Ghaffar.",
+    name: '42 NHC',
+    description: "Integrated programming learning platform focused on technical development, competitive practice, and community collaboration.",
     url: url,
     author: {
-      '@type': 'Person',
-      name: 'Ehsan Ghaffar',
-      url: 'https://github.com/ehsanghaffar',
+      '@type': 'Organization',
+      name: '42 NHC',
+      url: url,
     },
     potentialAction: {
       '@type': 'SearchAction',
@@ -55,20 +55,9 @@ export function generateWebsiteStructuredData(url: string) {
 export function generatePersonStructuredData() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Ehsan Ghaffar',
-    url: 'https://eindev.ir',
-    image: 'https://eindev.ir/developer-portrait.png',
-    sameAs: [
-      'https://github.com/ehsanghaffar',
-      'https://twitter.com/ehsanghaffar',
-      'https://linkedin.com/in/ehsanghaffar',
-    ],
-    jobTitle: 'Software Engineer',
-    worksFor: {
-      '@type': 'Organization',
-      name: 'EINCODE',
-    },
+    '@type': 'Organization',
+    name: '42 NHC',
+    url: process.env.NEXT_PUBLIC_SITE_URL || 'https://eindev.ir',
   }
 }
 

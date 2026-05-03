@@ -41,16 +41,16 @@ export const metadata: Metadata = {
     "Collaborative Learning",
     "42 NHC",
   ],
-  authors: [{ name: "Ehsan Ghaffar", url: "https://github.com/ehsanghaffar" }],
-  creator: "Ehsan Ghaffar",
-  publisher: "Ehsan Ghaffar",
+  authors: [{ name: "42 NHC" }],
+  creator: "42 NHC",
+  publisher: "42 NHC",
   openGraph: {
     type: "website",
     locale: "pt_PT",
     url: "/",
-    title: "EINCODE — Ehsan Ghaffar's Digital Laboratory",
+    title: "42 NHC — 42 Next Human Code",
     description:
-      "A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts by Ehsan Ghaffar.",
+      "Integrated programming learning platform focused on technical development, competitive practice, and community collaboration.",
     siteName: "42 NHC",
     images: [
       {
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     title: "42 NHC — 42 Next Human Code",
     description:
       "A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts.",
-    creator: "@ehsanghaffar",
+    creator: "@42nhc",
     images: ["/og-image.png"],
   },
   robots: {

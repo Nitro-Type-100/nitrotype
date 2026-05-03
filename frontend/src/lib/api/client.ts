@@ -1,5 +1,16 @@
 import { API_URL } from "./config";
 import { ApiRequestError } from "./errors";
+import { signOut } from "next-auth/react";
+
+let isSigningOut = false;
+
+function handleSessionExpired() {
+  if (isSigningOut) return;
+  isSigningOut = true;
+  signOut({ callbackUrl: "/login" }).finally(() => {
+    isSigningOut = false;
+  });
+}
 
 export async function apiFetch<T>(
   path: string,
@@ -16,6 +27,12 @@ export async function apiFetch<T>(
 
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
+
+    // Session expired: backend returns 401 for auth, or 404 specifically for the user profile
+    if (res.status === 401 || (res.status === 404 && path === "/users/me")) {
+      handleSessionExpired();
+    }
+
     throw new ApiRequestError(
       res.status,
       body?.error?.message || res.statusText,

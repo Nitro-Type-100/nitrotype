@@ -48,7 +48,8 @@ import {
   useCommunitySocket,
 } from "@/features/community/hooks/use-community-socket";
 import { useTranslation } from "@/lib/i18n";
-import { useSession } from "next-auth/react";
+import { useSession, signOut } from "next-auth/react";
+import { toast } from "sonner";
 import {
   fetchUserMe,
   fetchUsers,
@@ -323,7 +324,14 @@ export function useCommunityPageController() {
           setFallbackCurrentUserId((prev) => prev ?? me.id);
         }
       })
-      .catch(() => {
+      .catch((error) => {
+        // Backend doesn't recognize the session or user no longer exists
+        if (
+          error instanceof ApiRequestError &&
+          (error.status === 401 || error.status === 403 || error.status === 404 || error.status === 500)
+        ) {
+          signOut({ callbackUrl: "/login" });
+        }
         return undefined;
       });
 
@@ -601,7 +609,7 @@ export function useCommunityPageController() {
 
     const baseMembers = Array.from(
       new Map(
-        [...channelMembers, ...visibleMessageMembers, ...selfFallback].map((member) => [
+        [...selfFallback, ...visibleMessageMembers, ...channelMembers].map((member) => [
           member.id,
           member,
         ]),
@@ -664,7 +672,7 @@ export function useCommunityPageController() {
         name: selectedDM.name || knownCounterpart?.name || "User",
         username:
           selectedDM.username || knownCounterpart?.username || selectedDM.userId,
-        avatarInitials: selectedDM.initials || knownCounterpart?.initials,
+        avatarInitials: selectedDM.initials || knownCounterpart?.initials || getInitials(selectedDM.name || knownCounterpart?.name || "User"),
         role: "GROUP_MEMBER",
         status: counterpartStatus,
       },
@@ -917,8 +925,8 @@ export function useCommunityPageController() {
           [channelId]: currentMembers.map((member, index) =>
             index === existingIndex
               ? {
-                  ...member,
                   ...mappedMember,
+                  ...member,
                   status: presenceByUserId[mappedMember.id] ?? member.status,
                 }
               : member,
@@ -1025,13 +1033,13 @@ export function useCommunityPageController() {
 
       if (updatedMessage.channelId) {
         setChannelMessagesById((prev) =>
-          upsertUiMessageRecord(prev, updatedMessage.channelId, nextMessage),
+          upsertUiMessageRecord(prev, updatedMessage.channelId as string, nextMessage),
         );
       }
 
       if (updatedMessage.dmId) {
         setDmMessagesById((prev) =>
-          upsertUiMessageRecord(prev, updatedMessage.dmId, nextMessage),
+          upsertUiMessageRecord(prev, updatedMessage.dmId as string, nextMessage),
         );
       }
     },
@@ -1085,10 +1093,36 @@ export function useCommunityPageController() {
           }
         },
         onConnectError: (message) => {
-          console.error("[CommunitySocket] Connection error:", message);
+          console.warn("[CommunitySocket] Connection error:", message);
+          const lowerMsg = message.toLowerCase();
+          // Only sign out if the connection error is due to authentication failure
+          if (lowerMsg.includes("unauthorized") || lowerMsg.includes("auth") || lowerMsg.includes("token")) {
+            signOut({ callbackUrl: "/login" });
+          }
         },
-        onError: (payload) => {
-          console.error("[CommunitySocket] Error:", payload);
+        onError: (payload: any) => {
+          if (!payload || (typeof payload === "object" && Object.keys(payload).length === 0)) {
+            return; // Ignore empty error payloads
+          }
+          
+          console.warn("[CommunitySocket] Error:", payload);
+          const message = typeof payload === "string" ? payload : payload?.message;
+          
+          if (message) {
+            const lowerMsg = message.toLowerCase();
+            
+            // If session expired, redirect to login
+            if (lowerMsg.includes("unauthorized") || lowerMsg.includes("auth") || lowerMsg.includes("token") || lowerMsg.includes("sessão expirou")) {
+              signOut({ callbackUrl: "/login" });
+              return;
+            }
+
+            toast.error(message);
+            // If the error implies they were removed/banned from the current channel, redirect to general group
+            if (lowerMsg.includes("banned") || lowerMsg.includes("banido") || lowerMsg.includes("removed") || lowerMsg.includes("removido") || lowerMsg.includes("kick")) {
+              setSelectedId("announcements");
+            }
+          }
         },
         onChannelMessage: handleSocketChannelMessage,
         onDMMessage: handleSocketDMMessage,
@@ -1323,11 +1357,16 @@ export function useCommunityPageController() {
         );
 
         if (members.length > 0) {
-          setChannelMembersById((prev) => ({
-            ...prev,
-            [currentChannelId]: members,
-          }));
-
+          setChannelMembersById((prev) => {
+            const existing = prev[currentChannelId] ?? [];
+            const merged = Array.from(
+              new Map([...members, ...existing].map((m) => [m.id, m])).values()
+            );
+            return {
+              ...prev,
+              [currentChannelId]: merged,
+            };
+          });
           setCommunityUsers((prev) => {
             const known = new Set(prev.map((user) => user.id));
             const additions = members
@@ -1399,6 +1438,8 @@ export function useCommunityPageController() {
       try {
         const presence = await fetchPresence(targetUserId);
         if (cancelled) return;
+
+        if (!presence) return;
 
         setPresenceByUserId((prev) => {
           const nextStatus = resolvePresenceStatus(
@@ -1662,17 +1703,27 @@ export function useCommunityPageController() {
       return;
     }
 
-    await fetchUpdateMemberRole(channelId, memberId, {
-      userId: memberId,
-      role: ApiMemberRole[role as keyof typeof ApiMemberRole],
-    });
+    try {
+      await fetchUpdateMemberRole(channelId, memberId, {
+        userId: memberId,
+        role: ApiMemberRole[role as keyof typeof ApiMemberRole],
+      });
 
-    setChannelMembersById((prev) => ({
-      ...prev,
-      [channelId]: (prev[channelId] ?? []).map((member) =>
-        member.id === memberId ? { ...member, role } : member,
-      ),
-    }));
+      setChannelMembersById((prev) => ({
+        ...prev,
+        [channelId]: (prev[channelId] ?? []).map((member) =>
+          member.id === memberId ? { ...member, role } : member,
+        ),
+      }));
+    } catch (error) {
+      const message =
+        error instanceof ApiRequestError
+          ? error.status === 403
+            ? notices.noPermission
+            : error.message
+          : notices.roleError;
+      toast.error(message);
+    }
   }
 
   async function handleRemoveChannelMember(memberId: string) {
@@ -1682,20 +1733,30 @@ export function useCommunityPageController() {
       (member) => member.id === memberId,
     );
 
-    if (isUuid(memberId)) {
-      await fetchRemoveMember(channelId, memberId, {
-        userId: memberId,
-        notifyChannel: false,
-      });
-    }
+    try {
+      if (isUuid(memberId)) {
+        await fetchRemoveMember(channelId, memberId, {
+          userId: memberId,
+          notifyChannel: false,
+        });
+      }
 
-    setChannelMembersById((prev) => ({
-      ...prev,
-      [channelId]: (prev[channelId] ?? []).filter((member) => member.id !== memberId),
-    }));
+      setChannelMembersById((prev) => ({
+        ...prev,
+        [channelId]: (prev[channelId] ?? []).filter((member) => member.id !== memberId),
+      }));
 
-    if (wasMember) {
-      bumpChannelMemberCount(channelId, -1);
+      if (wasMember) {
+        bumpChannelMemberCount(channelId, -1);
+      }
+    } catch (error) {
+      const message =
+        error instanceof ApiRequestError
+          ? error.status === 403
+            ? notices.noPermission
+            : error.message
+          : notices.removeError;
+      toast.error(message);
     }
   }
 
@@ -1706,19 +1767,29 @@ export function useCommunityPageController() {
       (member) => member.id === memberId,
     );
 
-    if (isUuid(memberId)) {
-      await fetchBanMember(channelId, memberId, {
-        userId: memberId,
-      });
-    }
+    try {
+      if (isUuid(memberId)) {
+        await fetchBanMember(channelId, memberId, {
+          userId: memberId,
+        });
+      }
 
-    setChannelMembersById((prev) => ({
-      ...prev,
-      [channelId]: (prev[channelId] ?? []).filter((member) => member.id !== memberId),
-    }));
+      setChannelMembersById((prev) => ({
+        ...prev,
+        [channelId]: (prev[channelId] ?? []).filter((member) => member.id !== memberId),
+      }));
 
-    if (wasMember) {
-      bumpChannelMemberCount(channelId, -1);
+      if (wasMember) {
+        bumpChannelMemberCount(channelId, -1);
+      }
+    } catch (error) {
+      const message =
+        error instanceof ApiRequestError
+          ? error.status === 403
+            ? notices.noPermission
+            : error.message
+          : notices.banError;
+      toast.error(message);
     }
   }
 
@@ -2071,6 +2142,7 @@ export function useCommunityPageController() {
 
   return {
     labels,
+    currentUserId: resolvedCurrentUserId,
     channelsLoading,
     channelsError,
     platformChannels,

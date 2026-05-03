@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { User, LogOut, ChevronDown, Menu, X } from "lucide-react";
@@ -42,6 +42,29 @@ export function Header() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Validate backend session when NextAuth considers user authenticated
+  const sessionCheckedRef = useRef(false);
+  useEffect(() => {
+    if (status !== "authenticated" || sessionCheckedRef.current) return;
+    sessionCheckedRef.current = true;
+
+    const API_URL = process.env.NEXT_PUBLIC_API_URL;
+    if (!API_URL) return;
+
+    fetch(`${API_URL}/users/me`, {
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+    })
+      .then((res) => {
+        if (!res.ok && (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 500)) {
+          signOut({ callbackUrl: "/login" });
+        }
+      })
+      .catch(() => {
+        // Network error — don't force logout
+      });
+  }, [status]);
 
   return (
     <header

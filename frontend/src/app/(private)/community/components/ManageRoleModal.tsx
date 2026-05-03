@@ -19,6 +19,7 @@ import { manageRoleLabelsByLocale } from "./manage-role.labels";
 
 interface Props {
   member: CommunityMember | null;
+  currentUserId?: string;
   currentUserRole: MemberRole;
   open: boolean;
   onClose: () => void;
@@ -37,6 +38,7 @@ function avatarColor(role: MemberRole) {
 
 export function ManageRoleModal({
   member,
+  currentUserId,
   currentUserRole,
   open,
   onClose,
@@ -67,6 +69,10 @@ export function ManageRoleModal({
         setSelectedRole(null);
         onClose();
       }, 800);
+    } catch {
+      // Error is handled upstream via toast
+      setSelectedRole(null);
+      onClose();
     } finally {
       setIsSubmitting(false);
     }
@@ -84,6 +90,9 @@ export function ManageRoleModal({
         setConfirmAction(null);
         onClose();
       }, 700);
+    } catch {
+      setConfirmAction(null);
+      onClose();
     } finally {
       setIsSubmitting(false);
     }
@@ -101,6 +110,9 @@ export function ManageRoleModal({
         setConfirmAction(null);
         onClose();
       }, 700);
+    } catch {
+      setConfirmAction(null);
+      onClose();
     } finally {
       setIsSubmitting(false);
     }
@@ -115,8 +127,9 @@ export function ManageRoleModal({
   }
 
   // Owner cannot change roles of other owners or admins above their level
+  const isSelf = member.id === currentUserId;
   const isProtected =
-    member.role === "MASTER_ADMIN" || member.role === "GROUP_OWNER";
+    isSelf || member.role === "MASTER_ADMIN" || member.role === "GROUP_OWNER";
   const roles = [
     {
       role: "GROUP_ADMIN" as MemberRole,
@@ -221,7 +234,7 @@ export function ManageRoleModal({
                   <div className="flex items-start gap-2 p-3 rounded-sm bg-amber-400/5 border border-amber-400/20">
                     <AlertTriangle className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
                     <p className="text-[10px] font-mono text-amber-400/80 leading-relaxed">
-                      {labels.protected}
+                      {isSelf ? "You cannot modify your own role or remove yourself." : labels.protected}
                     </p>
                   </div>
                 ) : (

@@ -12,6 +12,7 @@ import { useCommunityPageController } from "./useCommunityPageController";
 export default function CommunityPageClient() {
   const {
     labels,
+    currentUserId,
     channelsLoading,
     channelsError,
     platformChannels,
@@ -251,6 +252,7 @@ export default function CommunityPageClient() {
                 >
                   <MemberPanel
                     members={memberPanelMembers}
+                    currentUserId={currentUserId}
                     currentUserRole={memberPanelRole}
                     channelName={memberPanelTarget.name}
                     channelDescription={memberPanelDescription}
@@ -276,6 +278,7 @@ export default function CommunityPageClient() {
                   <div className="w-[200px]">
                     <MemberPanel
                       members={memberPanelMembers}
+                      currentUserId={currentUserId}
                       currentUserRole={memberPanelRole}
                       channelName={memberPanelTarget.name}
                       channelDescription={memberPanelDescription}

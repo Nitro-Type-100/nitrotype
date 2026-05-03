@@ -17,6 +17,7 @@ import { roleBadgeClass } from "./member-panel.utils";
 
 interface Props {
   members: CommunityMember[];
+  currentUserId?: string;
   currentUserRole: MemberRole;
   channelName: string;
   channelDescription: string;
@@ -29,6 +30,7 @@ interface Props {
 
 export function MemberPanel({
   members: initialMembers,
+  currentUserId,
   currentUserRole,
   channelName,
   channelDescription,
@@ -194,9 +196,9 @@ export function MemberPanel({
         </div>
       </motion.aside>
 
-      {/* Role management modal */}
       <ManageRoleModal
         member={managingMember}
+        currentUserId={currentUserId}
         currentUserRole={currentUserRole}
         open={!!managingMember}
         onClose={() => setManagingMember(null)}
