@@ -9,10 +9,10 @@ const BASE_WPM: Record<DifficultyLevel, number> = {
 };
 
 const BUFFER_SECONDS: Record<DifficultyLevel, number> = {
-  [DifficultyLevel.EASY]: 30,
-  [DifficultyLevel.MEDIUM]: 25,
-  [DifficultyLevel.HARD]: 15,
-  [DifficultyLevel.EXTREME]: 10,
+  [DifficultyLevel.EASY]: 60,
+  [DifficultyLevel.MEDIUM]: 45,
+  [DifficultyLevel.HARD]: 30,
+  [DifficultyLevel.EXTREME]: 15,
 };
 
 export function calculateTimeLimit(
@@ -32,16 +32,16 @@ export function calculateTimeLimit(
 
 const BASE_WPM_EVENT: Record<string, number> = {
   ["EASY"]: 30,
-  ["MEDIUM"]: 50,
-  ["HARD"]: 70,
-  ["EXTREME"]: 90,
+  ["MEDIUM"]: 45,
+  ["HARD"]: 60,
+  ["EXTREME"]: 75,
 };
 
 const BUFFER_SECONDS_EVENT: Record<string, number> = {
-  ["EASY"]: 30,
-  ["MEDIUM"]: 25,
-  ["HARD"]: 15,
-  ["EXTREME"]: 10,
+  ["EASY"]: 60,
+  ["MEDIUM"]: 45,
+  ["HARD"]: 30,
+  ["EXTREME"]: 15,
 };
 
 export function calculateTimeLimitEvent(

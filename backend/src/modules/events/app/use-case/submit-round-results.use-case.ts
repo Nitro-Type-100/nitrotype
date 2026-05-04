@@ -7,6 +7,7 @@ import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
 import { ParticipantResultSubmittedEvent } from "@modules/events/domain/events/participant-result-submitted.event";
 import { EventStatus } from "@modules/events/domain/entities/enums/event-status";
 import { UserRepository } from "@modules/user/domain/repository/user.repo";
+import { FinishEventUseCase } from "./finish-event.use-case";
 
 @Injectable()
 export class SubmitRoundResultsUseCase {
@@ -16,6 +17,7 @@ export class SubmitRoundResultsUseCase {
     private readonly eventRepo: EventRepository,
     private readonly eventBus: EventBusPort,
     private readonly eventRoundResultRepo: EventRoundResultRepository,
+    private readonly finishEvent: FinishEventUseCase,
     private readonly userRepo: UserRepository,
   ) {}
 
@@ -90,7 +92,20 @@ export class SubmitRoundResultsUseCase {
         ),
       ]);
     }
+    const totalResults = await this.eventRoundResultRepo.findByEvent(event.id);
+    const totalRoundsCompleted =
+      totalResults.length == event.participants.length &&
+      input.roundNumber == event.roundsCount;
+    console.log("Total participants: ", event.participants.length);
+    console.log("Total results: ", totalResults.length);
+    console.log("Input round number: ", input.roundNumber);
+    console.log("Event rounds count: ", event.roundsCount);
+    console.log(`Total rounds completed: ${totalRoundsCompleted}`);
     this.logger.log(`Results recorded and event ${input.eventId} saved.`);
+    if (totalRoundsCompleted) {
+      await this.finishEvent.execute(event.id);
+      return null;
+    }
     return sucessResult?.publicData() ?? null;
   }
 }

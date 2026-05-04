@@ -37,7 +37,6 @@ export class EventListener {
       eventName: event.eventName,
     });
 
-    console.log("EVENT.STARTED", event);
     await this.startRound.execute(event.eventId);
   }
 
@@ -54,16 +53,6 @@ export class EventListener {
     });
 
     this.logger.log("RANKING", ranking);
-
-    // Notifica via push notification
-    // await this.eventBus.publish([
-    //   new EventNotificationEvent(
-    //     event.eventId, // recipientId — o gateway vai fan-out para todos
-    //     event.eventName,
-    //     "EVENT_RESULT",
-    //     {},
-    //   ),
-    // ]);
   }
 
   // ─── Convite enviado ─────────────────────────────────────────

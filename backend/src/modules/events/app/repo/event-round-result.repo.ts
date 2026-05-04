@@ -6,6 +6,7 @@ export abstract class EventRoundResultRepository {
     eventId: string,
     userId: string,
   ): Promise<EventRoundResultEntity[]>;
+  abstract findByEvent(eventId: string): Promise<EventRoundResultEntity[]>;
   abstract findByRoundNumberAndUser(
     roundNumber: number,
     userId: string,

@@ -8,6 +8,7 @@ import { EventRepository } from "@modules/events/domain/repository/event.repo";
 import { EventStatus } from "@modules/events/domain/entities/enums/event-status";
 import { TextPoolService } from "@shared/modules/text-pool/text-pool.service";
 import { calculateTimeLimitEvent } from "@shared/helpers/calculate-time-limit.helper";
+import { FinishEventUseCase } from "./finish-event.use-case";
 
 enum EventRandomCategory {
   ANIME = "ANIME",
@@ -28,6 +29,7 @@ export class StartRoundUseCase {
 
   constructor(
     private readonly eventRepo: EventRepository,
+    private readonly finishEvent: FinishEventUseCase,
     private readonly eventBus: EventBusPort,
     private readonly textPool: TextPoolService,
   ) {}
@@ -45,11 +47,7 @@ export class StartRoundUseCase {
 
     // Sem próxima rodada → evento terminou
     if (!nextRound) {
-      event.finish();
-      await this.eventRepo.save(event);
-      await this.eventBus.publish([
-        new EventFinishedEvent(event.id, event.name),
-      ]);
+      await Promise.all([this.finishEvent.execute(eventId)]);
       return;
     }
 
@@ -70,7 +68,7 @@ export class StartRoundUseCase {
     await this.eventBus.publish([
       new RoundStartedEvent(
         event.id,
-        event.currentRound,
+        nextRound,
         timeLimit,
         textContent.wordCount,
         textContent.text,
@@ -80,16 +78,12 @@ export class StartRoundUseCase {
     ]);
 
     this.logger.log(
-      `[StartRound] eventId: ${eventId} | round: ${event.currentRound} | timeLimit: ${timeLimit}s`,
+      `[StartRound] eventId: ${eventId} | round: ${nextRound} | timeLimit: ${timeLimit}s`,
     );
 
     // Timer automático — quando o tempo acabar, fecha a rodada
     setTimeout(async () => {
-      await this.closeRound(
-        eventId,
-        event.currentRound,
-        event.betweenRoundsDelay,
-      );
+      await this.closeRound(eventId, nextRound, event.betweenRoundsDelay);
     }, timeLimit * 1000);
   }
 
@@ -137,11 +131,7 @@ export class StartRoundUseCase {
         new BetweenRoundsEvent(eventId, betweenRoundsDelay, nextRound),
       ]);
     } else {
-      event.finish();
-      await this.eventRepo.save(event);
-      await this.eventBus.publish([
-        new EventFinishedEvent(eventId, event.name),
-      ]);
+      await this.finishEvent.execute(eventId);
     }
   }
 }
