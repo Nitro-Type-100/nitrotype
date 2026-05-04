@@ -55,15 +55,15 @@ export class FinishEventUseCase {
     } else {
       const ranking = await this.getRankEvent.execute(eventId);
       ranking.ranking.forEach(async (p) => {
-        const participant = event.getParticipant(p.userId);
-        if (participant && participant.totalScore > 0) {
+        // const participant = event.getParticipant(p.userId);
+        if (p && p.totalScore > 0) {
           if (p.rank === 1) {
             const user = await this.userRepo.findById(p.userId);
             if (user && user.progress) {
               user.progress.incrementEventsWon();
               await this.userRepo.save(user);
             }
-            await this.eventRepo.save(event);
+            // await this.eventRepo.save(event);
           }
         }
       });
