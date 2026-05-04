@@ -37,18 +37,18 @@ export enum MedalType {
 
 // ─── Types ──────────────────────────────────────────────────────
 export enum EventCategory {
-  RANDOM = "RANDOM",
   ANIME = "ANIME",
   FUNCTIONS = "FUNCTIONS",
   ALGORITHMS = "ALGORITHMS",
+  RANDOM = "RANDOM",
 }
 
 export enum EventDifficulty {
-  RANDOM = "RANDOM",
   EASY = "EASY",
   MEDIUM = "MEDIUM",
   HARD = "HARD",
   EXPERT = "EXPERT",
+  RANDOM = "RANDOM",
 }
 
 export type EventMedal = {

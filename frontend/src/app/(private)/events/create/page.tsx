@@ -54,8 +54,8 @@ export default function CreateEventPage() {
       scheduledAt: "",
       betweenRoundsDelay: 10,
       roundsCount: 3,
-      category: EventCategory.RANDOM,
-      difficulty: EventDifficulty.RANDOM,
+      category: EventCategory.ANIME,
+      difficulty: EventDifficulty.EASY,
       maxParticipants: undefined,
     },
   });
