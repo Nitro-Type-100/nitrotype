@@ -20,7 +20,7 @@ export function Header() {
     { label: t("nav.learn"), href: "/learn" },
     { label: t("nav.community"), href: "/community" },
     { label: t("nav.events"), href: "/events" },
-    { label: t("nav.notifications"), href: "/notifications" },
+    // { label: t("nav.notifications"), href: "/notifications" },
   ];
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
