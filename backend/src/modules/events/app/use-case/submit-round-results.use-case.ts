@@ -53,7 +53,7 @@ export class SubmitRoundResultsUseCase {
       const result = EventRoundResultEntity.create({
         userId: userId,
         eventId: input.eventId,
-        roundNumber: input.roundNumber,
+        roundNumber: event.currentRound,
         typedChars: input.typedChars,
         correctChars: input.correctChars,
         incorrectChars: input.incorrectChars,
@@ -84,7 +84,7 @@ export class SubmitRoundResultsUseCase {
         new ParticipantResultSubmittedEvent(
           event.id,
           userId,
-          input.roundNumber,
+          event.currentRound,
           sucessResult?.score ?? 0,
           sucessResult?.wpm ?? 0,
           sucessResult?.accuracy ?? 0,
@@ -94,11 +94,18 @@ export class SubmitRoundResultsUseCase {
         ),
       ]);
 
-      const results = await this.eventRoundResultRepo.findByRoundNumber(input.roundNumber, input.eventId);
+      const results = await this.eventRoundResultRepo.findByRoundNumber(
+        event.currentRound,
+        event.id,
+      );
+      console.log("Results: ", results);
+      console.log("Active participants: ", event.getActiveParticipants());
       const activeParticipants = event.getActiveParticipants();
-      
+
       if (results.length >= activeParticipants.length) {
-        this.logger.log(`All participants submitted for round ${input.roundNumber}. Closing round early.`);
+        this.logger.log(
+          `All participants submitted for round ${input.roundNumber}. Closing round early.`,
+        );
         await this.closeRoundUseCase.execute(input.eventId, input.roundNumber);
       }
     }
