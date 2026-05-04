@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { Locale } from "@/lib/i18n";
 import { CountdownTimer } from "./CountdownTimer";
 import { usePublicEvents } from "../hooks/use-public-events";
+import { useEvents } from "../hooks/use-events";
 
 interface EventsCarouselProps {
   locale: Locale;
@@ -31,7 +32,7 @@ interface EventsCarouselProps {
 export function EventsCarousel({ labels }: EventsCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const router = useRouter();
-  const { data: result } = usePublicEvents();
+  const { data: result } = useEvents();
   const events = result?.data || [];
 
   useEffect(() => {
