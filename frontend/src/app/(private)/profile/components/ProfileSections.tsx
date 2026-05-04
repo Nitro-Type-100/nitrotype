@@ -7,6 +7,7 @@ import { Clock, Target, Trophy, Zap, Star } from "lucide-react";
 import type { ApiUser } from "@/features/users/type";
 import type { TypingSessionResult } from "@/lib/api/endpoints/typing/typing.type";
 import { moduleIcons, moduleColors, PROFILE_LABELS } from "./constants";
+import { useGetRecentXpTransations } from "@/features/users/hooks/user-get-recent-xp-transations.hook";
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
 
@@ -56,6 +57,7 @@ export function ProfileSections({
   const labels = PROFILE_LABELS[locale] || PROFILE_LABELS.pt;
   const profile = user?.profile;
   const progress = user?.progress;
+  const { data } = useGetRecentXpTransations();
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-8 max-w-6xl mx-auto">
@@ -113,7 +115,7 @@ export function ProfileSections({
             <div className="flex-1 h-px bg-border/50" />
           </div>
           <div className="bg-card/30 border border-border/50 rounded-sm divide-y divide-border/30">
-            {results?.slice(0, 5).map((session) => (
+            {data?.data?.slice(0, 5).map((session) => (
               <div key={session.id} className="flex items-center justify-between p-4 hover:bg-primary/5 transition-colors group">
                 <div className="flex items-center gap-4">
                   <div className="text-center min-w-10">
@@ -122,16 +124,16 @@ export function ProfileSections({
                   </div>
                   <div>
                     <div className="text-xs font-mono font-bold group-hover:text-primary transition-colors">{labels.typingSession}</div>
-                    <div className="text-[10px] font-mono text-muted-foreground">{session.wpm} WPM • {session.accuracy}% Acc</div>
+                    {/* <div className="text-[10px] font-mono text-muted-foreground">{session.wpm} WPM • {session.accuracy}% Acc</div> */}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-xs font-mono font-bold text-primary">+{Math.floor(session.wpm * 0.5)} XP</div>
+                  <div className="text-xs font-mono font-bold text-primary">+{session.amount} XP</div>
                   <div className="text-[9px] font-mono text-muted-foreground tracking-tighter uppercase whitespace-nowrap">{labels.completed}</div>
                 </div>
               </div>
             ))}
-            {(!results || results.length === 0) && (
+            {(!data || data.data.length === 0) && (
               <div className="p-8 text-center text-xs font-mono text-muted-foreground">{labels.noActivity}</div>
             )}
           </div>

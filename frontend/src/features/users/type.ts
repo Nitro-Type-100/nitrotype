@@ -53,6 +53,14 @@ export type ApiUser = {
     updatedAt: string;
 };
 
+export type seeRecentTransationsXP = {
+    id: string;
+    amount: number;
+    reason: string;
+    referenceId: string | null;
+    createdAt: string;
+}
+
 export type ApiUserUpdateProfile = {
     name?: string;
     avatarUrl?: string;

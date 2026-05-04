@@ -5,6 +5,7 @@ import { Header } from "@/components/header";
 import { useTranslation } from "@/lib/i18n";
 import { CursorGlow } from "@/components/cursor-glow";
 import { EventsCarousel } from "@/features/events/components/EventsCarousel";
+import { useGetRecentXpTransations } from "@/features/users/hooks/user-get-recent-xp-transations.hook";
 
 const labelsByLocale = {
   pt: {
@@ -68,6 +69,7 @@ const labelsByLocale = {
 export default function EventsPage() {
   const { locale } = useTranslation();
   const labels = labelsByLocale[locale];
+  const { data } = useGetRecentXpTransations();
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden scanlines">
@@ -93,8 +95,7 @@ export default function EventsPage() {
                 <div className="flex-1 h-px bg-border" />
               </div>
               <div className="bg-card/60 glass border border-border rounded-sm divide-y divide-border">
-                {/* {mockXpTransactions.slice(0, 6).map((tx) => {
-                  const col = moduleColors[tx.moduleSlug];
+                {data?.data.map((tx) => {
                   return (
                     <div
                       key={tx.id}
@@ -102,14 +103,11 @@ export default function EventsPage() {
                     >
                       <div className="flex items-center gap-2.5">
                         <div
-                          className={`w-1.5 h-1.5 rounded-full ${col.bar}`}
+                          className={`w-1.5 h-1.5 rounded-full ${tx.amount > 0 ? "bg-green-500" : "bg-red-500"}`}
                         />
                         <div>
                           <span className="text-xs font-mono text-foreground capitalize">
                             {tx.reason.replace(/_/g, " ")}
-                          </span>
-                          <span className="text-[10px] font-mono text-muted-foreground ml-2">
-                            {moduleNames[tx.moduleSlug]}
                           </span>
                         </div>
                       </div>
@@ -121,14 +119,14 @@ export default function EventsPage() {
                           })}
                         </span>
                         <span
-                          className={`text-xs font-mono font-bold ${col.text}`}
+                          className={`text-xs font-mono font-bold ${tx.amount > 0 ? "text-green-500" : "text-red-500"}`}
                         >
                           +{tx.amount} XP
                         </span>
                       </div>
                     </div>
                   );
-                })} */}
+                })}
               </div>
             </motion.section>
           </div>
