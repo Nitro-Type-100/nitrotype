@@ -56,6 +56,10 @@ export const labelsByLocale = {
     none: "Nenhuma",
     shareArena: "Partilhar Arena",
     place: "Lugar",
+    participants: "Participantes",
+    inEvent: "NO EVENTO",
+    pending: "PENDENTE",
+    otherProgrammers: "outros programadores",
   },
   en: {
     official: "Official",
@@ -114,6 +118,10 @@ export const labelsByLocale = {
     none: "None",
     shareArena: "Share Arena",
     place: "Place",
+    participants: "Participants",
+    inEvent: "IN EVENT",
+    pending: "PENDING",
+    otherProgrammers: "other programmers",
   },
   fr: {
     official: "Officiel",
@@ -174,5 +182,9 @@ export const labelsByLocale = {
     none: "Aucune",
     shareArena: "Partager l'arène",
     place: "Place",
+    participants: "participants",
+    inEvent: "EN ÉVÉNEMENT",
+    pending: "EN ATTENTE",
+    otherProgrammers: "autres programmeurs",
   },
 };

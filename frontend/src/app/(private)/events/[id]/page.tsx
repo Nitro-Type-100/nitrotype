@@ -235,8 +235,14 @@ export default function EventDetailPage() {
 
   const participants = event.participants ?? [];
   const participant = participants.find((p) => p.userId === user?.id);
+  // console.log("Participant!!!!!:", participant);
   const isParticipant = participant?.status !== ParticipantStatus.INVITED;
   const isCreator = event.creatorId === user?.id;
+  console.log("events participants:", participants);
+
+  // Consider all users in the event if no one has the INVITED status
+  const allUserInEvent = participants.length > 1 && participants.every((p) => p.status !== ParticipantStatus.INVITED);
+
   const isPublic = event.type === EventType.PUBLIC;
 
   // ── Handlers ──────────────────────────────────────────────────────────────
@@ -407,8 +413,7 @@ export default function EventDetailPage() {
             )}
 
             {isCreator &&
-              event.status === EventStatus.WAITING &&
-              participants.length > 1 && (
+              event.status === EventStatus.WAITING && allUserInEvent && (
                 <Button
                   className="w-full h-12 font-mono font-bold bg-primary hover:bg-primary/90 text-primary-foreground group"
                   onClick={handleStartEvent}
