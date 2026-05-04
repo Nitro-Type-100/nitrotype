@@ -7,6 +7,8 @@ import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
 import { ParticipantResultSubmittedEvent } from "@modules/events/domain/events/participant-result-submitted.event";
 import { EventStatus } from "@modules/events/domain/entities/enums/event-status";
 import { UserRepository } from "@modules/user/domain/repository/user.repo";
+import { FinishEventUseCase } from "./finish-event.use-case";
+import { CloseRoundUseCase } from "./close-round.use-case";
 
 @Injectable()
 export class SubmitRoundResultsUseCase {
@@ -16,7 +18,9 @@ export class SubmitRoundResultsUseCase {
     private readonly eventRepo: EventRepository,
     private readonly eventBus: EventBusPort,
     private readonly eventRoundResultRepo: EventRoundResultRepository,
+    private readonly finishEvent: FinishEventUseCase,
     private readonly userRepo: UserRepository,
+    private readonly closeRoundUseCase: CloseRoundUseCase,
   ) {}
 
   async execute(input: SubmitResultRoundInput, userId: string) {
@@ -49,7 +53,7 @@ export class SubmitRoundResultsUseCase {
       const result = EventRoundResultEntity.create({
         userId: userId,
         eventId: input.eventId,
-        roundNumber: input.roundNumber,
+        roundNumber: event.currentRound,
         typedChars: input.typedChars,
         correctChars: input.correctChars,
         incorrectChars: input.incorrectChars,
@@ -80,7 +84,7 @@ export class SubmitRoundResultsUseCase {
         new ParticipantResultSubmittedEvent(
           event.id,
           userId,
-          input.roundNumber,
+          event.currentRound,
           sucessResult?.score ?? 0,
           sucessResult?.wpm ?? 0,
           sucessResult?.accuracy ?? 0,
@@ -89,6 +93,21 @@ export class SubmitRoundResultsUseCase {
           sucessResult?.completionTime ?? 0,
         ),
       ]);
+
+      const results = await this.eventRoundResultRepo.findByRoundNumber(
+        event.currentRound,
+        event.id,
+      );
+      console.log("Results: ", results);
+      console.log("Active participants: ", event.getActiveParticipants());
+      const activeParticipants = event.getActiveParticipants();
+
+      if (results.length >= activeParticipants.length) {
+        this.logger.log(
+          `All participants submitted for round ${input.roundNumber}. Closing round early.`,
+        );
+        await this.closeRoundUseCase.execute(input.eventId, input.roundNumber);
+      }
     }
     this.logger.log(`Results recorded and event ${input.eventId} saved.`);
     return sucessResult?.publicData() ?? null;

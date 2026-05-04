@@ -24,16 +24,18 @@ import { CacheModule } from "@nestjs/cache-manager";
 import { cacheConfig } from "@config/cache.config";
 import { CommunityModule } from "@modules/community/community.module";
 import { AppController } from "./app/app.controller";
+import { ThrottlerModule } from "@nestjs/throttler";
+import { throttlerConfig } from "@config/throttler.config";
 
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true, load: [appConfig] }),
 
-    // ThrottlerModule.forRootAsync({
-    //   imports: [ConfigModule],
-    //   inject: [ConfigService],
-    //   useFactory: throttlerConfig,
-    // }),
+    ThrottlerModule.forRootAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: throttlerConfig,
+    }),
 
     RedisModule,
     CacheModule.registerAsync({
@@ -42,10 +44,10 @@ import { AppController } from "./app/app.controller";
       useFactory: cacheConfig,
     }),
     ScheduleModule.forRoot(),
-    LoggerModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: loggerConfig,
-    }),
+    // LoggerModule.forRootAsync({
+    //   inject: [ConfigService],
+    //   useFactory: loggerConfig,
+    // }),
 
     JwtModule.registerAsync({
       global: true,

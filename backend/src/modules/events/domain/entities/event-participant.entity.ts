@@ -98,6 +98,10 @@ export class EventParticipantEntity extends BaseEntity {
     this.touch();
   }
 
+  isFinished(): boolean {
+    return this.props.status === ParticipantStatus.FINISHED;
+  }
+
   // Chamado após cada rodada — acumula o score
   addScore(score: number): void {
     if (score < 0) throw new BadRequestException("Score nao pode ser negativo");

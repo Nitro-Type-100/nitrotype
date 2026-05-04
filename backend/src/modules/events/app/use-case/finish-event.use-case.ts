@@ -24,50 +24,50 @@ export class FinishEventUseCase {
     event.finish();
     await this.eventRepo.save(event);
 
-    if (event.type == EventType.PUBLIC) {
-      const ranking = await this.getRankEvent.execute(eventId);
-      ranking.ranking.forEach(async (p) => {
+    const ranking = await this.getRankEvent.execute(eventId);
+    ranking.ranking.forEach(async (p) => {
+      if (p.rank == 1) {
         const user = await this.userRepo.findById(p.userId);
-        const participant = event.getParticipant(p.userId);
-        if (
-          user &&
-          user.progress &&
-          participant &&
-          participant.totalScore > 0
-        ) {
-          const medal = event.resolveMedalForRank(p.rank);
-          const xp = event.resolveXPForRank(p.rank);
-          user.progress.addXp(
-            xp,
-            `Medalha de ${medal} no evento ${event.name}`,
-            event.id,
-          );
-          if (p.rank === 1 && p.totalScore > 0) {
-            user.progress.incrementEventsWon();
-          }
+        if (user && user.progress) {
+          user.progress.incrementEventsWon();
           await this.userRepo.save(user);
           this.logger.log(
-            `User ${user.name} recebeu ${xp} XP extra por ficar em ${p.rank}º lugar!`,
+            `User [${user.email}] ganhou o evento [${event.name}] - ${user.progress.eventsWon}`,
           );
-          await this.eventRepo.save(event);
         }
-      });
-    } else {
-      const ranking = await this.getRankEvent.execute(eventId);
-      ranking.ranking.forEach(async (p) => {
-        const participant = event.getParticipant(p.userId);
-        if (participant && participant.totalScore > 0) {
-          if (p.rank === 1) {
-            const user = await this.userRepo.findById(p.userId);
-            if (user && user.progress) {
-              user.progress.incrementEventsWon();
-              await this.userRepo.save(user);
-            }
-            await this.eventRepo.save(event);
-          }
-        }
-      });
-    }
+      }
+    });
+    // if (event.type == EventType.PUBLIC) {
+    //   const ranking = await this.getRankEvent.execute(eventId);
+    //   ranking.ranking.forEach(async (p) => {
+    //     const user = await this.userRepo.findById(p.userId);
+    //     const participant = event.getParticipant(p.userId);
+    //     if (
+    //       user &&
+    //       user.progress &&
+    //       participant &&
+    //       participant.totalScore > 0
+    //     ) {
+    //       const medal = event.resolveMedalForRank(p.rank);
+    //       const xp = event.resolveXPForRank(p.rank);
+    //       user.progress.addXp(
+    //         xp,
+    //         `Medalha de ${medal} no evento ${event.name}`,
+    //         event.id,
+    //       );
+    //       if (p.rank === 1 && p.totalScore > 0) {
+    //         user.progress.incrementEventsWon();
+    //       }
+    //       await this.userRepo.save(user);
+    //       this.logger.log(
+    //         `User ${user.name} recebeu ${xp} XP extra por ficar em ${p.rank}º lugar!`,
+    //       );
+    //       await this.eventRepo.save(event);
+    //     }
+    //   });
+    // } else {
+
+    // }
 
     await this.eventBus.publish([new EventFinishedEvent(event.id, event.name)]);
 

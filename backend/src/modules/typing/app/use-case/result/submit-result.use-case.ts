@@ -12,6 +12,7 @@ import { SessionMode, SessionStatus } from "@shared/entities/enums/session";
 import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
 import { ResultSubmittedEvent } from "@modules/typing/domain/events/result-submitted.event";
 import { DifficultyLevel } from "@shared/entities/enums/difficulty-level";
+import { UserRepository } from "@modules/user/domain/repository/user.repo";
 
 @Injectable()
 export class SubmitResultUseCase {
@@ -19,15 +20,19 @@ export class SubmitResultUseCase {
     private readonly sessionRepo: TypingSessionRepository,
     private readonly resultRepo: TypingSessionResultRepository,
     private readonly eventBus: EventBusPort,
+    private readonly userRepo: UserRepository,
   ) {}
 
   async execute(input: SubmitResultInput, userId: string) {
     const session = await this.sessionRepo.findById(input.sessionId);
     if (!session) throw new NotFoundException("Sessao nao encontrada");
 
+    const user = await this.userRepo.findById(userId);
+    if (!user) throw new NotFoundException("Usuario nao encontrado");
+
     const existing = await this.resultRepo.findBySessionAndUser(
       input.sessionId,
-      userId,
+      user.id,
     );
     if (existing) throw new ConflictException("Resultado ja submetido");
 
@@ -41,20 +46,25 @@ export class SubmitResultUseCase {
       (Date.now() - startedAt.getTime()) / 1000,
     );
     const totalChars = session.textContent.text.length;
+
     const result = TypingSessionResultEntity.create({
       ...input,
-      userId,
+      userId: user.id,
       durationSeconds,
       totalChars,
       timeLimit: session.timeLimit,
       wordCount: session.textContent.wordCount,
     });
-    await this.resultRepo.save(result);
 
+    result.assignXp(session.difficulty, user.progress?.level ?? 1);
+    if (user.progress) {
+      user.progress.addXp(result.xpEarned, `Prática de Digitação`, session.id);
+    }
+
+    await Promise.all([this.userRepo.save(user), this.resultRepo.save(result)]);
     session.finish();
     await this.sessionRepo.save(session);
 
-    // Publicar evento para processamento de XP
     await this.eventBus.publish([
       new ResultSubmittedEvent(
         result.id,

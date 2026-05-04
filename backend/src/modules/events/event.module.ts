@@ -1,4 +1,5 @@
 import { Module } from "@nestjs/common";
+import { BullModule } from "@nestjs/bullmq";
 import { EventController } from "./presentation/controllers/event.controller";
 import { EventService } from "./app/services/event.service";
 import { CreateEventUseCase } from "./app/use-case/create-event.use-case";
@@ -27,9 +28,15 @@ import { SubmitRoundResultsUseCase } from "./app/use-case/submit-round-results.u
 import { TextPoolModule } from "@shared/modules/text-pool/text-pool.module";
 import { GetUserEventXpTransactionsUseCase } from "./app/use-case/get-user-event-xp-transactions.use-case";
 import { GetUserEventWinsUseCase } from "./app/use-case/get-user-event-wins.use-case";
+import { CloseRoundUseCase } from "./app/use-case/close-round.use-case";
+import { CloseRoundProcessor } from "./infra/jobs/close-round.processor";
 
 @Module({
-  imports: [UserModule.register(), TextPoolModule],
+  imports: [
+    UserModule.register(),
+    TextPoolModule,
+    BullModule.registerQueue({ name: "events" }),
+  ],
   controllers: [EventController],
   providers: [
     EventService,
@@ -48,6 +55,8 @@ import { GetUserEventWinsUseCase } from "./app/use-case/get-user-event-wins.use-
     GetEventRankingUseCase,
     FinishEventUseCase,
     StartRoundUseCase,
+    CloseRoundUseCase,
+    CloseRoundProcessor,
     GetEventsUseCase,
     GetUserEventXpTransactionsUseCase,
     GetUserEventWinsUseCase,

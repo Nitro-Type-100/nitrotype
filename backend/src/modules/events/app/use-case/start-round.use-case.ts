@@ -8,6 +8,9 @@ import { EventRepository } from "@modules/events/domain/repository/event.repo";
 import { EventStatus } from "@modules/events/domain/entities/enums/event-status";
 import { TextPoolService } from "@shared/modules/text-pool/text-pool.service";
 import { calculateTimeLimitEvent } from "@shared/helpers/calculate-time-limit.helper";
+import { FinishEventUseCase } from "./finish-event.use-case";
+import { InjectQueue } from "@nestjs/bullmq";
+import { Queue } from "bullmq";
 
 enum EventRandomCategory {
   ANIME = "ANIME",
@@ -28,8 +31,10 @@ export class StartRoundUseCase {
 
   constructor(
     private readonly eventRepo: EventRepository,
+    private readonly finishEvent: FinishEventUseCase,
     private readonly eventBus: EventBusPort,
     private readonly textPool: TextPoolService,
+    @InjectQueue("events") private readonly eventsQueue: Queue,
   ) {}
 
   /**
@@ -45,11 +50,7 @@ export class StartRoundUseCase {
 
     // Sem próxima rodada → evento terminou
     if (!nextRound) {
-      event.finish();
-      await this.eventRepo.save(event);
-      await this.eventBus.publish([
-        new EventFinishedEvent(event.id, event.name),
-      ]);
+      await Promise.all([this.finishEvent.execute(eventId)]);
       return;
     }
 
@@ -70,7 +71,7 @@ export class StartRoundUseCase {
     await this.eventBus.publish([
       new RoundStartedEvent(
         event.id,
-        event.currentRound,
+        nextRound,
         timeLimit,
         textContent.wordCount,
         textContent.text,
@@ -80,17 +81,22 @@ export class StartRoundUseCase {
     ]);
 
     this.logger.log(
-      `[StartRound] eventId: ${eventId} | round: ${event.currentRound} | timeLimit: ${timeLimit}s`,
+      `[StartRound] eventId: ${eventId} | round: ${nextRound} | timeLimit: ${timeLimit}s`,
     );
 
     // Timer automático — quando o tempo acabar, fecha a rodada
-    setTimeout(async () => {
-      await this.closeRound(
-        eventId,
-        event.currentRound,
-        event.betweenRoundsDelay,
-      );
-    }, timeLimit * 1000);
+    await this.eventsQueue.add(
+      "close-round",
+      {
+        eventId: event.id,
+        roundNumber: nextRound,
+      },
+      {
+        delay: timeLimit * 1000,
+        jobId: `round-${event.id}-${nextRound}`,
+        removeOnComplete: true,
+      },
+    );
   }
 
   private getCategory(input: string): string {
@@ -113,35 +119,5 @@ export class StartRoundUseCase {
       return difficulties[randomIndex];
     }
     return input;
-  }
-
-  private async closeRound(
-    eventId: string,
-    roundNumber: number,
-    betweenRoundsDelay: number,
-  ): Promise<void> {
-    const event = await this.eventRepo.findById(eventId);
-    if (!event) return;
-
-    event.enterBetweenRounds();
-    await this.eventRepo.save(event);
-
-    // Encerra a sessão
-    await this.eventBus.publish([new RoundFinishedEvent(eventId, roundNumber)]);
-
-    const nextRound = event.getNextRound();
-
-    if (nextRound != undefined) {
-      await this.eventRepo.save(event);
-      await this.eventBus.publish([
-        new BetweenRoundsEvent(eventId, betweenRoundsDelay, nextRound),
-      ]);
-    } else {
-      event.finish();
-      await this.eventRepo.save(event);
-      await this.eventBus.publish([
-        new EventFinishedEvent(eventId, event.name),
-      ]);
-    }
   }
 }

@@ -324,6 +324,9 @@ export class EventEntity extends BaseEntity {
     this.props.finishedAt = new Date();
     this.touch();
   }
+  isFinishParticipants(): boolean {
+    return this.props.participants.every((p) => p.isFinished());
+  }
 
   // ─── Serialização ────────────────────────────────────────────
 
