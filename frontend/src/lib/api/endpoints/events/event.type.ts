@@ -81,6 +81,13 @@ export type EventRoundResponse = {
   timeLimit: number;
 };
 
+type User = {
+  id: string;
+  name: string;
+  email: string;
+  avatarUrl: string;
+};
+
 export type TypingEvent = {
   id: string;
   creatorId: string;
@@ -112,6 +119,7 @@ export type EventParticipant = {
   joinedAt: string;
   createdAt: string;
   updatedAt?: string;
+  user: User;
 };
 
 export type EventInvite = {

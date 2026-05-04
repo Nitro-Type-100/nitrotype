@@ -21,15 +21,17 @@ import {
   ArenaError,
   ArenaSubmitting
 } from "./components";
+import { usePathname } from "next/navigation";
 
 function ArenaContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const sectionId = searchParams.get("sectionId");
+  const pathname = usePathname();
 
   const [section, setSection] = useState<TypingSection | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+
 
   const [input, setInput] = useState("");
   const [sessionStartTime, setSessionStartTime] = useState<number | null>(null);
@@ -51,22 +53,34 @@ function ArenaContent() {
   useEffect(() => {
     async function load() {
       if (!sectionId) {
-        setError("Nenhum ID de sessão fornecido.");
-        setLoading(false);
+        router.push("/typing");
         return;
       }
+
+      // Validar atravez do sessionStorage se esta sessão já foi inicializada nesta janela
+      const storageKey = `arena_session_${sectionId}`;
+      if (typeof window !== "undefined") {
+        if (sessionStorage.getItem(storageKey) && pathname === "/typing/arena") {
+          // Já existia na store local = foi feito um refresh na página
+          router.push("/typing");
+          return;
+        }
+        // Marcar que já passou por aqui, para evitar segunda execução num refresh futuro
+        // sessionStorage.setItem(storageKey, "true");
+      }
+
       try {
         const data = await fetchActivateSession(sectionId);
         setSection(data);
         setTimeLeft(data.timeLimit);
       } catch {
-        setError("Erro ao carregar o challenge. Tenta novamente.");
+        router.push("/typing");
       } finally {
         setLoading(false);
       }
     }
     load();
-  }, [sectionId]);
+  }, [sectionId, router, pathname]);
 
   // Countdown timer
   useEffect(() => {
@@ -229,7 +243,7 @@ function ArenaContent() {
     if (textContainerRef.current) {
       const container = textContainerRef.current;
       const isScrollable = container.scrollHeight > container.clientHeight;
-      
+
       if (isScrollable) {
         // Se há mais conteúdo que o visível, permite scroll normal
         return;
@@ -306,13 +320,8 @@ function ArenaContent() {
     );
   }
 
-  if (error || !section) {
-    return (
-      <ArenaError
-        error={error}
-        onBack={() => router.push("/typing")}
-      />
-    );
+  if (!section) {
+    return null;
   }
 
   const currentText = section.textContent.text;
@@ -352,9 +361,8 @@ function ArenaContent() {
         <div>
           <p className="mb-1">ERROS SEGUIDOS</p>
           <p
-            className={`text-4xl ${
-              consecutiveErrors > 0 ? "text-amber-500" : "text-foreground/40"
-            } ${isKeyboardLocked ? "text-destructive animate-pulse" : ""}`}
+            className={`text-4xl ${consecutiveErrors > 0 ? "text-amber-500" : "text-foreground/40"
+              } ${isKeyboardLocked ? "text-destructive animate-pulse" : ""}`}
           >
             {consecutiveErrors}/6
           </p>

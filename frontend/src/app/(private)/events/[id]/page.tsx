@@ -64,6 +64,7 @@ export default function EventDetailPage() {
     data: eventData,
     isLoading: isLoadingEvent,
     isError,
+
   } = useEvent(eventId);
   const event = eventData?.data;
   console.log("event!!!!", eventSocket);
