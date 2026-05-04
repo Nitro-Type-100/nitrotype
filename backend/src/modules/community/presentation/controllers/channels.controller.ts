@@ -1,9 +1,11 @@
 import {
   Body,
   Controller,
+  Delete,
   Get,
   Logger,
   Param,
+  Patch,
   Post,
   UseGuards,
 } from "@nestjs/common";
@@ -21,6 +23,7 @@ import {
 } from "@common/decorators/current-user.decorator";
 import { CommunityService } from "../../app/services/community.service";
 import { CreateChannelInput } from "../inputs/create-channel.input";
+import { EditChannelInput } from "../inputs/edit-channel.input";
 
 @ApiTags("Community — Channels")
 @ApiBearerAuth()
@@ -59,5 +62,34 @@ export class ChannelsController {
   async getChannel(@Param("channelId") channelId: string) {
     this.logger.log(`[GET] /community/channels/${channelId}`);
     return this.communityService.getChannelById(channelId);
+  }
+
+  @Patch(":channelId")
+  @ApiOperation({ summary: "Editar canal" })
+  @ApiParam({ name: "channelId", description: "ID do canal" })
+  @ApiResponse({ status: 200, description: "Canal editado com sucesso" })
+  @ApiResponse({ status: 403, description: "Sem permissão" })
+  @ApiResponse({ status: 404, description: "Canal não encontrado" })
+  async editChannel(
+    @Param("channelId") channelId: string,
+    @Body() input: EditChannelInput,
+    @CurrentUser() user: AuthUser,
+  ) {
+    this.logger.log(`[PATCH] /community/channels/${channelId} — user: ${user.sub}`);
+    return this.communityService.editChannel(channelId, input, user.sub);
+  }
+
+  @Delete(":channelId")
+  @ApiOperation({ summary: "Remover canal" })
+  @ApiParam({ name: "channelId", description: "ID do canal" })
+  @ApiResponse({ status: 200, description: "Canal removido com sucesso" })
+  @ApiResponse({ status: 403, description: "Sem permissão" })
+  @ApiResponse({ status: 404, description: "Canal não encontrado" })
+  async removeChannel(
+    @Param("channelId") channelId: string,
+    @CurrentUser() user: AuthUser,
+  ) {
+    this.logger.log(`[DELETE] /community/channels/${channelId} — user: ${user.sub}`);
+    return this.communityService.removeChannel(channelId, user.sub);
   }
 }

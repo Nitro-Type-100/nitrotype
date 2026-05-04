@@ -63,6 +63,7 @@ export class InviteToChannelUseCase {
       ...input,
       channelId,
       invitedBy,
+      channelName: channel.name,
     });
     await this.inviteRepo.save(invite);
 

@@ -1,6 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { ChannelRepository } from "../../domain/repository/channel.repo";
 import { CreateChannelInput } from "../../presentation/inputs/create-channel.input";
+import { EditChannelInput } from "../../presentation/inputs/edit-channel.input";
 import { SendMessageInput } from "../../presentation/inputs/send-message.input";
 import { SendDMInput } from "../../presentation/inputs/send-dm.input";
 import { AddMemberInput } from "../../presentation/inputs/add-member.input";
@@ -14,6 +15,8 @@ import {
   CreateChannelUseCase,
   GetChannelsUseCase,
   GetChannelByIdUseCase,
+  EditChannelUseCase,
+  RemoveChannelUseCase,
   AddMemberUseCase,
   RemoveMemberUseCase,
   BanMemberUseCase,
@@ -54,6 +57,8 @@ export class CommunityService {
     private readonly createChannelUseCase: CreateChannelUseCase,
     private readonly getChannelsUseCase: GetChannelsUseCase,
     private readonly getChannelByIdUseCase: GetChannelByIdUseCase,
+    private readonly editChannelUseCase: EditChannelUseCase,
+    private readonly removeChannelUseCase: RemoveChannelUseCase,
     private readonly addmemberChannelPublicUseCase: AddMemberPublicChannelUseCase,
 
     // Members
@@ -105,6 +110,18 @@ export class CommunityService {
 
   async getChannelById(channelId: string) {
     return this.getChannelByIdUseCase.execute(channelId);
+  }
+
+  async editChannel(
+    channelId: string,
+    input: EditChannelInput,
+    executorId: string,
+  ) {
+    return this.editChannelUseCase.execute(channelId, input, executorId);
+  }
+
+  async removeChannel(channelId: string, executorId: string) {
+    return this.removeChannelUseCase.execute(channelId, executorId);
   }
 
   // ─── MEMBROS ────────────────────────────────────────────────────────
