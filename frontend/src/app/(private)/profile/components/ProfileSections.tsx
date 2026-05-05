@@ -58,6 +58,7 @@ export function ProfileSections({
   const profile = user?.profile;
   const progress = user?.progress;
   const { data } = useGetRecentXpTransations();
+  const maxWpm = Math.max(...(results?.map(r => r.wpm) || [0])) === -Infinity ? 0 : Math.max(...(results?.map(r => r.wpm) || [0]));
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-8 max-w-6xl mx-auto">
@@ -96,15 +97,10 @@ export function ProfileSections({
                 </div>
                 <div className="flex justify-between text-[10px] font-mono">
                   <span className="text-muted-foreground">{labels.maxWpm}</span>
-                  <span className="text-foreground">{Math.max(...(results?.map(r => r.wpm) || [0]))}</span>
+                  <span className="text-foreground">{maxWpm}</span>
                 </div>
               </div>
             </motion.div>
-
-            {/* Coming Soon Card */}
-            <div className="bg-muted/10 border border-dashed border-border/50 rounded-sm p-5 flex items-center justify-center text-center">
-              <span className="text-[10px] font-mono text-muted-foreground tracking-widest uppercase">{labels.nextModuleSoon}</span>
-            </div>
           </div>
         </section>
 
