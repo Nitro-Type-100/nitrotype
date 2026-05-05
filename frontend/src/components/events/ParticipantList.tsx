@@ -4,6 +4,9 @@ import { EventParticipant, ParticipantStatus } from "@/features/events/types";
 import { cn } from "@/lib/utils";
 import { Check, Clock } from "lucide-react";
 import Image from "next/image";
+import { labelsByLocale } from "@/app/(private)/events/components/details/constants";
+// import { labelsByLocale } from "@/app/(private)/events/constants/labels.locale";
+import { useTranslation } from "@/lib/i18n";
 
 interface Props {
   participants: EventParticipant[];
@@ -18,12 +21,14 @@ export function ParticipantList({
 }: Props) {
   const visible = participants.slice(0, maxDisplay);
   const remaining = participants.length - maxDisplay;
+  const { locale } = useTranslation();
+  const labels = labelsByLocale[locale as keyof typeof labelsByLocale] ?? labelsByLocale.pt;
 
   return (
     <div className={cn("space-y-4", className)}>
       <div className="flex items-center justify-between mb-2">
         <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-muted-foreground">
-          Participantes ({participants.length})
+          {labels.participants} ({participants.length})
         </h3>
       </div>
 
@@ -58,18 +63,18 @@ export function ParticipantList({
             </div>
 
             <div className="flex items-center gap-2">
-              {p.status != ParticipantStatus.INVITED  ? (
+              {p.status != ParticipantStatus.INVITED ? (
                 <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-green-500/10 text-green-500">
                   <Check className="h-3 w-3" />
                   <span className="text-[8px] font-bold uppercase tabular-nums">
-                    NO EVENTO
+                    {labels.inEvent}
                   </span>
                 </div>
               ) : (
                 <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-muted/30 text-muted-foreground">
                   <Clock className="h-3 w-3" />
                   <span className="text-[8px] font-bold uppercase tabular-nums">
-                    PENDENTE
+                    {labels.pending}
                   </span>
                 </div>
               )}
@@ -79,7 +84,7 @@ export function ParticipantList({
 
         {remaining > 0 && (
           <div className="py-2 text-center text-[10px] font-mono text-muted-foreground/60 border-t border-dashed border-border mt-4">
-            + {remaining} outros programadores
+            + {remaining} {labels.otherProgrammers}
           </div>
         )}
       </div>

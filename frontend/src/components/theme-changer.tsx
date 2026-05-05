@@ -5,12 +5,10 @@ import { useTheme } from "next-themes";
 import { Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { themes, type ThemeColor } from "@/lib/themes";
-import { useTranslation } from "@/lib/i18n";
 
 const STORAGE_KEY = "color-theme";
 
 export function ThemeChanger() {
-  const { t } = useTranslation();
   const [currentTheme, setCurrentTheme] = useState<ThemeColor>("golden");
   const [isOpen, setIsOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -137,7 +135,7 @@ export function ThemeChanger() {
           "hover:text-primary hover:bg-primary/10",
           isOpen && "bg-primary/10 text-primary",
         )}
-        aria-label={t("theme.change_color")}
+        aria-label="Change color theme"
       >
         <Palette className="h-4 w-4" />
         <span
@@ -149,7 +147,7 @@ export function ThemeChanger() {
             "group-hover:opacity-100 group-hover:-bottom-9",
           )}
         >
-          {t("theme.colors")}
+          Colors
         </span>
       </button>
 
@@ -168,7 +166,7 @@ export function ThemeChanger() {
             )}
           >
             <div className="mb-2 font-mono text-xs text-muted-foreground uppercase tracking-wider">
-              {t("theme.select_theme")}
+              Select Theme
             </div>
             <div className="space-y-1.5">
               {Object.entries(themes).map(([key, theme]) => (

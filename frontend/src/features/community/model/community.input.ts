@@ -12,6 +12,11 @@ export interface CreateChannelInput {
   isPlatformManaged?: boolean;
 }
 
+export interface UpdateChannelInput {
+  name?: string;
+  description?: string;
+}
+
 export interface AddMemberInput {
   userId: string;
 }

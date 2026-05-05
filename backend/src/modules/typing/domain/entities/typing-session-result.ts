@@ -1,6 +1,7 @@
 import { BaseEntity } from "@shared/entities/base.entity";
 import { randomUUID } from "crypto";
 import { BadRequestException } from "@nestjs/common";
+import { XpCalculator } from "@modules/user/domain/helpers/xp-calculator.helper";
 
 type ResultStatus = "COMPLETED" | "TIMEOUT" | "ABANDONED";
 
@@ -218,14 +219,15 @@ export class TypingSessionResultEntity extends BaseEntity {
 
   // ─── Métodos de negócio ─────────────────────────────────────
 
-  assignXp(xp: number): void {
-    if (xp < 0) throw new BadRequestException("XP nao pode ser negativo");
+  assignXp(difficulty: string, level: number): void {
+    const xpEarned = XpCalculator.calculateTypingXp({
+      wpm: this.wpm,
+      accuracy: this.accuracy,
+      difficulty: difficulty as any,
+      level,
+    });
 
-    if (this.props.xpEarned > 0) {
-      throw new BadRequestException("XP ja foi atribuido");
-    }
-
-    this.props.xpEarned = xp;
+    this.props.xpEarned = xpEarned;
     this.touch();
   }
 

@@ -31,9 +31,7 @@ export default function LoginPage() {
   const { t, locale, setLocale } = useTranslation();
   const [viewMode, setViewMode] = useState<"visual" | "terminal">("visual");
   const [showPassword, setShowPassword] = useState(false);
-  const [authErrorKey, setAuthErrorKey] = useState<
-    "invalid_credentials" | "login_failed" | null
-  >(null);
+  const [authError, setAuthError] = useState<string | null>(null);
 
   const {
     register,
@@ -44,7 +42,7 @@ export default function LoginPage() {
   });
 
   const onSubmit = async (data: SignInInput) => {
-    setAuthErrorKey(null);
+    setAuthError(null);
 
     try {
       const result = await signIn("credentials", {
@@ -63,18 +61,18 @@ export default function LoginPage() {
         }
 
         if (result.code === AUTH_ERROR_CODES.INVALID_CREDENTIALS) {
-          setAuthErrorKey("invalid_credentials");
+          setAuthError("Credenciais inválidas.");
           return;
         }
 
-        setAuthErrorKey("login_failed");
+        setAuthError("Falha ao iniciar sessão. Tenta novamente.");
         return;
       }
 
       router.push(result?.url ?? "/dashboard");
       router.refresh();
     } catch {
-      setAuthErrorKey("login_failed");
+      setAuthError("Falha ao iniciar sessão. Tenta novamente.");
     }
   };
   return (
@@ -149,7 +147,7 @@ export default function LoginPage() {
                     : "border-border bg-card/40 text-muted-foreground",
                 )}
               >
-                  <Eye className="h-3 w-3" /> {t("auth.view.visual")}
+                <Eye className="h-3 w-3" /> Visual
               </button>
               <button
                 onClick={() => setViewMode("terminal")}
@@ -160,16 +158,16 @@ export default function LoginPage() {
                     : "border-border bg-card/40 text-muted-foreground",
                 )}
               >
-                  <TerminalIcon className="h-3 w-3" /> {t("auth.view.terminal")}
+                <TerminalIcon className="h-3 w-3" /> Terminal
               </button>
             </div>
 
             <div className="space-y-6">
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                {authErrorKey && (
+                {authError && (
                   <div className="rounded-xl border border-orange-500/30 bg-orange-500/10 px-4 py-3">
                     <p className="text-xs font-mono text-orange-200">
-                      {t(`auth.errors.${authErrorKey}`)}
+                      {authError}
                     </p>
                   </div>
                 )}

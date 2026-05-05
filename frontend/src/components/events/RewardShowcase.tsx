@@ -7,23 +7,17 @@ const labelsByLocale = {
     profileImpact: "Impacto no Perfil",
     impactText: "Este evento alimenta diretamente o teu progresso no módulo",
     impactText2: "O XP ganho contribui para o teu nível e rank global.",
-    officialRewards: "Recompensas Oficiais",
-    prestigeActive: "Prestígio Ativo",
   },
   en: {
     profileImpact: "Profile Impact",
     impactText: "This event directly feeds your progress in the module",
     impactText2: "The XP earned contributes to your level and global rank.",
-    officialRewards: "Official Rewards",
-    prestigeActive: "Prestige Active",
   },
   fr: {
     profileImpact: "Impact sur le profil",
     impactText:
       "Cet événement alimente directement votre progression dans le module",
     impactText2: "L'XP gagné contribue à votre niveau et à votre rang global.",
-    officialRewards: "Récompenses officielles",
-    prestigeActive: "Prestige actif",
   },
 };
 import { Zap, Info } from "lucide-react";
@@ -44,11 +38,11 @@ export function RewardShowcase({ rewards, moduleImpact }: Props) {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h3 className="font-mono text-sm font-bold uppercase tracking-wider text-amber-500">
-          {labels.officialRewards}
+          Recompensas Oficiais
         </h3>
         <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-amber-500/10 border border-amber-500/20 text-[9px] font-mono font-bold text-amber-500 uppercase">
           <Zap className="h-3 w-3" />
-          {labels.prestigeActive}
+          Prestigio Ativo
         </div>
       </div>
 

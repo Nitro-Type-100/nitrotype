@@ -14,6 +14,8 @@ import {
   fetchSendDMMessage,
   fetchUpdatePresence,
   fetchPresence,
+  fetchUpdateChannel,
+  fetchDeleteChannel,
 } from "@/features/community/api/community.service";
 import {
   CreateChannelInput,
@@ -21,6 +23,7 @@ import {
   SendMessageInput,
   SendDMInput,
   UpdatePresenceInput,
+  UpdateChannelInput,
 } from "@/features/community/model/community.input";
 import {
   Channel,
@@ -206,6 +209,35 @@ export function useUpdatePresence() {
     onSuccess: (_, variables) => {
       // Nota: userId é necessário para invalidar a chave específica se quisermos
       queryClient.invalidateQueries({ queryKey: communityKeys.all });
+    },
+  });
+}
+
+export function useUpdateChannel() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      channelId,
+      input,
+    }: {
+      channelId: string;
+      input: UpdateChannelInput;
+    }) => fetchUpdateChannel(channelId, input),
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: communityKeys.channelDetail(variables.channelId),
+      });
+      queryClient.invalidateQueries({ queryKey: communityKeys.channelList() });
+    },
+  });
+}
+
+export function useDeleteChannel() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (channelId: string) => fetchDeleteChannel(channelId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: communityKeys.channelList() });
     },
   });
 }

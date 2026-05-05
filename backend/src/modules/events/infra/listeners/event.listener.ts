@@ -14,6 +14,8 @@ import { EventNotificationEvent } from "@modules/notification/domain/events/even
 import { StartRoundUseCase } from "@modules/events/app/use-case/start-round.use-case";
 import { FinishEventUseCase } from "@modules/events/app/use-case/finish-event.use-case";
 import { GetEventRankingUseCase } from "@modules/events/app/use-case/get-event-ranking.use-case";
+import { InjectQueue } from "@nestjs/bullmq";
+import { Queue } from "bullmq";
 
 @Injectable()
 export class EventListener {
@@ -25,6 +27,7 @@ export class EventListener {
     private readonly startRound: StartRoundUseCase,
     private readonly finishEvent: FinishEventUseCase,
     private readonly rankEvent: GetEventRankingUseCase,
+    @InjectQueue("events") private readonly eventsQueue: Queue,
   ) {}
 
   // ─── Evento iniciado ─────────────────────────────────────────
@@ -37,7 +40,6 @@ export class EventListener {
       eventName: event.eventName,
     });
 
-    console.log("EVENT.STARTED", event);
     await this.startRound.execute(event.eventId);
   }
 
@@ -54,16 +56,6 @@ export class EventListener {
     });
 
     this.logger.log("RANKING", ranking);
-
-    // Notifica via push notification
-    // await this.eventBus.publish([
-    //   new EventNotificationEvent(
-    //     event.eventId, // recipientId — o gateway vai fan-out para todos
-    //     event.eventName,
-    //     "EVENT_RESULT",
-    //     {},
-    //   ),
-    // ]);
   }
 
   // ─── Convite enviado ─────────────────────────────────────────
@@ -85,9 +77,23 @@ export class EventListener {
 
   // ─── Rodada iniciada ─────────────────────────────────────────
   @OnEvent("EVENT.ROUND_STARTED")
-  handleRoundStarted(event: RoundStartedEvent): void {
+  async handleRoundStarted(event: RoundStartedEvent): Promise<void> {
     this.logger.log(
       `[EVENT.ROUND_STARTED] eventId: ${event.eventId} | round: ${event.roundNumber}`,
+    );
+
+    // Timer automático — quando o tempo acabar, fecha a rodada
+    await this.eventsQueue.add(
+      "close-round",
+      {
+        eventId: event.eventId,
+        roundNumber: event.roundNumber,
+      },
+      {
+        delay: event.timeLimitSeconds * 1000,
+        jobId: `round-${event.eventId}-${event.roundNumber}`,
+        removeOnComplete: true,
+      },
     );
 
     this.eventGateway.emitToEvent(event.eventId, "round:started", {
@@ -107,6 +113,7 @@ export class EventListener {
     this.logger.log(
       `[EVENT.ROUND_FINISHED] eventId: ${event.eventId} | round: ${event.roundNumber}`,
     );
+
     this.eventGateway.emitToEvent(event.eventId, "round:finished", {
       eventId: event.eventId,
       roundNumber: event.roundNumber,

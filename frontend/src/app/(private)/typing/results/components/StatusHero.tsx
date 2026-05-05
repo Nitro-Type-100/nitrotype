@@ -43,14 +43,14 @@ export function StatusHero({ theme, id, completedAt, labels }: StatusHeroProps) 
 
       <h1 className="text-5xl font-bold font-mono tracking-tighter uppercase sm:text-7xl">
         {labels.performance}{" "}
-        <span className={cn("shadow-glow", theme.color)}>ppppppppppp{labels.summary}</span>
+        <span className={cn("shadow-glow", theme.color)}>{labels.summary}</span>
       </h1>
       <p className="text-muted-foreground font-mono text-xs uppercase tracking-[0.4em] max-w-lg mx-auto leading-relaxed">
         {theme.subtitle}
         <br />
         <span className="opacity-40">
           {labels.session} {id.slice(0, 8)} •{" "}
-          {new Date(completedAt).toLocaleTimeString()} 
+          {new Date(completedAt).toLocaleTimeString()}
         </span>
       </p>
     </motion.div>

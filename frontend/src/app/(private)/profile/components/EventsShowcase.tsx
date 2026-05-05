@@ -7,9 +7,11 @@ import { EVENTS_LABELS } from "./constants";
 export interface EventsShowcaseProps {
   totalXp: number;
   rank: number;
+  totalEvents: number;
+  eventsWon: number;
 }
 
-export function EventsShowcase({ totalXp, rank }: EventsShowcaseProps) {
+export function EventsShowcase({ totalXp, rank, totalEvents, eventsWon }: EventsShowcaseProps) {
   const { locale } = useTranslation();
   const labels = EVENTS_LABELS[locale];
   return (
@@ -18,12 +20,12 @@ export function EventsShowcase({ totalXp, rank }: EventsShowcaseProps) {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <ProfileStat
           label={labels.events}
-          value="12"
+          value={totalEvents.toString()}
           icon={<Calendar className="h-3 w-3" />}
         />
         <ProfileStat
           label={labels.wins}
-          value="2"
+          value={eventsWon.toString()}
           icon={<Trophy className="h-3 w-3 text-amber-500" />}
         />
         <ProfileStat

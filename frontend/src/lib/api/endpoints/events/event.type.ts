@@ -37,18 +37,18 @@ export enum MedalType {
 
 // ─── Types ──────────────────────────────────────────────────────
 export enum EventCategory {
-  RANDOM = "RANDOM",
   ANIME = "ANIME",
   FUNCTIONS = "FUNCTIONS",
   ALGORITHMS = "ALGORITHMS",
+  RANDOM = "RANDOM",
 }
 
 export enum EventDifficulty {
-  RANDOM = "RANDOM",
   EASY = "EASY",
   MEDIUM = "MEDIUM",
   HARD = "HARD",
   EXPERT = "EXPERT",
+  RANDOM = "RANDOM",
 }
 
 export type EventMedal = {
@@ -79,6 +79,13 @@ export type EventRoundResponse = {
   difficulty: TypingDifficulty;
   roundNumber: number;
   timeLimit: number;
+};
+
+type User = {
+  id: string;
+  name: string;
+  email: string;
+  avatarUrl: string;
 };
 
 export type TypingEvent = {
@@ -112,6 +119,7 @@ export type EventParticipant = {
   joinedAt: string;
   createdAt: string;
   updatedAt?: string;
+  user: User;
 };
 
 export type EventInvite = {

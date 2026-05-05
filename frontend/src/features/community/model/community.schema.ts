@@ -13,6 +13,11 @@ export const createChannelSchema = z.object({
   isPlatformManaged: z.boolean().optional(),
 });
 
+export const updateChannelSchema = z.object({
+  name: z.string().min(3, "O nome deve ter pelo menos 3 caracteres").max(50).optional(),
+  description: z.string().max(255).optional(),
+});
+
 export const addMemberSchema = z.object({
   userId: z.string().uuid("ID de utilizador inválido"),
 });

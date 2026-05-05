@@ -1,5 +1,5 @@
 import { ApiEnvelope } from "@/features/apiClient";
-import { EventInvite, EventParticipant, EventRankingResponse, EventRoundResult, TypingEvent } from "../types";
+import { EventInvite, EventParticipant, EventRankingResponse, EventRoundResult, TypingEvent, TotalWinsByUser } from "../types";
 
 
 export type EventResponse = ApiEnvelope<TypingEvent>;
@@ -10,3 +10,4 @@ export type EventInviteResponse = ApiEnvelope<EventInvite>;
 // export type EventRoundResponse = ApiEnvelope<EventRound>;
 export type EventRoundResultResponse = ApiEnvelope<EventRoundResult>;
 export type EventRankingResponseWrapper = ApiEnvelope<EventRankingResponse>;
+export type TotalWinsByUserResponse = ApiEnvelope<TotalWinsByUser>;

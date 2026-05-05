@@ -90,6 +90,7 @@ export interface ChannelInvite {
   channelId: string;
   invitedUserId: string;
   code: string;
+  channelName: string;
   status: InviteStatus;
   expiresAt: string;
   createdAt: string;

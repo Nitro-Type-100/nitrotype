@@ -46,6 +46,13 @@ export interface SocketReactionRemovedPayload {
   userId: string;
 }
 
+export interface SocketMessageEditedPayload {
+  messageId: string;
+  content: string;
+  channelId?: string;
+  dmId?: string;
+}
+
 export interface CommunitySocketHandlers {
   onConnect?: (socket: Socket) => void;
   onDisconnect?: (reason: string) => void;
@@ -59,6 +66,7 @@ export interface CommunitySocketHandlers {
   onPresenceStatus?: (payload: SocketPresencePayload) => void;
   onReactionAdded?: (payload: SocketReactionAddedPayload) => void;
   onReactionRemoved?: (payload: SocketReactionRemovedPayload) => void;
+  onMessageEdited?: (payload: SocketMessageEditedPayload) => void;
 }
 
 interface UseCommunitySocketOptions {
@@ -173,6 +181,9 @@ export function useCommunitySocket({
         handlersRef.current.onReactionRemoved?.(payload);
       },
     );
+    socket.on("message:edited", (payload: SocketMessageEditedPayload) => {
+      handlersRef.current.onMessageEdited?.(payload);
+    });
 
     return () => {
       socket.disconnect();

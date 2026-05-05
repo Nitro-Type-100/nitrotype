@@ -64,9 +64,9 @@ export default function EventDetailPage() {
     data: eventData,
     isLoading: isLoadingEvent,
     isError,
+
   } = useEvent(eventId);
   const event = eventData?.data;
-
   const scheduleMutation = useScheduleEvent();
   const startEventMutation = useStartEvent();
   const inviteMutation = useInviteToEvent();
@@ -84,20 +84,23 @@ export default function EventDetailPage() {
   const [roundResultUser, setRoundResultUser] = useState<RoundResultPayload | null>(null);
   const prevLastResult = useRef(eventSocket.lastResult);
 
-  // Derive timeLimit & wordCount directly (no state duplication)
+  // Derive timeLimit, wordCount, & roundNumber directly (no state duplication)
   const timeLimit = eventSocket.roundStarted?.timeLimit ?? 0;
   const wordCount = eventSocket.roundStarted?.wordCount ?? 0;
+  const roundNumber = eventSocket.roundStarted?.roundNumber ?? eventSocket.event?.currentRound ?? event?.currentRound ?? 1;
 
-  // Store timeLimit and wordCount in refs to preserve them when round finishes
+  // Store timeLimit, wordCount, and roundNumber in refs to preserve them when round finishes
   const timeLimitRef = useRef(timeLimit);
   const wordCountRef = useRef(wordCount);
+  const roundNumberRef = useRef(roundNumber);
 
   useEffect(() => {
     if (eventSocket.roundStarted) {
       timeLimitRef.current = timeLimit;
       wordCountRef.current = wordCount;
+      roundNumberRef.current = roundNumber;
     }
-  }, [timeLimit, wordCount]);
+  }, [timeLimit, wordCount, roundNumber, eventSocket.roundStarted]);
 
   // Keep submitRoundRef in sync without assigning during render
   useEffect(() => {
@@ -144,23 +147,12 @@ export default function EventDetailPage() {
   const handleFinish = useCallback(
     async ({ timeLeft }: { timeLeft: number }) => {
       if (hasSubmitted || !event) return;
-      // console.log("Handling round finish with timeLimit:", timeLimitRef.current);
-      // console.log("Event wordCount:", wordCountRef.current);
-      console.log("Time of the event", eventSocket.roundStarted?.timeLimit);
-      if (timeLeft === 0)
-      {
-        console.log("Finalizing round with timeLeft: %ds", timeLeft);
-      }
-      else
-      {
-        console.log("Finalizing round with provided timeLeft: %ds", timeLeft);
-      }
       const timeToSend = (eventSocket.roundStarted?.timeLimit ?? timeLimitRef.current) - timeLeft;
-      console.log("Calculated timeToSend:", timeToSend, " timeLeft: ", timeLeft);
+      console.log("Current round: ", roundNumberRef.current);
       try {
         const data = {
           eventId: event.id,
-          roundNumber: event.currentRound,
+          roundNumber: roundNumberRef.current,
           typedChars: eventStateProgress.typedChars,
           correctChars: eventStateProgress.correctChars,
           incorrectChars: eventStateProgress.incorrectChars,
@@ -170,7 +162,7 @@ export default function EventDetailPage() {
         };
         toast.success("Round finalizado! Aguardando resultados...");
 
-        console.log("Submitting round results with data:", data); 
+        console.log("Submitting round results with data:", data);
         await submitRoundRef.current.mutateAsync({
           eventId: event.id,
           input: data,
@@ -237,8 +229,13 @@ export default function EventDetailPage() {
 
   const participants = event.participants ?? [];
   const participant = participants.find((p) => p.userId === user?.id);
+  // console.log("Participant!!!!!:", participant);
   const isParticipant = participant?.status !== ParticipantStatus.INVITED;
   const isCreator = event.creatorId === user?.id;
+
+  // Consider all users in the event if no one has the INVITED status
+  const allUserInEvent = participants.length > 1 && participants.every((p) => p.status !== ParticipantStatus.INVITED);
+
   const isPublic = event.type === EventType.PUBLIC;
 
   // ── Handlers ──────────────────────────────────────────────────────────────
@@ -304,6 +301,7 @@ export default function EventDetailPage() {
         event={event}
         user={user ?? null}
         roundStarted={eventSocket.roundStarted}
+        roundStartTime={eventSocket.roundStartTime}
         hasSubmitted={hasSubmitted}
         onRoundFinish={handleFinish}
         participantsProgress={eventSocket.participantsProgress}
@@ -408,8 +406,7 @@ export default function EventDetailPage() {
             )}
 
             {isCreator &&
-              event.status === EventStatus.WAITING &&
-              participants.length > 1 && (
+              event.status === EventStatus.WAITING && allUserInEvent && (
                 <Button
                   className="w-full h-12 font-mono font-bold bg-primary hover:bg-primary/90 text-primary-foreground group"
                   onClick={handleStartEvent}

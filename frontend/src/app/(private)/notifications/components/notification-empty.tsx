@@ -5,7 +5,27 @@ import { useTranslation } from "@/lib/i18n";
 import { BellOff } from "lucide-react";
 
 export function NotificationEmpty() {
-  const { t } = useTranslation();
+  const { locale } = useTranslation();
+
+  const labels = {
+    pt: {
+      title: "Silêncio total",
+      subtitle:
+        "Não tens notificações recentes. Nós avisamos-te quando houver novidades.",
+    },
+    en: {
+      title: "Total silence",
+      subtitle:
+        "You don't have any recent notifications. We'll let you know when something's up.",
+    },
+    fr: {
+      title: "Silence total",
+      subtitle:
+        "Vous n'avez pas de notifications récentes. Nous vous préviendrons dès qu'il y aura du nouveau.",
+    },
+  };
+
+  const currentLabels = labels[locale as keyof typeof labels] || labels.en;
 
   return (
     <motion.div
@@ -17,10 +37,10 @@ export function NotificationEmpty() {
         <BellOff className="w-8 h-8 text-muted-foreground opacity-50" />
       </div>
       <h3 className="text-lg font-mono font-bold text-foreground mb-2">
-        {t("notifications.empty.title").toUpperCase()}
+        {currentLabels.title.toUpperCase()}
       </h3>
       <p className="text-sm text-muted-foreground max-w-xs mx-auto">
-        {t("notifications.empty.subtitle")}
+        {currentLabels.subtitle}
       </p>
     </motion.div>
   );

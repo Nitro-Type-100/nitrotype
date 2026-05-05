@@ -100,9 +100,17 @@ export class EventRepositoryImpl implements EventRepository {
   }
 
   // ─── Find all PUBLIC ─────────────────────────────────────────
+
   async findAllPublic(): Promise<EventEntity[]> {
     const rows = await this.prisma.event.findMany({
-      where: { type: EventType.PUBLIC },
+      where: {
+        type: EventType.PUBLIC,
+        AND: {
+          status: {
+            not: EventStatus.FINISHED,
+          },
+        },
+      },
       include: {
         participants: {
           include: {
@@ -119,7 +127,14 @@ export class EventRepositoryImpl implements EventRepository {
   // ─── Find by creator ─────────────────────────────────────────
   async findByCreatorId(creatorId: string): Promise<EventEntity[]> {
     const rows = await this.prisma.event.findMany({
-      where: { creatorId },
+      where: {
+        creatorId,
+        AND: {
+          status: {
+            not: EventStatus.FINISHED,
+          },
+        },
+      },
       include: {
         participants: {
           include: {
@@ -161,7 +176,9 @@ export class EventRepositoryImpl implements EventRepository {
   ): Promise<EventEntity[]> {
     const rows = await this.prisma.event.findMany({
       where: {
-        status: status,
+        status: {
+          not: EventStatus.FINISHED,
+        },
         type: type,
         OR: [
           { type: EventType.PUBLIC },

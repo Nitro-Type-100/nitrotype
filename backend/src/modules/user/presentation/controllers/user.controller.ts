@@ -49,6 +49,17 @@ export class UserController {
   private readonly logger = new Logger(UserController.name);
   constructor(private readonly service: UserClientService) {}
 
+  @Get()
+  @ApiOperation({ summary: "Lista de usuários" })
+  @ApiResponse({
+    status: 200,
+    type: SuccessResponse(UserResponse),
+    description: "Dados do utilizadores",
+  })
+  async allUser(@CurrentUser() user: AuthUser) {
+    return this.service.getAll();
+  }
+
   @Get("me")
   @ApiOperation({ summary: "Meu perfil" })
   @ApiResponse({

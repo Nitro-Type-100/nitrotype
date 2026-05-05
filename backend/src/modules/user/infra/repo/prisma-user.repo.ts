@@ -34,6 +34,7 @@ export class PrismaUserRepository extends UserRepository {
 
   async findAll(): Promise<UserEntity[] | []> {
     const raws = await this.prisma.user.findMany({
+      where: { role: Role.USER },
       include: {
         profile: true,
         accounts: true,

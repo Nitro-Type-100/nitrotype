@@ -5,6 +5,7 @@ import { CommunitySidebar } from "./CommunitySidebar";
 import { ChannelView } from "./ChannelView";
 import { MemberPanel } from "./MemberPanel";
 import { CreateGroupModal } from "./CreateGroupModal";
+import { EditGroupModal } from "./EditGroupModal";
 import { Header } from "@/components/header";
 import { MessageCircle, ArrowLeft } from "lucide-react";
 import { useCommunityPageController } from "./useCommunityPageController";
@@ -56,6 +57,10 @@ export default function CommunityPageClient() {
     handleRemoveChannelMember,
     handleBanChannelMember,
     handleCreateGroup,
+    handleUpdateGroup,
+    handleDeleteGroup,
+    editGroupOpen,
+    setEditGroupOpen,
   } = useCommunityPageController();
 
   if (channelsLoading) {
@@ -265,6 +270,9 @@ export default function CommunityPageClient() {
                       selectedChannel ? handleRemoveChannelMember : undefined
                     }
                     onBanMember={selectedChannel ? handleBanChannelMember : undefined}
+                    onEditChannel={
+                      selectedChannel ? () => setEditGroupOpen(true) : undefined
+                    }
                   />
                 </motion.div>
                 <motion.div
@@ -291,6 +299,9 @@ export default function CommunityPageClient() {
                         selectedChannel ? handleRemoveChannelMember : undefined
                       }
                       onBanMember={selectedChannel ? handleBanChannelMember : undefined}
+                      onEditChannel={
+                        selectedChannel ? () => setEditGroupOpen(true) : undefined
+                      }
                     />
                   </div>
                 </motion.div>
@@ -306,6 +317,18 @@ export default function CommunityPageClient() {
         onClose={() => setCreateGroupOpen(false)}
         onCreate={handleCreateGroup}
       />
+
+      {/* Edit group modal */}
+      {selectedChannel && (
+        <EditGroupModal
+          open={editGroupOpen}
+          onClose={() => setEditGroupOpen(false)}
+          onUpdate={handleUpdateGroup}
+          onDelete={handleDeleteGroup}
+          initialName={selectedChannel.name}
+          initialDescription={selectedChannel.description}
+        />
+      )}
     </div>
   );
 }

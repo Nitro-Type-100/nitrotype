@@ -10,10 +10,8 @@ import { NotificationEmpty } from "./components/notification-empty";
 import { AnimatePresence } from "framer-motion";
 import { Loader2, Plus } from "lucide-react";
 import { useNotifications } from "@/features/notifications/hooks/use-notifications";
-import { useTranslation } from "@/lib/i18n";
 
 export default function NotificationsPage() {
-  const { t } = useTranslation();
   const [page, setPage] = useState(1);
   const {
     data: results,
@@ -40,7 +38,7 @@ export default function NotificationsPage() {
                 <div className="flex flex-col items-center justify-center py-20 gap-4">
                   <Loader2 className="w-8 h-8 text-primary animate-spin" />
                   <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground animate-pulse">
-                    {t("notifications.syncing")}
+                    Sincronizando feed de notificações...
                   </p>
                 </div>
               ) : !hasNotifications ? (
@@ -75,12 +73,12 @@ export default function NotificationsPage() {
                       ) : (
                         <Plus className="w-3 h-3" />
                       )}
-                      {t("notifications.load_more")}
+                      Carregar transmissões anteriores
                     </button>
                   )}
 
                 <p className="font-mono text-[9px] text-muted-foreground uppercase tracking-[0.3em]">
-                  {t("notifications.feed_end")}
+                  Fim do feed oficial de comunicações
                 </p>
               </div>
             )}

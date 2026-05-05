@@ -1,18 +1,10 @@
 import { motion } from "framer-motion";
 import { Crown, ShieldCheck, Lock, Users } from "lucide-react";
 import { EventBadge } from "@/components/events/EventBadge";
-import { EventStatus } from "@/lib/api/endpoints/events/event.type";
+import { TypingEvent } from "@/features/events/types";
 
 interface EventHeaderProps {
-  eventData: {
-    name: string;
-    status: EventStatus;
-    type: string;
-    creatorId: string;
-    scheduledAt?: string | Date;
-    maxParticipants?: number;
-    description?: string;
-  };
+  eventData: TypingEvent;
   labels: {
     official: string;
     casual: string;
@@ -36,6 +28,12 @@ export function EventHeader({
 }: EventHeaderProps) {
   const isPublic = eventData.type === "PUBLIC";
 
+  const getCreatorName = () => {
+    const name = eventData.participants.find(
+      (participant) => participant.userId === eventData.creatorId
+    )?.user.name || "";
+    return name;
+  };
   return (
     <motion.div
       initial={{ opacity: 0, x: -20 }}
@@ -73,7 +71,7 @@ export function EventHeader({
           {eventData.type === "PUBLIC" ? (
             <span className="text-primary font-bold">42NHC</span>
           ) : (
-            <span className="text-foreground">{eventData.creatorId}</span>
+            <span className="text-foreground">{getCreatorName()}</span>
           )}
         </div>
         {eventData.scheduledAt && (

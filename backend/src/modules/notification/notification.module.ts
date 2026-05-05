@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 import { NotificationController } from "./presentation/controllers/notification.controller";
 import { NotificationsService } from "./app/services/notifications.service";
-import { NotificationGateway } from "./infra/gateways/notification.gateway";
+import { NotificationGateway } from "./presentation/gateways/notification.gateway";
 import { NotificationRepository } from "./domain/repo/notification.repository";
 import { NotificationRepositoryImpl } from "./infra/repo/notification.repository";
 import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";

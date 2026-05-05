@@ -30,6 +30,8 @@ import {
   fetchCreateOrOpenDM,
   fetchDMMessages,
   fetchSendDMMessage,
+  fetchUpdateChannel,
+  fetchDeleteChannel,
   fetchUpdatePresence,
   fetchPresence,
 } from "@/features/community/api/community.service";
@@ -45,6 +47,7 @@ import {
   type SocketPresencePayload,
   type SocketReactionAddedPayload,
   type SocketReactionRemovedPayload,
+  type SocketMessageEditedPayload,
   useCommunitySocket,
 } from "@/features/community/hooks/use-community-socket";
 import { useTranslation } from "@/lib/i18n";
@@ -76,6 +79,7 @@ type UiMessage = CommunityMessage;
 type UiInvite = {
   code: string;
   channelId: string;
+  channelName: string;
   expiresAt: string;
 };
 
@@ -550,7 +554,8 @@ export function useCommunityPageController() {
       pendingInvites.map((invite) => ({
         code: invite.code,
         channelName:
-          channelNamesById.get(invite.channelId) ??
+          invite.channelName ||
+          channelNamesById.get(invite.channelId) ||
           `#${invite.channelId.slice(0, 8)}`,
         expiresAt: invite.expiresAt,
       })),
@@ -560,6 +565,7 @@ export function useCommunityPageController() {
   const [selectedId, setSelectedId] = useState<string>("");
   const [memberPanelOpen, setMemberPanelOpen] = useState(true);
   const [createGroupOpen, setCreateGroupOpen] = useState(false);
+  const [editGroupOpen, setEditGroupOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   const selectedChannel = allChannels.find((channel) => channel.id === selectedId);
@@ -836,6 +842,7 @@ export function useCommunityPageController() {
           .map((invite) => ({
             code: invite.code,
             channelId: invite.channelId,
+            channelName: invite.channelName,
             expiresAt: invite.expiresAt,
           })),
       );
@@ -1078,6 +1085,29 @@ export function useCommunityPageController() {
     [resolvedCurrentUserId],
   );
 
+  const handleSocketMessageEdited = useCallback(
+    (payload: SocketMessageEditedPayload) => {
+      const { messageId, content, channelId, dmId } = payload;
+
+      const updateMessage = (msg: UiMessage) => ({
+        ...msg,
+        content,
+        edited: true,
+      });
+
+      if (channelId) {
+        setChannelMessagesById((prev) =>
+          patchUiMessageRecordById(prev, messageId, updateMessage),
+        );
+      } else if (dmId) {
+        setDmMessagesById((prev) =>
+          patchUiMessageRecordById(prev, messageId, updateMessage),
+        );
+      }
+    },
+    [],
+  );
+
   const { connected: communitySocketConnected, emit: emitCommunityEvent } =
     useCommunitySocket({
       userId: resolvedCurrentUserId,
@@ -1136,6 +1166,7 @@ export function useCommunityPageController() {
         onPresenceStatus: handleSocketPresence,
         onReactionAdded: handleSocketReactionAdded,
         onReactionRemoved: handleSocketReactionRemoved,
+        onMessageEdited: handleSocketMessageEdited,
       },
     });
 
@@ -1984,6 +2015,33 @@ export function useCommunityPageController() {
     }
   }
 
+  async function handleUpdateGroup(name: string, description?: string) {
+    if (!selectedChannel) return;
+    try {
+      await fetchUpdateChannel(selectedChannel.id, { name, description });
+      await loadChannels();
+      setEditGroupOpen(false);
+      toast.success("Grupo atualizado com sucesso");
+    } catch (error) {
+      console.error("Failed to update group:", error);
+      toast.error("Falha ao atualizar grupo");
+    }
+  }
+
+  async function handleDeleteGroup() {
+    if (!selectedChannel) return;
+    try {
+      await fetchDeleteChannel(selectedChannel.id);
+      await loadChannels();
+      setSelectedId("");
+      setEditGroupOpen(false);
+      toast.success("Grupo removido com sucesso");
+    } catch (error) {
+      console.error("Failed to delete group:", error);
+      toast.error("Falha ao remover grupo");
+    }
+  }
+
   async function handleSendChannelMessage(payload: MessagePayload) {
     if (!selectedChannel) return;
 
@@ -2186,5 +2244,9 @@ export function useCommunityPageController() {
     handleRemoveChannelMember,
     handleBanChannelMember,
     handleCreateGroup,
+    handleUpdateGroup,
+    handleDeleteGroup,
+    editGroupOpen,
+    setEditGroupOpen,
   };
 }

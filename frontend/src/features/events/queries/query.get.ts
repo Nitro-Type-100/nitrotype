@@ -1,6 +1,7 @@
 import { apiClient } from "@/features/apiClient";
-import { EventListResponse, EventParticipantListResponse, EventRankingResponseWrapper, EventResponse } from "./event.response";
+import { EventListResponse, EventParticipantListResponse, EventRankingResponseWrapper, EventResponse, TotalWinsByUserResponse } from "./event.response";
 import { EventStatus, EventType } from "../types";
+
 
 export function getEvents(status?: EventStatus, type?: EventType) {
   const query = new URLSearchParams();
@@ -27,4 +28,8 @@ export function getEventParticipants(eventId: string) {
   return apiClient<EventParticipantListResponse>(
     `/events/${eventId}/participants`,
   );
+}
+
+export function getTotalWinsByUser(eventId: string) {
+  return apiClient<TotalWinsByUserResponse>(`/events/${eventId}/total-win`);
 }

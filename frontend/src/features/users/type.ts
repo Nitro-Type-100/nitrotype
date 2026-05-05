@@ -44,12 +44,22 @@ export type ApiUser = {
         rank: number;
         rankTitle: string;
         lastActivityAt: string;
+        totalEvents: number;
+        eventsWon: number;
         createdAt: string;
         updatedAt: string;
     } | null;
     createdAt: string;
     updatedAt: string;
 };
+
+export type seeRecentTransationsXP = {
+    id: string;
+    amount: number;
+    reason: string;
+    referenceId: string | null;
+    createdAt: string;
+}
 
 export type ApiUserUpdateProfile = {
     name?: string;

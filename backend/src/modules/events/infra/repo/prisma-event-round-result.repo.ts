@@ -51,6 +51,14 @@ export class EventRoundResultRepositoryImpl
     return rows.map((r) => this.reconstitute(r));
   }
 
+  async findByEvent(eventId: string): Promise<EventRoundResultEntity[]> {
+    const rows = await this.prisma.eventRoundResult.findMany({
+      where: { eventId },
+      orderBy: { score: "desc" },
+    });
+    return rows.map((r) => this.reconstitute(r));
+  }
+
   async findByRoundNumberAndUser(
     roundNumber: number,
     userId: string,
@@ -65,6 +73,19 @@ export class EventRoundResultRepositoryImpl
     });
     if (!raw) return null;
     return this.reconstitute(raw);
+  }
+
+  async findByRoundNumber(
+    roundNumber: number,
+    eventId: string,
+  ): Promise<EventRoundResultEntity[]> {
+    const rows = await this.prisma.eventRoundResult.findMany({
+      where: {
+        eventId,
+        roundNumber,
+      },
+    });
+    return rows.map((r) => this.reconstitute(r));
   }
 
   private reconstitute(raw: any): EventRoundResultEntity {

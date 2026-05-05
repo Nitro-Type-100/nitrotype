@@ -12,168 +12,51 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CursorGlow } from "@/components/cursor-glow";
-import { useTranslation } from "@/lib/i18n";
 import {
   generateWebsiteStructuredData,
   generatePersonStructuredData,
 } from "@/lib/structured-data";
 
-const contentByLocale = {
-  pt: {
-    heroKicker: "PLATAFORMA DE DIGITAÇÃO PARA PROGRAMADORES",
-    heroLine1: "DIGITA",
-    heroLine2: "MAIS RÁPIDO.",
-    heroLine3: "CÓDIGO",
-    heroLine4: "MELHOR.",
-    heroDescription:
-      "Uma plataforma competitiva de digitação para programadores. Código real. Velocidade real. Rankings reais.",
-    ctaPrimary: "COMEÇAR A DIGITAR",
-    ctaSecondary: "ENTRAR",
-    rankTitle: "SISTEMA DE RANKING",
-    rankSubtitle: "10 RANKS · 100 NÍVEIS · POSSIBILIDADES INFINITAS",
-    ctaTitle: "PRONTO PARA\nCOMPETIR?",
-    ctaAction: "CRIAR CONTA",
-    features: [
-      {
-        icon: Keyboard,
-        title: "PRÁTICA DE DIGITAÇÃO",
-        desc: "Domina a velocidade de código com trechos reais em várias linguagens.",
-      },
-      {
-        icon: Users,
-        title: "COMUNIDADE",
-        desc: "Junta-te a grupos, cria canais privados e desafia os teus amigos.",
-      },
-      {
-        icon: Trophy,
-        title: "EVENTOS & RANKS",
-        desc: "Compete em eventos, ganha XP, medalhas e sobe no ranking global.",
-      },
-      {
-        icon: Zap,
-        title: "ESTATÍSTICAS EM TEMPO REAL",
-        desc: "Acompanha cada tecla. Analisa o teu mapa de precisão por tecla.",
-      },
-    ],
-    ranks: [
-      "Novato",
-      "Explorador",
-      "Aprendiz",
-      "Programador",
-      "Desafiador",
-      "Estrategista",
-      "Competidor",
-      "Especialista",
-      "Mestre",
-      "Arquiteto Supremo",
-    ],
+const features = [
+  {
+    icon: Keyboard,
+    title: "TYPING PRACTICE",
+    desc: "Master your coding speed with real code snippets in multiple languages.",
   },
-  en: {
-    heroKicker: "TYPING PLATFORM FOR DEVELOPERS",
-    heroLine1: "TYPE",
-    heroLine2: "FASTER.",
-    heroLine3: "CODE",
-    heroLine4: "BETTER.",
-    heroDescription:
-      "A competitive typing platform built for programmers. Real code. Real speed. Real rankings.",
-    ctaPrimary: "START TYPING",
-    ctaSecondary: "LOGIN",
-    rankTitle: "RANKING SYSTEM",
-    rankSubtitle: "10 RANKS · 100 LEVELS · INFINITE POSSIBILITIES",
-    ctaTitle: "READY TO\nCOMPETE?",
-    ctaAction: "CREATE ACCOUNT",
-    features: [
-      {
-        icon: Keyboard,
-        title: "TYPING PRACTICE",
-        desc: "Master your coding speed with real code snippets in multiple languages.",
-      },
-      {
-        icon: Users,
-        title: "COMMUNITY",
-        desc: "Join groups, create private channels, and challenge your friends.",
-      },
-      {
-        icon: Trophy,
-        title: "EVENTS & RANKS",
-        desc: "Compete in events, earn XP, medals, and climb the global ranking.",
-      },
-      {
-        icon: Zap,
-        title: "REAL-TIME STATS",
-        desc: "Track every keystroke. Analyze your accuracy roadmap per key.",
-      },
-    ],
-    ranks: [
-      "Novice",
-      "Explorer",
-      "Apprentice",
-      "Programmer",
-      "Challenger",
-      "Strategist",
-      "Competitor",
-      "Specialist",
-      "Master",
-      "Supreme Architect",
-    ],
+  {
+    icon: Users,
+    title: "COMMUNITY",
+    desc: "Join groups, create private channels, and challenge your friends.",
   },
-  fr: {
-    heroKicker: "PLATEFORME DE FRAPPE POUR DÉVELOPPEURS",
-    heroLine1: "TAPE",
-    heroLine2: "PLUS VITE.",
-    heroLine3: "CODE",
-    heroLine4: "MIEUX.",
-    heroDescription:
-      "Une plateforme de dactylographie compétitive pour les programmeurs. Du code réel. Vitesse réelle. Classements réels.",
-    ctaPrimary: "COMMENCER À TAPER",
-    ctaSecondary: "CONNEXION",
-    rankTitle: "SYSTÈME DE CLASSEMENT",
-    rankSubtitle: "10 RANGS · 100 NIVEAUX · POSSIBILITÉS INFINIES",
-    ctaTitle: "PRÊT À\nCOMPÉTIR ?",
-    ctaAction: "CRÉER UN COMPTE",
-    features: [
-      {
-        icon: Keyboard,
-        title: "PRATIQUE DE FRAPPE",
-        desc: "Maîtrisez votre vitesse de code avec de vrais extraits dans plusieurs langages.",
-      },
-      {
-        icon: Users,
-        title: "COMMUNAUTÉ",
-        desc: "Rejoignez des groupes, créez des canaux privés et défiez vos amis.",
-      },
-      {
-        icon: Trophy,
-        title: "ÉVÉNEMENTS & RANGS",
-        desc: "Participez aux événements, gagnez de l'XP, des médailles et grimpez au classement global.",
-      },
-      {
-        icon: Zap,
-        title: "STATS EN TEMPS RÉEL",
-        desc: "Suivez chaque frappe. Analysez votre carte de précision par touche.",
-      },
-    ],
-    ranks: [
-      "Novice",
-      "Explorateur",
-      "Apprenti",
-      "Programmeur",
-      "Challenger",
-      "Stratège",
-      "Compétiteur",
-      "Spécialiste",
-      "Maître",
-      "Architecte suprême",
-    ],
+  {
+    icon: Trophy,
+    title: "EVENTS & RANKS",
+    desc: "Compete in events, earn XP, medals, and climb the global ranking.",
   },
-};
+  {
+    icon: Zap,
+    title: "REAL-TIME STATS",
+    desc: "Track every keystroke. Analyze your accuracy roadmap per key.",
+  },
+];
+
+const ranks = [
+  "Novato",
+  "Explorador",
+  "Aprendiz",
+  "Programador",
+  "Desafiador",
+  "Estrategista",
+  "Competidor",
+  "Especialista",
+  "Mestre",
+  "Arquiteto Supremo",
+];
 
 export default function Home() {
-  const { locale } = useTranslation();
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://eindev.ir";
   const websiteStructuredData = generateWebsiteStructuredData(baseUrl);
   const personStructuredData = generatePersonStructuredData();
-  const content = contentByLocale[locale] ?? contentByLocale.en;
 
   return (
     <>
@@ -206,22 +89,23 @@ export default function Home() {
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <span className="text-xs tracking-[0.3em] text-muted-foreground">
-                      {content.heroKicker}
+                      TYPING PLATFORM FOR DEVELOPERS
                     </span>
                   </div>
 
-                  <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-[0.12em] sm:tracking-widest leading-tight">
-                    {content.heroLine1}
+                  <h1 className="text-6xl md:text-8xl font-bold mb-6 tracking-widest">
+                    TYPE
                     <br />
-                    <span className="text-primary">{content.heroLine2}</span>
+                    <span className="text-primary">FASTER.</span>
                     <br />
-                    {content.heroLine3}
+                    CODE
                     <br />
-                    <span className="text-primary">{content.heroLine4}</span>
+                    <span className="text-primary">BETTER.</span>
                   </h1>
 
-                  <p className="text-muted-foreground text-base sm:text-lg max-w-xl mb-10 leading-relaxed">
-                    {content.heroDescription}
+                  <p className="text-muted-foreground text-lg max-w-xl mb-10 leading-relaxed">
+                    A competitive typing platform built for programmers. Real
+                    code. Real speed. Real rankings.
                   </p>
 
                   <div className="flex flex-wrap gap-4">
@@ -229,14 +113,14 @@ export default function Home() {
                       href="/practice"
                       className="rounded-lg group flex items-center gap-3 border-2 border-primary bg-primary text-primary-foreground px-8 py-4 font-display text-sm tracking-wider transition-all hover:bg-transparent hover:text-primary"
                     >
-                      {content.ctaPrimary}
+                      START TYPING
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                     <Link
                       href="/login"
                       className="rounded-lg flex items-center gap-3 border border-border px-8 py-4 font-display text-sm tracking-wider transition-colors hover:border-primary hover:text-primary"
                     >
-                      {content.ctaSecondary}
+                      LOGIN
                     </Link>
                   </div>
                 </motion.div>
@@ -265,7 +149,7 @@ export default function Home() {
                   viewport={{ once: true }}
                   className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-border"
                 >
-                  {content.features.map((feat, i) => (
+                  {features.map((feat, i) => (
                     <motion.div
                       key={feat.title}
                       initial={{ opacity: 0, y: 30 }}
@@ -296,14 +180,14 @@ export default function Home() {
                   viewport={{ once: true }}
                 >
                   <h2 className="font-display text-4xl font-bold mb-2">
-                    {content.rankTitle}
+                    RANKING SYSTEM
                   </h2>
                   <p className="text-muted-foreground mb-12 text-sm tracking-wider">
-                    {content.rankSubtitle}
+                    10 RANKS · 100 LEVELS · INFINITE POSSIBILITIES
                   </p>
 
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-px bg-border">
-                    {content.ranks.map((rank, i) => (
+                    {ranks.map((rank, i) => (
                       <motion.div
                         key={rank}
                         initial={{ opacity: 0, scale: 0.9 }}
@@ -338,14 +222,16 @@ export default function Home() {
                   viewport={{ once: true }}
                   className=""
                 >
-                  <h2 className="font-display text-5xl font-bold mb-6 whitespace-pre-line">
-                    {content.ctaTitle}
+                  <h2 className="font-display text-5xl font-bold mb-6">
+                    READY TO
+                    <br />
+                    COMPETE?
                   </h2>
                   <Link
                     href="/login"
                     className="rounded-lg inline-flex items-center gap-3 border-2 border-primary bg-primary text-primary-foreground px-10 py-5 font-display text-sm tracking-wider transition-all hover:bg-transparent hover:text-primary"
                   >
-                    {content.ctaAction}
+                    CREATE ACCOUNT
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </motion.div>

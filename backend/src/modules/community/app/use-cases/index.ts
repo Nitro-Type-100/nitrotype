@@ -2,6 +2,8 @@
 export { CreateChannelUseCase } from "./create-channel.use-case";
 export { GetChannelsUseCase } from "./get-channels.use-case";
 export { GetChannelByIdUseCase } from "./get-channel-by-id.use-case";
+export { EditChannelUseCase } from "./edit-channel.use-case";
+export { RemoveChannelUseCase } from "./remove-channel.use-case";
 
 // Members
 export { AddMemberUseCase } from "./add-member.use-case";

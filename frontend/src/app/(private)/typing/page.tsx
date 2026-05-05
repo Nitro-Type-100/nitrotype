@@ -22,7 +22,7 @@ import { RecentActivity } from "./components/RecentActivity";
 import { userGetMeHook } from "@/features/users/hooks/user-get-me.hook";
 
 export default function TypingPage() {
-  const { locale, t } = useTranslation();
+  const { locale } = useTranslation();
   const labels =
     labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLocale.en;
   const router = useRouter();
@@ -60,20 +60,12 @@ export default function TypingPage() {
   const totalXp = results?.reduce((acc, r) => acc + r.xpEarned, 0) ?? 0;
   const currentLevel = Math.floor(totalXp / 500) + 1;
 
-  const rankTitles = {
-    novice: t("typing.rank_titles.novice"),
-    junior: t("typing.rank_titles.junior"),
-    ninja: t("typing.rank_titles.ninja"),
-    master: t("typing.rank_titles.master"),
-    architect: t("typing.rank_titles.architect"),
-  };
-
   const getRankTitle = (lvl: number) => {
-    if (lvl < 5) return rankTitles.novice;
-    if (lvl < 10) return rankTitles.junior;
-    if (lvl < 20) return rankTitles.ninja;
-    if (lvl < 35) return rankTitles.master;
-    return rankTitles.architect;
+    if (lvl < 5) return "Novice Coder";
+    if (lvl < 10) return "Script Junior";
+    if (lvl < 20) return "Syntax Ninja";
+    if (lvl < 35) return "Binary Master";
+    return "Kernel Architect";
   };
 
   const rankTitle = getRankTitle(currentLevel);

@@ -102,19 +102,22 @@ export type TypingEvent = {
   updatedAt?: string;
 };
 
+
+
 export type EventParticipant = {
   id: string;
   eventId: string;
   userId: string;
   status: ParticipantStatus;
-  totalScore: number;
-  joinedAt: string;
+  
   user: {
     id: string;
     name: string;
     email: string;
     avatarUrl?: string;
   };
+  totalScore: number;
+  joinedAt: string;
   createdAt: string;
   updatedAt?: string;
 };
@@ -156,4 +159,9 @@ export type EventRoundResult = {
   completionTime: number;
   createdAt: string;
   updatedAt?: string;
+};
+
+
+export type TotalWinsByUser = {
+  totalWin: number;
 };

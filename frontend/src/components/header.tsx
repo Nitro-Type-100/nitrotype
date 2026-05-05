@@ -10,6 +10,8 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useTranslation } from "@/lib/i18n";
 import { NotificationBell } from "@/features/notifications/components/NotificationBell";
+import { useUser } from "@/hooks/use-user";
+import { userGetMeHook } from "@/features/users/hooks/user-get-me.hook";
 
 export function Header() {
   const { t, locale, setLocale } = useTranslation();
@@ -20,7 +22,7 @@ export function Header() {
     { label: t("nav.learn"), href: "/learn" },
     { label: t("nav.community"), href: "/community" },
     { label: t("nav.events"), href: "/events" },
-    { label: t("nav.notifications"), href: "/notifications" },
+    // { label: t("nav.notifications"), href: "/notifications" },
   ];
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
@@ -29,6 +31,9 @@ export function Header() {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const pathname = usePathname();
   const { data: session, status } = useSession();
+  const user = userGetMeHook();
+  const avatarUrl = user?.data?.data.avatarUrl
+
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -200,7 +205,7 @@ export function Header() {
                   <div className="h-7 w-7 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center overflow-hidden">
                     {session.user?.image ? (
                       <img
-                        src={session.user.image}
+                        src={avatarUrl || session.user.image}
                         alt="Avatar"
                         className="h-full w-full object-cover"
                       />
@@ -270,69 +275,32 @@ export function Header() {
         {/* Mobile Menu */}
         <div
           className={cn(
-            "transition-all duration-400 md:hidden bg-background",
+            " transition-all duration-400 md:hidden bg-background overflow-hidden",
             isMobileMenuOpen
-              ? "max-h-[calc(100vh-6rem)] opacity-100 pt-4 overflow-y-auto"
-              : "max-h-0 opacity-0 overflow-hidden",
+              ? "max-h-125 opacity-100 pt-4"
+              : "max-h-0 opacity-0",
           )}
         >
           <div className="flex flex-col gap-1 border-t border-border/50 pt-4">
-            {status === "authenticated" &&
-              navItems.map((item, index) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={cn(
-                    "flex items-center gap-3 rounded-lg px-4 py-3.5 font-mono text-sm uppercase tracking-widest transition-all duration-200",
-                    isActive(item.href)
-                      ? "text-primary bg-primary/5"
-                      : "text-muted-foreground active:bg-secondary hover:text-foreground",
-                  )}
-                  style={{ animationDelay: `${index * 50}ms` }}
-                >
-                  <span className="text-primary">{">"}</span>
-                  {item.label}
-                </Link>
-              ))}
+            {navItems.map((item, index) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 rounded-lg px-4 py-3.5 font-mono text-sm uppercase tracking-widest transition-all duration-200",
+                  isActive(item.href)
+                    ? "text-primary bg-primary/5"
+                    : "text-muted-foreground active:bg-secondary hover:text-foreground",
+                )}
+                style={{ animationDelay: `${index * 50}ms` }}
+              >
+                <span className="text-primary">{">"}</span>
+                {item.label}
+              </Link>
+            ))}
 
             <div className="mt-4 flex flex-col gap-3 px-4 pb-6 border-t border-border/50 pt-6">
-              <div className="flex bg-secondary/30 rounded-lg p-0.5 border border-border/50">
-                <button
-                  onClick={() => setLocale("pt")}
-                  className={cn(
-                    "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
-                    locale === "pt"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  PT
-                </button>
-                <button
-                  onClick={() => setLocale("en")}
-                  className={cn(
-                    "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
-                    locale === "en"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  EN
-                </button>
-                <button
-                  onClick={() => setLocale("fr")}
-                  className={cn(
-                    "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
-                    locale === "fr"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground",
-                  )}
-                >
-                  FR
-                </button>
-              </div>
-
               {status === "authenticated" ? (
                 <>
                   <Link
@@ -351,6 +319,30 @@ export function Header() {
                 </>
               ) : (
                 <div className="grid grid-cols-2 gap-3">
+                  <div className="col-span-2 flex bg-secondary/30 rounded-lg p-0.5 mb-2 border border-border/50">
+                    <button
+                      onClick={() => setLocale("pt")}
+                      className={cn(
+                        "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
+                        locale === "pt"
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      Português
+                    </button>
+                    <button
+                      onClick={() => setLocale("en")}
+                      className={cn(
+                        "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
+                        locale === "en"
+                          ? "bg-primary text-primary-foreground shadow-sm"
+                          : "text-muted-foreground",
+                      )}
+                    >
+                      English
+                    </button>
+                  </div>
                   <Link
                     href="/login"
                     onClick={() => setIsMobileMenuOpen(false)}

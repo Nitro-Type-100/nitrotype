@@ -11,6 +11,7 @@ import {
   EditMessageInput,
   InviteToChannelInput,
   UpdatePresenceInput,
+  UpdateChannelInput,
 } from "../model/community.input";
 import {
   ChannelResponse,
@@ -42,6 +43,19 @@ export function getChannels() {
 
 export function getChannel(channelId: string) {
   return apiFetch<ChannelResponse>(`/community/channels/${channelId}`);
+}
+
+export function updateChannel(channelId: string, input: UpdateChannelInput) {
+  return apiFetch<ChannelResponse>(`/community/channels/${channelId}`, {
+    method: "PATCH",
+    body: JSON.stringify(input),
+  });
+}
+
+export function deleteChannel(channelId: string) {
+  return apiFetch<{ success: boolean }>(`/community/channels/${channelId}`, {
+    method: "DELETE",
+  });
 }
 
 // ─── MENSAGENS ───────────────────────────────────────────────────────

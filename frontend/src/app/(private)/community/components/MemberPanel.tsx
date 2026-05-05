@@ -5,6 +5,7 @@ import {
   Users,
   Lock,
   Hash,
+  Settings,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { CommunityMember, MemberRole } from "@/data/community-mock";
@@ -26,6 +27,7 @@ interface Props {
   onRoleChange?: (memberId: string, newRole: MemberRole) => Promise<void> | void;
   onRemoveMember?: (memberId: string) => Promise<void> | void;
   onBanMember?: (memberId: string) => Promise<void> | void;
+  onEditChannel?: () => void;
 }
 
 export function MemberPanel({
@@ -39,6 +41,7 @@ export function MemberPanel({
   onRoleChange,
   onRemoveMember,
   onBanMember,
+  onEditChannel,
 }: Props) {
   const { locale } = useTranslation();
   const labels = memberPanelLabelsByLocale[locale];
@@ -99,6 +102,15 @@ export function MemberPanel({
             <span className="font-mono text-xs font-bold text-foreground">
               {channelName}
             </span>
+            {onEditChannel && canManage && (
+              <button
+                onClick={onEditChannel}
+                className="p-1 rounded-sm hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors ml-auto"
+                title="Editar Canal"
+              >
+                <Settings className="h-3 w-3" />
+              </button>
+            )}
           </div>
           <p className="text-[10px] text-muted-foreground leading-relaxed">
             {channelDescription}

@@ -46,7 +46,7 @@ export const metadata: Metadata = {
   publisher: "42 NHC",
   openGraph: {
     type: "website",
-    locale: "pt_PT",
+    locale: "en_US",
     url: "/",
     title: "42 NHC — 42 Next Human Code",
     description:
@@ -95,7 +95,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="pt"
+      lang="en"
       suppressHydrationWarning
       className={`${geist.variable} ${geistMono.variable} ${spaceGrotesk.variable}`}
     >
