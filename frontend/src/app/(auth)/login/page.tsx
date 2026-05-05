@@ -256,19 +256,19 @@ export default function LoginPage() {
 
               <div className="grid grid-cols-3 gap-3">
                 <button
-                  onClick={() => signIn("google")}
+                  onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
                   className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group"
                 >
                   <FcGoogle className="h-5 w-5 group-hover:text-primary transition-colors" />
                 </button>
                 <button
-                  onClick={() => signIn("github")}
+                  onClick={() => signIn("github", { callbackUrl: "/dashboard" })}
                   className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group"
                 >
                   <Github className="h-5 w-5 group-hover:text-primary transition-colors" />
                 </button>
                 <button
-                  onClick={() => signIn("42-school")}
+                  onClick={() => signIn("42-school", { callbackUrl: "/dashboard" })}
                   className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group font-mono font-bold text-sm"
                 >
                   42

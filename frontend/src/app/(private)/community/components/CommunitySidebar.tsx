@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { MessageCircle, Users, Plus, Search, Check } from "lucide-react";
+import { MessageCircle, Plus, Search, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { InviteMemberModal } from "./InviteMemberModal";
 import { useTranslation } from "@/lib/i18n";
@@ -11,7 +11,6 @@ import { communitySidebarLabelsByLocale } from "./community-sidebar.labels";
 import {
   ChannelRow,
   DMRow,
-  OnlineDot,
   SectionLabel,
 } from "./CommunitySidebarParts";
 import type {
@@ -364,29 +363,11 @@ export function CommunitySidebar({
         </div>
 
         {/* Footer — current user */}
-        <div className="px-3 py-2.5 border-t border-border shrink-0">
-          <div className="flex items-center gap-2">
-            <div className="relative">
-              <div className="w-6 h-6 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-[9px] font-mono font-bold text-primary">
-                NC
-              </div>
-              <OnlineDot status="online" />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-mono text-[10px] font-bold text-foreground truncate">
-                neo_coder42
-              </p>
-              <p className="text-[9px] text-muted-foreground font-mono">
-                {labels.online}
-              </p>
-            </div>
-            <Users className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
-          </div>
-
-          {actionNotice && (
+        {actionNotice && (
+          <div className="px-3 py-2.5 border-t border-border shrink-0">
             <div
               className={cn(
-                "mt-2 flex items-start gap-2 rounded-sm border px-2 py-1.5",
+                "flex items-start gap-2 rounded-sm border px-2 py-1.5",
                 actionNotice.kind === "success" &&
                   "border-green-500/30 bg-green-500/10 text-green-400",
                 actionNotice.kind === "error" &&
@@ -406,8 +387,8 @@ export function CommunitySidebar({
                 x
               </button>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </motion.aside>
 
       <InviteMemberModal

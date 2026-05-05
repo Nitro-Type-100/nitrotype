@@ -130,7 +130,7 @@ export function TerminalAuth({ mode, onSwitchMode }: TerminalAuthProps) {
           setTerminalState("IDLE");
         } else {
           addLine("SUCCESS: Login granted. Redirecting...");
-          setTimeout(() => router.push("/"), 1000);
+          setTimeout(() => router.push("/dashboard"), 1000);
         }
       } catch {
         addLine("ERRO: Falha na conexao com o servidor.");
@@ -172,7 +172,7 @@ export function TerminalAuth({ mode, onSwitchMode }: TerminalAuthProps) {
           setTerminalState("WAITING_EMAIL");
         } else if (["google", "github", "42"].includes(provider)) {
           addLine(`REDIRECIONANDO PARA ${provider.toUpperCase()}...`);
-          await signIn(provider === "42" ? "42-school" : provider);
+          await signIn(provider === "42" ? "42-school" : provider, { callbackUrl: "/dashboard" });
         } else {
           addLine(`ERRO: Provedor '${provider}' não reconhecido.`);
         }
