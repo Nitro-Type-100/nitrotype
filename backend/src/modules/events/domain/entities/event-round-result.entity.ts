@@ -40,11 +40,11 @@ export class EventRoundResultEntity extends BaseEntity {
   static create(input: CreateEventRoundResultProps): EventRoundResultEntity {
     const accuracy = this.calcAccuracy(input.correctChars, input.typedChars);
 
-    if (input.typedChars <= 0) {
-      throw new ConflictException(
-        "Caracteres digitados deve ser maior que zero",
-      );
-    }
+    // if (input.typedChars <= 0) {
+    //   throw new ConflictException(
+    //     "Caracteres digitados deve ser maior que zero",
+    //   );
+    // }
 
     if (input.correctChars + input.incorrectChars !== input.typedChars) {
       throw new ConflictException(

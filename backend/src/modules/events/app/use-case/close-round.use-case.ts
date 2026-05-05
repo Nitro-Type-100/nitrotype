@@ -1,4 +1,6 @@
 import { Injectable, Logger } from "@nestjs/common";
+import { InjectQueue } from "@nestjs/bullmq";
+import { Queue } from "bullmq";
 import { EventRepository } from "@modules/events/domain/repository/event.repo";
 import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
 import { RoundFinishedEvent } from "../../domain/events/round-finished.event";
@@ -14,14 +16,35 @@ export class CloseRoundUseCase {
     private readonly eventRepo: EventRepository,
     private readonly eventBus: EventBusPort,
     private readonly finishEvent: FinishEventUseCase,
+    @InjectQueue("events") private readonly eventsQueue: Queue,
   ) {}
 
   async execute(eventId: string, roundNumber: number): Promise<void> {
+    // Remove o job BullMQ imediatamente para evitar execução duplicada
+    const closeRoundJobId = `round-${eventId}-${roundNumber}`;
+    try {
+      const job = await this.eventsQueue.getJob(closeRoundJobId);
+      if (job) {
+        const state = await job.getState();
+        if (state === "waiting" || state === "delayed") {
+          await job.remove();
+          this.logger.log(`[CloseRound] BullMQ job ${closeRoundJobId} removed`);
+        }
+      }
+    } catch (err) {
+      this.logger.warn(`[CloseRound] Failed to remove BullMQ job: ${err}`);
+    }
+
     const event = await this.eventRepo.findById(eventId);
     if (!event) return;
 
-    if (event.status !== EventStatus.ACTIVE || event.currentRound !== roundNumber) {
-      this.logger.log(`Skipping closeRound for eventId: ${eventId}, round: ${roundNumber} (Status: ${event.status}, CurrentRound: ${event.currentRound})`);
+    if (
+      event.status !== EventStatus.ACTIVE ||
+      event.currentRound !== roundNumber
+    ) {
+      this.logger.log(
+        `Skipping closeRound for eventId: ${eventId}, round: ${roundNumber} (Status: ${event.status}, CurrentRound: ${event.currentRound})`,
+      );
       return;
     }
 
@@ -41,7 +64,9 @@ export class CloseRoundUseCase {
     } else {
       await this.finishEvent.execute(eventId);
     }
-    
-    this.logger.log(`Round ${roundNumber} for eventId: ${eventId} closed successfully`);
+
+    this.logger.log(
+      `Round ${roundNumber} for eventId: ${eventId} closed successfully`,
+    );
   }
 }

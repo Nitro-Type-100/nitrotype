@@ -9,6 +9,7 @@ export interface ChannelInviteProps {
   code: string;
   status: InviteStatus;
   expiresAt?: Date;
+  channelName?: string; // Adicionado
   createdAt: Date;
   updatedAt?: Date;
 }
@@ -18,6 +19,7 @@ interface CreateChannelInviteInput {
   invitedBy: string;
   invitedUserId: string;
   expiresAt?: Date;
+  channelName?: string;
 }
 
 export class ChannelInviteEntity extends BaseEntity {
@@ -27,6 +29,7 @@ export class ChannelInviteEntity extends BaseEntity {
   code: string;
   status: InviteStatus;
   expiresAt?: Date;
+  channelName?: string; // Adicionado
 
   private constructor(props: ChannelInviteProps) {
     super(props.id, props.createdAt, props.updatedAt);
@@ -36,6 +39,7 @@ export class ChannelInviteEntity extends BaseEntity {
     this.code = props.code;
     this.status = props.status;
     this.expiresAt = props.expiresAt;
+    this.channelName = props.channelName;
   }
 
   static create(input: CreateChannelInviteInput): ChannelInviteEntity {
@@ -86,6 +90,7 @@ export class ChannelInviteEntity extends BaseEntity {
       code: this.code,
       status: this.status,
       expiresAt: this.expiresAt,
+      channelName: this.channelName,
       createdAt: this.createdAt,
     };
   }

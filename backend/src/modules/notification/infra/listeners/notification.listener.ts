@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { OnEvent } from "@nestjs/event-emitter";
-import { NotificationGateway } from "../gateways/notification.gateway";
+import { NotificationGateway } from "../../presentation/gateways/notification.gateway";
 import { SystemNotificationEvent } from "../../domain/events/system-notification.event";
 import { CommunityNotificationEvent } from "../../domain/events/community-notification.event";
 import { EventNotificationEvent } from "../../domain/events/event-notification.event";
@@ -78,7 +78,6 @@ export class NotificationListener {
       EVENT_RESULT: `Resultado do torneio ${event.eventName}`,
       EVENT_ACCEPTED: `O convite para ${event.eventName} foi aceite!`,
     };
-
 
     await this.sendNotification.execute({
       recipientId: event.recipientId,

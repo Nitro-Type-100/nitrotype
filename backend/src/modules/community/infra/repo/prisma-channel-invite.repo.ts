@@ -30,13 +30,19 @@ export class PrismaChannelInviteRepository extends ChannelInviteRepository {
   }
 
   async findById(id: string): Promise<ChannelInviteEntity | null> {
-    const raw = await this.prisma.channelInvite.findUnique({ where: { id } });
+    const raw = await this.prisma.channelInvite.findUnique({
+      where: { id },
+      include: { channel: true },
+    });
     if (!raw) return null;
     return this.toEntity(raw);
   }
 
   async findByCode(code: string): Promise<ChannelInviteEntity | null> {
-    const raw = await this.prisma.channelInvite.findUnique({ where: { code } });
+    const raw = await this.prisma.channelInvite.findUnique({
+      where: { code },
+      include: { channel: true },
+    });
     if (!raw) return null;
     return this.toEntity(raw);
   }
@@ -55,6 +61,7 @@ export class PrismaChannelInviteRepository extends ChannelInviteRepository {
   async findByUserId(userId: string): Promise<ChannelInviteEntity[]> {
     const rows = await this.prisma.channelInvite.findMany({
       where: { invitedUserId: userId },
+      include: { channel: true },
       orderBy: { createdAt: "desc" },
     });
     return rows.map((r) => this.toEntity(r));
@@ -73,6 +80,7 @@ export class PrismaChannelInviteRepository extends ChannelInviteRepository {
       code: raw.code,
       status: raw.status,
       expiresAt: raw.expiresAt ?? undefined,
+      channelName: raw.channel?.name, // Mapeia o nome do canal
       createdAt: raw.createdAt,
       updatedAt: raw.updatedAt,
     });
