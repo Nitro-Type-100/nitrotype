@@ -10,6 +10,8 @@ import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useTranslation } from "@/lib/i18n";
 import { NotificationBell } from "@/features/notifications/components/NotificationBell";
+import { useUser } from "@/hooks/use-user";
+import { userGetMeHook } from "@/features/users/hooks/user-get-me.hook";
 
 export function Header() {
   const { t, locale, setLocale } = useTranslation();
@@ -29,6 +31,9 @@ export function Header() {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const pathname = usePathname();
   const { data: session, status } = useSession();
+  const user = userGetMeHook();
+  const avatarUrl = user?.data?.data.avatarUrl
+
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -177,7 +182,7 @@ export function Header() {
                   <div className="h-7 w-7 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center overflow-hidden">
                     {session.user?.image ? (
                       <img
-                        src={session.user.image}
+                        src={avatarUrl || session.user.image}
                         alt="Avatar"
                         className="h-full w-full object-cover"
                       />
