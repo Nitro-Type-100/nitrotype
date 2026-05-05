@@ -1,16 +1,11 @@
 import { Injectable, Logger, NotFoundException } from "@nestjs/common";
 import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
 import { RoundStartedEvent } from "../../domain/events/round-started.event";
-import { RoundFinishedEvent } from "../../domain/events/round-finished.event";
-import { BetweenRoundsEvent } from "../../domain/events/between-rounds.event";
-import { EventFinishedEvent } from "../../domain/events/event-finished.event";
 import { EventRepository } from "@modules/events/domain/repository/event.repo";
 import { EventStatus } from "@modules/events/domain/entities/enums/event-status";
 import { TextPoolService } from "@shared/modules/text-pool/text-pool.service";
 import { calculateTimeLimitEvent } from "@shared/helpers/calculate-time-limit.helper";
 import { FinishEventUseCase } from "./finish-event.use-case";
-import { InjectQueue } from "@nestjs/bullmq";
-import { Queue } from "bullmq";
 
 enum EventRandomCategory {
   ANIME = "ANIME",
@@ -34,7 +29,6 @@ export class StartRoundUseCase {
     private readonly finishEvent: FinishEventUseCase,
     private readonly eventBus: EventBusPort,
     private readonly textPool: TextPoolService,
-    @InjectQueue("events") private readonly eventsQueue: Queue,
   ) {}
 
   /**
@@ -82,20 +76,6 @@ export class StartRoundUseCase {
 
     this.logger.log(
       `[StartRound] eventId: ${eventId} | round: ${nextRound} | timeLimit: ${timeLimit}s`,
-    );
-
-    // Timer automático — quando o tempo acabar, fecha a rodada
-    await this.eventsQueue.add(
-      "close-round",
-      {
-        eventId: event.id,
-        roundNumber: nextRound,
-      },
-      {
-        delay: timeLimit * 1000,
-        jobId: `round-${event.id}-${nextRound}`,
-        removeOnComplete: true,
-      },
     );
   }
 

@@ -18,7 +18,6 @@ export class SubmitRoundResultsUseCase {
     private readonly eventRepo: EventRepository,
     private readonly eventBus: EventBusPort,
     private readonly eventRoundResultRepo: EventRoundResultRepository,
-    private readonly finishEvent: FinishEventUseCase,
     private readonly userRepo: UserRepository,
     private readonly closeRoundUseCase: CloseRoundUseCase,
   ) {}
@@ -48,6 +47,21 @@ export class SubmitRoundResultsUseCase {
       throw new BadRequestException("Participant not found in event");
     }
 
+    // se ele ja submeteu returna o result
+
+    const existingResult =
+      await this.eventRoundResultRepo.findByRoundNumberAndUser(
+        event.currentRound,
+        userId,
+        event.id,
+      );
+    if (existingResult) {
+      this.logger.log(
+        `Participant ${userId} already submitted result for event ${input.eventId}, round ${event.currentRound}`,
+      );
+      return existingResult.publicData();
+    }
+
     let sucessResult: EventRoundResultEntity | null = null;
     try {
       const result = EventRoundResultEntity.create({
@@ -62,54 +76,68 @@ export class SubmitRoundResultsUseCase {
         timeLimit: input.timeLimit,
       });
 
-      this.logger.log("Result: ", result);
+      // input do user
+
+      console.log(`Input do user typedChars: ${input.typedChars}`);
+      console.log(`Input do user correctChars: ${input.correctChars}`);
+      console.log(`Input do user incorrectChars: ${input.incorrectChars}`);
+      console.log(`Input do user completionTime: ${input.completionTime}`);
+      console.log(`Input do user wordCount: ${input.wordCount}`);
+      console.log(`Input do user timeLimit: ${input.timeLimit}`);
+
+      console.log(`Result wpm: ${result.wpm}`);
+      console.log(`Result accuracy: ${result.accuracy}`);
+      console.log(`Result score: ${result.score}`);
+
+      await this.eventRoundResultRepo.save(result);
       participant.addScore(result.score);
 
+      console.log(
+        `Participant ${userId} score: ${event.getParticipant(userId)?.totalScore}`,
+      );
       this.logger.log(
         `User ${userId}: WPM=${result.wpm.toFixed(2)}, Acc=${result.accuracy.toFixed(2)}%, Score=${result.score}`,
       );
-
-      await this.eventRoundResultRepo.save(result);
       await this.eventRepo.save(event);
       sucessResult = result;
     } catch (error) {
       this.logger.error(
-        `Erro ao gravar resultado do evento ${input.eventId}, round ${input.roundNumber}`,
+        `Erro ao gravar resultado do evento ${event.id}, round ${event.currentRound}`,
       );
       this.logger.error(error);
     }
 
     if (event.status == EventStatus.ACTIVE) {
-      this.eventBus.publish([
-        new ParticipantResultSubmittedEvent(
-          event.id,
-          userId,
-          event.currentRound,
-          sucessResult?.score ?? 0,
-          sucessResult?.wpm ?? 0,
-          sucessResult?.accuracy ?? 0,
-          sucessResult?.completionRate ?? 0,
-          sucessResult?.errorRate ?? 0,
-          sucessResult?.completionTime ?? 0,
-        ),
-      ]);
-
-      const results = await this.eventRoundResultRepo.findByRoundNumber(
+      // Verifica se todos os participantes ativos já submeteram → fecha a rodada antecipadamente
+      const activeParticipants = event.getActiveParticipants();
+      const roundResults = await this.eventRoundResultRepo.findByRoundNumber(
         event.currentRound,
         event.id,
       );
-      console.log("Results: ", results);
-      console.log("Active participants: ", event.getActiveParticipants());
-      const activeParticipants = event.getActiveParticipants();
 
-      if (results.length >= activeParticipants.length) {
+      if (roundResults.length >= activeParticipants.length) {
         this.logger.log(
-          `All participants submitted for round ${input.roundNumber}. Closing round early.`,
+          `All ${activeParticipants.length} active participants submitted for round ${event.currentRound} — closing round early`,
         );
-        await this.closeRoundUseCase.execute(input.eventId, input.roundNumber);
+        await this.closeRoundUseCase.execute(event.id, event.currentRound);
+        return null;
+      } else {
+        this.eventBus.publish([
+          new ParticipantResultSubmittedEvent(
+            event.id,
+            userId,
+            event.currentRound,
+            sucessResult?.score ?? 0,
+            sucessResult?.wpm ?? 0,
+            sucessResult?.accuracy ?? 0,
+            sucessResult?.completionRate ?? 0,
+            sucessResult?.errorRate ?? 0,
+            sucessResult?.completionTime ?? 0,
+          ),
+        ]);
       }
     }
-    this.logger.log(`Results recorded and event ${input.eventId} saved.`);
+    this.logger.log(`Results recorded and event ${event.id} saved.`);
     return sucessResult?.publicData() ?? null;
   }
 }
