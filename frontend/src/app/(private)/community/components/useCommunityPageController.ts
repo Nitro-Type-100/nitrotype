@@ -1803,13 +1803,28 @@ export function useCommunityPageController() {
     } else {
       void loadInvites();
       const error = result.error;
-      let errorMsg = "Não pode entrar pois foi removido";
-      if (error instanceof ApiRequestError && error.status !== 500) {
-        errorMsg = error.message;
+      let errorMsg: string = notices.inviteAcceptError;
+
+      if (error instanceof ApiRequestError) {
+        const msgLower = (error.message || "").toLowerCase();
+        if (
+          msgLower.includes("banido") ||
+          msgLower.includes("banned") ||
+          msgLower.includes("ban")
+        ) {
+          errorMsg = notices.banned;
+        } else if (
+          msgLower.includes("membro") ||
+          msgLower.includes("member") ||
+          msgLower.includes("já") ||
+          msgLower.includes("already")
+        ) {
+          errorMsg = notices.alreadyMember;
+        } else if (error.status !== 500) {
+          errorMsg = error.message;
+        }
       }
       toast.error(errorMsg);
-      setSidebarNotice({ kind: "error", message: errorMsg });
-      console.error("Failed to accept invite:", error);
     }
   }
 
