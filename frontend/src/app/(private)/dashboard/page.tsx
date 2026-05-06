@@ -6,6 +6,8 @@ import { useTranslation } from "@/lib/i18n";
 import { CursorGlow } from "@/components/cursor-glow";
 import { EventsCarousel } from "@/features/events/components/EventsCarousel";
 import { useGetRecentXpTransations } from "@/features/users/hooks/user-get-recent-xp-transations.hook";
+import { userGetMeHook } from "@/features/users/hooks/user-get-me.hook";
+import { EventsShowcase } from "./components/EventsShowCase";
 
 const labelsByLocale = {
   pt: {
@@ -70,12 +72,20 @@ export default function EventsPage() {
   const { locale } = useTranslation();
   const labels = labelsByLocale[locale];
   const { data } = useGetRecentXpTransations();
+  const { data: user } = userGetMeHook();
+  const progress = user?.data?.progress;
 
   return (
     <div className="min-h-screen flex flex-col overflow-x-hidden scanlines">
       <Header />
       <CursorGlow />
       <main className="flex-1 pt-24 pb-12 px-4 md:px-8 max-w-7xl mx-auto w-full">
+        <EventsShowcase
+          totalXp={progress?.totalXp || 0}
+          rank={progress?.rank || 0}
+          totalEvents={progress?.totalEvents || 0}
+          eventsWon={progress?.eventsWon || 0}
+        />
         <EventsCarousel locale={locale} labels={labels} />
 
         {/* ── MAIN CONTENT GRID ────────────────────────────────────── */}

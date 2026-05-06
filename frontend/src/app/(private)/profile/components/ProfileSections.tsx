@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import { EventsShowcase } from "./EventsShowcase";
 import { Clock, Target, Trophy, Zap, Star } from "lucide-react";
 import type { ApiUser } from "@/features/users/type";
 import type { TypingSessionResult } from "@/lib/api/endpoints/typing/typing.type";
@@ -134,8 +133,6 @@ export function ProfileSections({
             )}
           </div>
         </section>
-
-        <EventsShowcase totalXp={progress?.totalXp || 0} rank={progress?.rank || 0} totalEvents={progress?.totalEvents || 0} eventsWon={progress?.eventsWon || 0} />
       </div>
 
       {/* Sidebar */}
