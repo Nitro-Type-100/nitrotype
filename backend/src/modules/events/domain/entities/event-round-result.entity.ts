@@ -21,6 +21,7 @@ interface CreateEventRoundResultProps {
   eventId: string;
   userId: string;
   typedChars: number;
+  totalChars: number;
   roundNumber: number;
   correctChars: number;
   incorrectChars: number;
@@ -40,11 +41,11 @@ export class EventRoundResultEntity extends BaseEntity {
   static create(input: CreateEventRoundResultProps): EventRoundResultEntity {
     const accuracy = this.calcAccuracy(input.correctChars, input.typedChars);
 
-    // if (input.typedChars <= 0) {
-    //   throw new ConflictException(
-    //     "Caracteres digitados deve ser maior que zero",
-    //   );
-    // }
+    if (input.totalChars <= 0) {
+      throw new ConflictException(
+        "Caracteres do texto deve ser maior que zero",
+      );
+    }
 
     if (input.correctChars + input.incorrectChars !== input.typedChars) {
       throw new ConflictException(
@@ -71,7 +72,11 @@ export class EventRoundResultEntity extends BaseEntity {
       throw new ConflictException("Tempo limite deve ser maior que zero");
     }
 
-    const wpm = this.calcRealWpm(input.wordCount, input.completionTime);
+    const wpm = this.calcRealWpm(
+      input.completionTime,
+      input.totalChars,
+      input.incorrectChars,
+    );
 
     const safeTyped = Math.min(input.typedChars, input.typedChars); // Impede que o usuário digite mais caracteres do que o texto original
     const completionRate = this.calcCompletionRate(safeTyped, input.typedChars);
@@ -135,11 +140,13 @@ export class EventRoundResultEntity extends BaseEntity {
   // ─── Cálculos ───────────────────────────────────────────────
 
   private static calcRealWpm(
-    wordCount: number,
     durationSeconds: number,
+    totalChars: number,
+    errors: number,
   ): number {
     const minutes = durationSeconds / 60;
-    return parseFloat((wordCount / minutes).toFixed(2));
+    const correctChars = totalChars - errors;
+    return parseFloat((correctChars / 5 / minutes).toFixed(2));
   }
 
   private static calcAccuracy(correct: number, total: number): number {

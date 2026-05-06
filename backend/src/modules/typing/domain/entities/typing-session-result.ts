@@ -121,7 +121,16 @@ export class TypingSessionResultEntity extends BaseEntity {
       input.typedChars,
     );
 
-    const wpm = this.calcRealWpm(input.wordCount, input.durationSeconds);
+    const wpm = this.calcRealWpm(
+      input.totalChars,
+      input.durationSeconds,
+      input.incorrectTypedChars,
+    );
+
+    console.log(`input.totalChars: ${input.totalChars}`);
+    console.log(`input.durationSeconds: ${input.durationSeconds}`);
+    console.log(`input.incorrectTypedChars: ${input.incorrectTypedChars}`);
+    console.log(`wpm: ${wpm}`);
 
     const completionRate = this.calcCompletionRate(safeTyped, input.totalChars);
 
@@ -252,11 +261,13 @@ export class TypingSessionResultEntity extends BaseEntity {
   // ─── Cálculos ───────────────────────────────────────────────
 
   private static calcRealWpm(
-    wordCount: number,
+    totalChars: number,
     durationSeconds: number,
+    errors: number,
   ): number {
     const minutes = durationSeconds / 60;
-    return parseFloat((wordCount / minutes).toFixed(2));
+    const correctChars = totalChars - errors;
+    return parseFloat((correctChars / 5 / minutes).toFixed(2));
   }
 
   private static calcAccuracy(correct: number, total: number): number {

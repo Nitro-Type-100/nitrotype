@@ -176,9 +176,6 @@ export class EventRepositoryImpl implements EventRepository {
   ): Promise<EventEntity[]> {
     const rows = await this.prisma.event.findMany({
       where: {
-        status: {
-          not: EventStatus.FINISHED,
-        },
         type: type,
         OR: [
           { type: EventType.PUBLIC },

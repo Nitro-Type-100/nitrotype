@@ -1,52 +1,154 @@
 [
   {
     "id": "anime-med-001",
-    "text": "The philosophy of hunter x hunter explores the complexity of human desires and the price of power",
-    "wordCount": 17
+    "text": "The profound philosophy of Hunter x Hunter explores the intricate complexity of human desires and the immense price of power showing how individual ambitions can lead to both great achievements and tragic consequences in a world filled with danger and wonder",
+    "wordCount": 42
   },
   {
     "id": "anime-med-002",
-    "text": "Death note raises questions about justice morality and whether one person can truly change the world",
-    "wordCount": 17
+    "text": "Death Note raises fundamental questions about justice and morality by examining whether a single person can truly change the world for the better while wielding the power of life and death over others in a high stakes game of intelligence and manipulation",
+    "wordCount": 43
   },
   {
     "id": "anime-med-003",
-    "text": "Fullmetal alchemist teaches that true alchemy is understanding the flow of energy in all things",
-    "wordCount": 16
+    "text": "Fullmetal Alchemist teaches us that true alchemy is about understanding the natural flow of energy in all things and that equivalent exchange requires a deep appreciation for the value of life and the consequences of one's actions in the pursuit of forbidden knowledge",
+    "wordCount": 44
   },
   {
     "id": "anime-med-004",
-    "text": "Attack on titan explores the darkness within humanity and the cycle of violence between peoples",
-    "wordCount": 16
+    "text": "Attack on Titan masterfully explores the darkness within humanity and the endless cycle of violence between different peoples while revealing the horrifying secrets of a world trapped behind massive walls in a constant struggle for survival against giant man eating creatures",
+    "wordCount": 42
   },
   {
     "id": "anime-med-005",
-    "text": "Steins gate demonstrates how small changes can have massive consequences across multiple timelines",
-    "wordCount": 16
+    "text": "Steins Gate demonstrates how small and seemingly insignificant changes can have massive and unpredictable consequences across multiple timelines as a group of friends accidentally discovers the ability to send messages into the past and change the course of history forever",
+    "wordCount": 42
   },
   {
     "id": "anime-med-006",
-    "text": "One piece celebrates friendship adventure and following your dreams no matter the obstacles ahead",
-    "wordCount": 15
+    "text": "One Piece celebrates the enduring spirit of friendship and adventure as Monkey D Luffy and his crew sail across the vast oceans following their dreams no matter what impossible obstacles or powerful enemies stand in their way in their quest for the ultimate treasure",
+    "wordCount": 45
   },
   {
     "id": "anime-med-007",
-    "text": "My hero academia shows how true heroes are defined by their actions and choices in critical moments",
-    "wordCount": 18
+    "text": "My Hero Academia shows how true heroes are defined by their selfless actions and difficult choices in critical moments proving that anyone can be a hero if they have the courage to stand up for others and protect the peace of society with all their heart",
+    "wordCount": 47
   },
   {
     "id": "anime-med-008",
-    "text": "Demon slayer portrays the bond between siblings and the strength found in protecting loved ones",
-    "wordCount": 16
+    "text": "Demon Slayer beautifully portrays the unbreakable bond between siblings and the incredible strength found in protecting loved ones as Tanjiro Kamado faces terrifying demons and trains relentlessly to find a way to save his sister Nezuko and restore her lost humanity",
+    "wordCount": 42
   },
   {
     "id": "anime-med-009",
-    "text": "Neon genesis evangelion explores psychological trauma and the struggle to connect with others",
-    "wordCount": 15
+    "text": "Neon Genesis Evangelion explores the deep psychological trauma and the painful struggle to connect with others in a future where teenagers must pilot giant biological machines to protect humanity from mysterious and powerful beings known as angels while facing their own inner demons",
+    "wordCount": 44
   },
   {
     "id": "anime-med-010",
-    "text": "Cowboy bebop presents a future where characters seek redemption while drifting through space",
-    "wordCount": 14
+    "text": "Cowboy Bebop presents a stylish and melancholic vision of a future where bounty hunters seek redemption for their past mistakes while drifting through space on the bebop dealing with loneliness and the weight of their own memories in an increasingly vast and empty universe",
+    "wordCount": 45
+  }
+,
+  {
+    "id": "anime-med-011",
+    "text": "Jujutsu Kaisen explores the terrifying nature of curses born from human emotions and the heavy burden of protecting humanity from its own negative feelings as young sorcerers risk their lives to exorcise dangerous spirits and maintain the balance between the worlds of the living and dead",
+    "wordCount": 47
+  },
+  {
+    "id": "anime-med-012",
+    "text": "The exciting world of Haikyuu demonstrates that intense passion and genuine teamwork can overcome physical limitations and personal doubts in the pursuit of victory as a high school volleyball team works together to reach the top and prove their strength on the court against powerful rivals",
+    "wordCount": 47
+  },
+  {
+    "id": "anime-med-013",
+    "text": "Chainsaw Man depicts a gritty and violent reality where survival depends on making dangerous deals with unpredictable devils as Denji fights for a better life while being used by powerful organizations in a world where fear can manifest into terrifying and lethal creatures of pure destruction",
+    "wordCount": 47
+  },
+  {
+    "id": "anime-med-014",
+    "text": "Spy x Family perfectly balances thrilling action and heartwarming comedy while focusing on a found family built on secrets and genuine affection as a top spy a skilled assassin and a young psychic girl try to live a normal life while completing their own hidden missions",
+    "wordCount": 47
+  },
+  {
+    "id": "anime-med-015",
+    "text": "Mob Psycho 100 emphasizes the important lesson that having immense psychic powers does not make a person better than anyone else in society as Shigeo Kageyama struggles to live a normal life while learning to control his emotions and find his own place in the world",
+    "wordCount": 46
+  },
+  {
+    "id": "anime-med-016",
+    "text": "Vinland Saga follows a young warrior journey for revenge in a brutal world of vikings and constant warfare where he eventually learns the true cost of violence and the importance of finding a land where people can live in peace without the need for constant fighting and bloodshed",
+    "wordCount": 48
+  },
+  {
+    "id": "anime-med-017",
+    "text": "Psycho-Pass presents a dark and dystopian future where advanced technology constantly monitors the mental state of every citizen to prevent potential crimes before they happen raising difficult questions about the nature of justice and the value of individual freedom in a highly controlled society",
+    "wordCount": 46
+  },
+  {
+    "id": "anime-med-018",
+    "text": "Blue Lock challenges traditional ideas of sportsmanship by encouraging young soccer players to develop their own individual ego and competitive spirit in a high stakes environment where only the best striker will survive to lead the national team to victory on the global stage of world cup",
+    "wordCount": 48
+  },
+  {
+    "id": "anime-med-019",
+    "text": "Code Geass tells the gripping story of a prince who uses a mysterious power to lead a massive rebellion against a powerful empire as Lelouch vi Britannia seeks to create a better world for his sister through a complex game of strategy manipulation and personal sacrifice",
+    "wordCount": 47
+  },
+  {
+    "id": "anime-med-020",
+    "text": "Dr. Stone shows the incredible power of human science as Senku Ishigami attempts to rebuild civilization from scratch after all of humanity was turned to stone for thousands of years in a world where knowledge and logic are the only tools left to survive and prosper",
+    "wordCount": 47
+  }
+,
+  {
+    "id": "anime-med-021",
+    "text": "Kenshin Himura is a former assassin who vows never to kill again while carrying a reversed blade sword as he seeks redemption for his past crimes in a changing japan where the era of the samurai is coming to an end and new threats emerge to challenge his peace",
+    "wordCount": 50
+  },
+  {
+    "id": "anime-med-022",
+    "text": "The mysterious and dangerous world of Made in Abyss is filled with both wonder and horrifying creatures as young children descend into a bottomless pit in search of their lost parents while uncovering the ancient secrets and brutal reality of the abyss that lies deep beneath the surface",
+    "wordCount": 49
+  },
+  {
+    "id": "anime-med-023",
+    "text": "Mob Psycho 100 explores how emotional growth and personal connections are far more important than having immense psychic powers in a normal world as Shigeo learns to express himself and find his own path while dealing with powerful spirits and the expectations of those around him",
+    "wordCount": 47
+  },
+  {
+    "id": "anime-med-024",
+    "text": "Psycho-Pass presents a dark future where the state can predict criminal behavior before a crime is even committed by monitoring the mental state of every citizen through a complex system that values order and efficiency over individual freedom and the complexity of the human spirit",
+    "wordCount": 46
+  },
+  {
+    "id": "anime-med-025",
+    "text": "Your Lie in April is a beautiful and heartbreaking story about music trauma and how a free spirited girl changed a young boy life by helping him find his own voice and passion for playing the piano again after a tragic loss that left him unable to hear music",
+    "wordCount": 50
+  },
+  {
+    "id": "anime-med-026",
+    "text": "The Promised Neverland follows a group of highly intelligent children who discover their orphanage is actually a farm where they are being raised as food for demons as they work together to plan a dangerous escape and find a way to survive in a world filled with enemies",
+    "wordCount": 49
+  },
+  {
+    "id": "anime-med-027",
+    "text": "Steins Gate is a thrilling and complex science fiction story about time travel friendship and the heavy consequences of changing the past as a group of scientists accidentally discovers a way to send messages through time and must deal with the dangerous organizations that want to control it",
+    "wordCount": 49
+  },
+  {
+    "id": "anime-med-028",
+    "text": "My Hero Academia shows that a true hero is someone who always finds a way to save people with a smile no matter how difficult the situation as Izuku Midoriya and his classmates train to become the next generation of protectors in a world where almost everyone has powers",
+    "wordCount": 50
+  },
+  {
+    "id": "anime-med-029",
+    "text": "Attack on Titan is a dark and intense fantasy series about humanity desperate struggle for survival against giant man eating creatures called titans as the secrets of the world are slowly revealed through the eyes of Eren Yeager and the brave soldiers of the survey corps fighting for freedom",
+    "wordCount": 50
+  },
+  {
+    "id": "anime-med-030",
+    "text": "Demon Slayer follows the emotional journey of Tanjiro Kamado as he becomes a skilled demon slayer to save his sister and avenge his family while meeting new allies and facing powerful enemies in a world where demons hide in the darkness and prey on the innocent and weak",
+    "wordCount": 48
   }
 ]
