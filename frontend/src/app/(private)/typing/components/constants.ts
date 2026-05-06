@@ -61,6 +61,7 @@ export interface Labels {
   duration: string;
   soloPractice: string;
   soloSession: string;
+  leaveArena: string;
 };
 
 export const labelsByLocale = {
@@ -127,6 +128,7 @@ export const labelsByLocale = {
     duration: "Duração",
     soloPractice: "PRÁTICA SOLO",
     soloSession: "SESSÃO SOLO",
+    leaveArena: "Abandonar Arena",
   },
   en: {
     module: "Module 1",
@@ -192,6 +194,7 @@ export const labelsByLocale = {
     duration: "Duration",
     soloPractice: "SOLO PRACTICE",
     soloSession: "SOLO SESSION",
+    leaveArena: "Leave Arena",
   },
   fr: {
     module: "Module 1",
@@ -257,6 +260,7 @@ export const labelsByLocale = {
     duration: "Durée",
     soloPractice: "PRATIQUE SOLO",
     soloSession: "SESSION SOLO",
+    leaveArena: "Quitter l'Arène",
   },
 } as const;
 

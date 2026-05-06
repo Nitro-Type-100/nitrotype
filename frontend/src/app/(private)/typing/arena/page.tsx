@@ -22,6 +22,7 @@ import {
   ArenaSubmitting
 } from "./components";
 import { usePathname } from "next/navigation";
+import { Header } from "@/components/header";
 
 function ArenaContent() {
   const router = useRouter();
@@ -329,6 +330,7 @@ function ArenaContent() {
 
   return (
     <div className="max-w-6xl mx-auto flex flex-col items-center pt-10">
+      <Header />
       <ArenaHeader
         section={section}
         timeLeft={timeLeft}
