@@ -36,21 +36,32 @@ export class AcceptInviteUseCase {
       throw new BadRequestException("Convite expirou");
     }
 
-    invite.accept();
-    await this.inviteRepo.save(invite);
-
-    const member = ChannelMemberEntity.create({
-      channelId: invite.channelId,
+    const member = await this.memberRepo.findByChannelAndUser(
+      invite.channelId,
       userId,
-      role: MemberRole.GROUP_MEMBER,
-    });
-    await this.memberRepo.save(member);
+    );
+    if (member) {
+      if (member.isBanned) {
+        throw new BadRequestException("Você foi banido deste canal");
+      }
+      throw new BadRequestException("Você já é membro deste canal");
+    } else {
+      invite.accept();
+      await this.inviteRepo.save(invite);
 
-    await this.eventBus.publish([
-      new MemberAddedEvent(invite.channelId, userId, invite.invitedBy),
-    ]);
+      const newMember = ChannelMemberEntity.create({
+        channelId: invite.channelId,
+        userId,
+        role: MemberRole.GROUP_MEMBER,
+      });
+      await this.memberRepo.save(newMember);
 
-    this.logger.log(`Invite ${code} accepted by ${userId}`);
-    return member.publicData();
+      await this.eventBus.publish([
+        new MemberAddedEvent(invite.channelId, userId, invite.invitedBy),
+      ]);
+
+      this.logger.log(`Invite ${code} accepted by ${userId}`);
+      return newMember.publicData();
+    }
   }
 }
