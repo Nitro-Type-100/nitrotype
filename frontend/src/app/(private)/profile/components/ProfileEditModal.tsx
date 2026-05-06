@@ -71,6 +71,10 @@ export function ProfileEditModal({ isOpen, onClose, user }: ProfileEditModalProp
         const file = e.target.files?.[0];
         if (!file) return;
 
+        if (!file.type.startsWith("image/")) {
+            toast.error("Please upload an image file");
+            return;
+        }
         const result = await upload(file);
         if (result) {
             setFormData((prev) => ({ ...prev, avatarUrl: result.url }));
