@@ -42,6 +42,7 @@ export default function CommunityPageClient() {
     handleInviteToGroup,
     handleSearchUsers,
     handleAcceptInviteCode,
+    handleRejectInviteCode,
     handleAddDirectFriends,
     handleSendChannelMessage,
     handleEditChannelMessage,
@@ -87,7 +88,12 @@ export default function CommunityPageClient() {
   const memberPanelMembers = selectedChannel
     ? selectedChannelMembers
     : selectedDMMembers;
-  const memberPanelRole = selectedChannel ? "GROUP_OWNER" : "GROUP_MEMBER";
+  const currentUserChannelMember = selectedChannelMembers.find(
+    (m) => m.id === currentUserId
+  );
+  const memberPanelRole = selectedChannel
+    ? (currentUserChannelMember?.role ?? "GROUP_MEMBER")
+    : "GROUP_MEMBER";
   const memberPanelDescription =
     selectedChannel?.description ??
     (selectedDM ? `@${selectedDM.username}` : "");
@@ -135,6 +141,7 @@ export default function CommunityPageClient() {
               onInviteToGroup={handleInviteToGroup}
               onSearchUsers={handleSearchUsers}
               onAcceptInvite={handleAcceptInviteCode}
+              onRejectInvite={handleRejectInviteCode}
               onAddDirectFriends={handleAddDirectFriends}
             />
           </div>
@@ -175,6 +182,7 @@ export default function CommunityPageClient() {
                     onInviteToGroup={handleInviteToGroup}
                     onSearchUsers={handleSearchUsers}
                     onAcceptInvite={handleAcceptInviteCode}
+                    onRejectInvite={handleRejectInviteCode}
                     onAddDirectFriends={handleAddDirectFriends}
                   />
                 </motion.div>
@@ -193,7 +201,7 @@ export default function CommunityPageClient() {
                 isPrivate={selectedChannel.isPrivate}
                 isPlatformManaged={selectedChannel.isPlatformManaged}
                 messages={messages}
-                currentUserRole="GROUP_OWNER"
+                currentUserRole={memberPanelRole}
                 onToggleMemberPanel={() => setMemberPanelOpen((p) => !p)}
                 memberPanelOpen={memberPanelOpen}
                 forceReadOnly={selectedChannel.slug === "announcements"}
@@ -263,6 +271,7 @@ export default function CommunityPageClient() {
                     channelDescription={memberPanelDescription}
                     memberCount={memberPanelCount}
                     isPrivate={memberPanelPrivate}
+                    isPlatformManaged={selectedChannel?.isPlatformManaged}
                     onRoleChange={
                       selectedChannel ? handleUpdateChannelMemberRole : undefined
                     }
@@ -292,6 +301,7 @@ export default function CommunityPageClient() {
                       channelDescription={memberPanelDescription}
                       memberCount={memberPanelCount}
                       isPrivate={memberPanelPrivate}
+                      isPlatformManaged={selectedChannel?.isPlatformManaged}
                       onRoleChange={
                         selectedChannel ? handleUpdateChannelMemberRole : undefined
                       }

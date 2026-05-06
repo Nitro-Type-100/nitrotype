@@ -46,6 +46,7 @@ export function mapApiChannelToCommunityChannel(
     isPlatformManaged: channel.isPlatformManaged,
     memberCount: channel.memberCount,
     unreadCount: 0,
+    createdBy: channel.createdBy,
   };
 }
 
@@ -69,6 +70,7 @@ export function mapApiMessageToUiMessage(message: ApiMessage): CommunityMessage 
     edited: Boolean(message.edited),
     reactions: message.reactions ?? [],
     mentions: message.mentions ?? [],
+    authorAvatarUrl: message.author?.avatarUrl ?? undefined,
   };
 }
 

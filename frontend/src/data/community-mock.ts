@@ -30,6 +30,7 @@ export interface CommunityMessage {
   edited?: boolean;
   reactions?: { emoji: string; count: number; reacted: boolean }[];
   mentions?: string[];
+  authorAvatarUrl?: string;
 }
 
 export interface CommunityChannel {
@@ -42,6 +43,7 @@ export interface CommunityChannel {
   isPrivate: boolean;
   unreadCount?: number;
   lastMessage?: string;
+  createdBy?: string;
 }
 
 export interface DirectMessage {

@@ -26,6 +26,7 @@ import {
   fetchInviteToChannel,
   fetchMyInvites,
   fetchAcceptInvite,
+  fetchRejectInvite,
   fetchDMConversations,
   fetchCreateOrOpenDM,
   fetchDMMessages,
@@ -549,20 +550,81 @@ export function useCommunityPageController() {
     [allChannels],
   );
 
+  const [rejectedCodes, setRejectedCodes] = useState<string[]>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("rejected_invites");
+        return saved ? JSON.parse(saved) : [];
+      } catch {
+        return [];
+      }
+    }
+    return [];
+  });
+
   const sidebarInvites = useMemo(
     () =>
-      pendingInvites.map((invite) => ({
-        code: invite.code,
-        channelName:
-          invite.channelName ||
-          channelNamesById.get(invite.channelId) ||
-          `#${invite.channelId.slice(0, 8)}`,
-        expiresAt: invite.expiresAt,
-      })),
-    [channelNamesById, pendingInvites],
+      pendingInvites
+        .filter((invite) => !rejectedCodes.includes(invite.code))
+        .map((invite) => ({
+          code: invite.code,
+          channelName:
+            invite.channelName ||
+            channelNamesById.get(invite.channelId) ||
+            `#${invite.channelId.slice(0, 8)}`,
+          expiresAt: invite.expiresAt,
+        })),
+    [channelNamesById, pendingInvites, rejectedCodes],
   );
 
-  const [selectedId, setSelectedId] = useState<string>("");
+  const [selectedId, setSelectedId] = useState<string>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        return localStorage.getItem("community_selected_id") || "";
+      } catch {
+        return "";
+      }
+    }
+    return "";
+  });
+
+  useEffect(() => {
+    if (selectedId) {
+      try {
+        localStorage.setItem("community_selected_id", selectedId);
+      } catch {}
+    }
+  }, [selectedId]);
+
+  const [removedMemberIdsByChannel, setRemovedMemberIdsByChannel] = useState<Record<string, string[]>>(() => {
+    if (typeof window !== "undefined") {
+      try {
+        const saved = localStorage.getItem("community_removed_members");
+        return saved ? JSON.parse(saved) : {};
+      } catch {
+        return {};
+      }
+    }
+    return {};
+  });
+
+  const registerRemovedMember = useCallback((channelId: string, memberId: string) => {
+    setRemovedMemberIdsByChannel((prev) => {
+      const current = prev[channelId] ?? [];
+      if (current.includes(memberId)) return prev;
+      const next = {
+        ...prev,
+        [channelId]: [...current, memberId],
+      };
+      if (typeof window !== "undefined") {
+        try {
+          localStorage.setItem("community_removed_members", JSON.stringify(next));
+        } catch {}
+      }
+      return next;
+    });
+  }, []);
+
   const [memberPanelOpen, setMemberPanelOpen] = useState(true);
   const [createGroupOpen, setCreateGroupOpen] = useState(false);
   const [editGroupOpen, setEditGroupOpen] = useState(false);
@@ -573,7 +635,11 @@ export function useCommunityPageController() {
   const selectedChannelMembers = useMemo(() => {
     if (!selectedChannel) return [];
 
-    const channelMembers = channelMembersById[selectedChannel.id] ?? [];
+    const removedList = removedMemberIdsByChannel[selectedChannel.id] ?? [];
+
+    const channelMembers = (channelMembersById[selectedChannel.id] ?? []).filter(
+      (m) => !removedList.includes(m.id)
+    );
 
     const visibleMessageMembers = (channelMessagesById[selectedChannel.id] ?? [])
       .map((message) => {
@@ -595,7 +661,7 @@ export function useCommunityPageController() {
           status: knownUser?.status ?? "offline",
         };
       })
-      .filter((member) => Boolean(member.id));
+      .filter((member) => Boolean(member.id) && !removedList.includes(member.id));
 
     const selfFallback: CommunityMember[] =
       channelMembers.length === 0 &&
@@ -613,7 +679,7 @@ export function useCommunityPageController() {
           ]
         : [];
 
-    const baseMembers = Array.from(
+    let baseMembers = Array.from(
       new Map(
         [...selfFallback, ...visibleMessageMembers, ...channelMembers].map((member) => [
           member.id,
@@ -622,14 +688,25 @@ export function useCommunityPageController() {
       ).values(),
     );
 
+    if (channelMembers.length > 0) {
+      const activeIds = new Set(channelMembers.map((m) => m.id));
+      baseMembers = baseMembers.filter((member) => member.id === resolvedCurrentUserId || activeIds.has(member.id));
+    }
+
     return baseMembers.map((member) => {
       const resolvedStatus =
         member.id === resolvedCurrentUserId
           ? (presenceByUserId[member.id] ?? "online")
           : (presenceByUserId[member.id] ?? member.status);
 
+      let resolvedRole = member.role;
+      if (selectedChannel.isPrivate && selectedChannel.createdBy && member.id === selectedChannel.createdBy) {
+        resolvedRole = "GROUP_OWNER";
+      }
+
       return {
         ...member,
+        role: resolvedRole,
         status: resolvedStatus,
       };
     });
@@ -637,6 +714,7 @@ export function useCommunityPageController() {
     channelMembersById,
     channelMessagesById,
     presenceByUserId,
+    removedMemberIdsByChannel,
     resolvedCurrentUserId,
     selectedChannel,
     session?.user?.email,
@@ -1150,6 +1228,9 @@ export function useCommunityPageController() {
             toast.error(message);
             // If the error implies they were removed/banned from the current channel, redirect to general group
             if (lowerMsg.includes("banned") || lowerMsg.includes("banido") || lowerMsg.includes("removed") || lowerMsg.includes("removido") || lowerMsg.includes("kick")) {
+              const channelToFilter = selectedId;
+              setPrivateGroups((prev) => prev.filter((ch) => ch.id !== channelToFilter));
+              setPlatformChannels((prev) => prev.filter((ch) => ch.id !== channelToFilter));
               setSelectedId("announcements");
             }
           }
@@ -1299,11 +1380,16 @@ export function useCommunityPageController() {
   }, []);
 
   useEffect(() => {
+    if (channelsLoading) return;
+
     const selectedStillExists =
       allChannels.some((channel) => channel.id === selectedId) ||
       dms.some((dm) => dm.id === selectedId);
 
     if (selectedStillExists) return;
+
+    const isDmId = selectedId && !selectedId.startsWith("ch-");
+    if (isDmId && apiDMs.length === 0) return;
 
     queueMicrotask(() => {
       setSelectedId((currentSelectedId) => {
@@ -1317,7 +1403,7 @@ export function useCommunityPageController() {
         return currentSelectedId;
       });
     });
-  }, [allChannels, dms, selectedId]);
+  }, [allChannels, dms, apiDMs.length, channelsLoading, selectedId]);
 
   useEffect(() => {
     const channelId = selectedChannel?.id;
@@ -1706,15 +1792,37 @@ export function useCommunityPageController() {
   async function handleAcceptInviteCode(code: string) {
     setPendingInvites((prev) => prev.filter((invite) => invite.code !== code));
 
-    try {
-      await fetchAcceptInvite(code);
+    const result = await fetchAcceptInvite(code).then(
+      (data) => ({ success: true, data, error: null }),
+      (error) => ({ success: false, data: null, error })
+    );
+
+    if (result.success) {
       await Promise.all([loadChannels(), loadInvites()]);
       setSidebarNotice({ kind: "success", message: notices.inviteAccepted });
-    } catch (error) {
+    } else {
       void loadInvites();
-      setSidebarNotice({ kind: "error", message: notices.inviteAcceptError });
+      const error = result.error;
+      let errorMsg = "Não pode entrar pois foi removido";
+      if (error instanceof ApiRequestError && error.status !== 500) {
+        errorMsg = error.message;
+      }
+      toast.error(errorMsg);
+      setSidebarNotice({ kind: "error", message: errorMsg });
       console.error("Failed to accept invite:", error);
     }
+  }
+
+  async function handleRejectInviteCode(code: string) {
+    setPendingInvites((prev) => prev.filter((invite) => invite.code !== code));
+    setRejectedCodes((prev) => {
+      const next = [...prev, code];
+      try {
+        localStorage.setItem("rejected_invites", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+    setSidebarNotice({ kind: "info", message: "Convite recusado" });
   }
 
   async function handleUpdateChannelMemberRole(
@@ -1777,6 +1885,8 @@ export function useCommunityPageController() {
         [channelId]: (prev[channelId] ?? []).filter((member) => member.id !== memberId),
       }));
 
+      registerRemovedMember(channelId, memberId);
+
       if (wasMember) {
         bumpChannelMemberCount(channelId, -1);
       }
@@ -1809,6 +1919,8 @@ export function useCommunityPageController() {
         ...prev,
         [channelId]: (prev[channelId] ?? []).filter((member) => member.id !== memberId),
       }));
+
+      registerRemovedMember(channelId, memberId);
 
       if (wasMember) {
         bumpChannelMemberCount(channelId, -1);
@@ -2229,6 +2341,7 @@ export function useCommunityPageController() {
     handleInviteToGroup,
     handleSearchUsers,
     handleAcceptInviteCode,
+    handleRejectInviteCode,
     handleAddDirectFriends,
     handleSendChannelMessage,
     handleEditChannelMessage,

@@ -75,16 +75,10 @@ export function ChannelComposer({
   messagePlaceholderLabel,
   pickEmojiLabel,
 }: ChannelComposerProps) {
+  if (isViewOnly) return null;
+
   return (
     <div className="px-4 pb-4 shrink-0">
-      {isViewOnly ? (
-        <div className="flex items-center gap-2 px-3 py-2.5 border border-border rounded-sm bg-muted/20">
-          <Lock className="h-3.5 w-3.5 text-muted-foreground" />
-          <span className="text-xs font-mono text-muted-foreground">
-            {readOnlyLabel}
-          </span>
-        </div>
-      ) : (
         <div className="border border-border rounded-sm bg-card/60 glass focus-within:border-primary/40 transition-colors">
           {pendingAttachments.length > 0 && (
             <div className="px-3 pt-2 pb-1.5 flex flex-wrap gap-1.5 border-b border-border/60">
@@ -106,20 +100,7 @@ export function ChannelComposer({
             </div>
           )}
           <div className="flex items-end gap-2 px-3 py-2">
-            <input
-              ref={fileInputRef}
-              type="file"
-              multiple
-              className="hidden"
-              onChange={onFilesSelected}
-            />
-            <button
-              onClick={onOpenFilePicker}
-              className="shrink-0 text-muted-foreground hover:text-primary transition-colors mb-1"
-              title={attachFilesLabel}
-            >
-              <Paperclip className="h-4 w-4" />
-            </button>
+
             <div className="flex-1 relative">
               {mentionTarget && mentionSuggestions.length > 0 && (
                 <div className="absolute bottom-full left-0 right-0 mb-1.5 border border-border rounded-sm bg-background z-20 overflow-hidden">
@@ -153,6 +134,7 @@ export function ChannelComposer({
               <textarea
                 ref={inputRef}
                 value={input}
+                maxLength={1000}
                 onChange={(event) =>
                   onInputChange(
                     event.target.value,
@@ -231,7 +213,6 @@ export function ChannelComposer({
             </button>
           </div>
         </div>
-      )}
-    </div>
-  );
-}
+      </div>
+    );
+  }

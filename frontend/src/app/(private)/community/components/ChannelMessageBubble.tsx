@@ -191,7 +191,7 @@ export function ChannelMessageBubble({
     >
       <div
         className={cn(
-          "w-7 h-7 rounded-full flex items-center justify-center text-[9px] font-mono font-bold border shrink-0 mt-0.5",
+          "w-7 h-7 rounded-full flex items-center justify-center text-[9px] font-mono font-bold border shrink-0 mt-0.5 overflow-hidden",
           msg.authorRole === "MASTER_ADMIN" || msg.authorRole === "GROUP_OWNER"
             ? "bg-amber-400/10 border-amber-400/30 text-amber-400"
             : msg.authorRole === "GROUP_ADMIN"
@@ -199,7 +199,15 @@ export function ChannelMessageBubble({
               : "bg-card border-border text-foreground",
         )}
       >
-        {msg.authorInitials}
+        {msg.authorAvatarUrl ? (
+          <img
+            src={msg.authorAvatarUrl}
+            alt={msg.authorName}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          msg.authorInitials
+        )}
       </div>
 
       <div className={cn("flex flex-col max-w-[75%]", isOwn && "items-end")}>
@@ -253,7 +261,7 @@ export function ChannelMessageBubble({
 
         <div
           className={cn(
-            "px-3 py-2 rounded-sm text-xs font-mono leading-relaxed border relative",
+            "px-3 py-2 rounded-sm text-xs font-mono leading-relaxed border relative whitespace-pre-wrap break-words",
             isOwn
               ? "bg-primary/10 border-primary/20 text-primary rounded-tr-none"
               : "bg-card border-border text-foreground rounded-tl-none",
@@ -263,6 +271,7 @@ export function ChannelMessageBubble({
             <div className="space-y-2">
               <textarea
                 value={draft}
+                maxLength={1000}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(event) => {
                   if (event.key === "Escape") {
