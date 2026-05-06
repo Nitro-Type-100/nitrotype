@@ -3,19 +3,37 @@ import { Type } from "class-transformer";
 import { IsNumber, IsString } from "class-validator";
 
 export class SubmitResultRoundInput {
-  @ApiProperty()
+  @ApiProperty({
+    example: "uuid",
+    description: "ID do evento",
+  })
   @IsString()
   eventId: string;
 
-  @ApiProperty()
+  @ApiProperty({
+    example: 1,
+    description: "Numero da rodada",
+  })
   @Type(() => Number)
   @IsNumber()
   roundNumber: number;
 
-  @ApiProperty()
+  @ApiProperty({
+    example: 100,
+    description: "Total de caracteres digitados",
+  })
   @Type(() => Number)
   @IsNumber()
   typedChars: number;
+
+  @ApiProperty({
+    example: 100,
+    description: "Total de caracteres do texto",
+    type: Number,
+  })
+  @Type(() => Number)
+  @IsNumber()
+  totalChars: number;
 
   @ApiProperty()
   @Type(() => Number)

@@ -69,6 +69,7 @@ export class SubmitRoundResultsUseCase {
         eventId: input.eventId,
         roundNumber: event.currentRound,
         typedChars: input.typedChars,
+        totalChars: input.totalChars,
         correctChars: input.correctChars,
         incorrectChars: input.incorrectChars,
         completionTime: input.completionTime,
