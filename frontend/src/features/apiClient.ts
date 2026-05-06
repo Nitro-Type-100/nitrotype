@@ -1,4 +1,15 @@
 import { API_URL } from "./config";
+import { signOut } from "next-auth/react";
+let isSigningOut = false;
+
+function handleSessionExpired() {
+  if (isSigningOut) return;
+  isSigningOut = true;
+  signOut({ callbackUrl: "/login" }).finally(() => {
+    isSigningOut = false;
+  });
+}
+
 
 export async function apiClient<T>(
   url: string,
@@ -15,13 +26,19 @@ export async function apiClient<T>(
 
     if (!res.ok) {
       // Erro da API externa — trata aqui, não vaza pro console
-      console.log(`API Error!!!!:  ${res.status} text: ${res.statusText}`);
       throw new ApiClientError(res.status, await res.json());
     }
 
     return await res.json();
   } catch (error) {
-    if (error instanceof ApiClientError) throw error;
+    if (error instanceof ApiClientError) {
+      if (error.getCode() === 401) {
+        if (error.getMessage().startsWith("Sessão expirada. Faz login novamente") || error.getMessage().startsWith("Token inválido."))
+          handleSessionExpired();
+      }
+      throw error;
+    }
+
 
     // Erro de rede, timeout, etc.
     throw new NetworkError("Falha na conexão");

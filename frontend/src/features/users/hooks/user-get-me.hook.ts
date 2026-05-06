@@ -5,6 +5,7 @@ import { UserResponse } from "../response/user.response";
 export const userGetMeHook = () => {
     return useQuery<UserResponse>({
         queryKey: ["users", "me"],
-        queryFn: getMe
+        queryFn: getMe,
+        enabled: false
     });
 }

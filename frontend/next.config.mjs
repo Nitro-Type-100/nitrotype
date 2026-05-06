@@ -7,11 +7,7 @@ const nextConfig = {
     unoptimized: true,
   },
   // nao mostrar todos os fetches do axios que vao para o backend ou do socket do servidor
-  logging: {
-    fetches: {
-      fullUrl: false,
-    },
-  },
+  logging: false
 }
 
 export default nextConfig
