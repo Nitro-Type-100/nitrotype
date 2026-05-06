@@ -80,14 +80,7 @@ export function ProgressionSidebar({ result, theme }: ProgressionSidebarProps) {
               </div>
             </div>
 
-            <div className="flex justify-between items-center py-4 border-y border-border/10 font-mono">
-              <span className="text-[10px] text-muted-foreground uppercase tracking-widest">
-                {t.sessionScore}
-              </span>
-              <span className="text-xl font-bold text-foreground">
-                {result.score}
-              </span>
-            </div>
+            
           </div>
         </div>
 
@@ -134,7 +127,6 @@ export function ProgressionSidebar({ result, theme }: ProgressionSidebarProps) {
             value={result.incorrectTypedChars}
             color="text-destructive"
           />
-          <MetricRow label={t.accuracySubtitle} value={`${result.errorRate}%`} />
           <MetricRow label={t.duration} value={`${result.durationSeconds}s`} />
         </div>
       </div>
