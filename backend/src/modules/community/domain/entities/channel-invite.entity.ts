@@ -1,3 +1,4 @@
+import { ConflictException } from "@nestjs/common";
 import { BaseEntity } from "@shared/entities/base.entity";
 import { InviteStatus } from "./enums/invite-status";
 
@@ -45,7 +46,9 @@ export class ChannelInviteEntity extends BaseEntity {
   static create(input: CreateChannelInviteInput): ChannelInviteEntity {
     const code = this.generateCode();
     return new ChannelInviteEntity({
-      id: crypto.randomUUID ? crypto.randomUUID() : "inv-" + Math.random().toString(36).substr(2, 9),
+      id: crypto.randomUUID
+        ? crypto.randomUUID()
+        : "inv-" + Math.random().toString(36).substr(2, 9),
       code,
       status: InviteStatus.PENDING,
       createdAt: new Date(),
@@ -63,7 +66,7 @@ export class ChannelInviteEntity extends BaseEntity {
 
   accept(): void {
     if (this.isExpired()) {
-      throw new Error("Invite has expired");
+      throw new ConflictException("Convite expirado");
     }
     this.status = InviteStatus.ACCEPTED;
     this.touch();
