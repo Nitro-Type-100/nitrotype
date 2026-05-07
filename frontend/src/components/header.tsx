@@ -19,9 +19,10 @@ export function Header() {
   const navItems = [
     { label: t("nav.dashboard"), href: "/dashboard" },
     { label: t("nav.typing"), href: "/typing" },
-    { label: t("nav.learn"), href: "/learn" },
+    // { label: t("nav.learn"), href: "/learn" },
     { label: t("nav.community"), href: "/community" },
     { label: t("nav.events"), href: "/events" },
+    { label: t("nav.ranking"), href: "/ranking" },
     // { label: t("nav.notifications"), href: "/notifications" },
   ];
 
@@ -32,8 +33,7 @@ export function Header() {
   const pathname = usePathname();
   const { data: session, status } = useSession();
   const { data: user, refetch: refetchUser, error } = userGetMeHook();
-  const avatarUrl = user?.data?.avatarUrl
-
+  const avatarUrl = user?.data?.avatarUrl;
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -107,8 +107,8 @@ export function Header() {
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/50",
                     hoveredIndex === index &&
-                    !isActive(item.href) &&
-                    "text-foreground",
+                      !isActive(item.href) &&
+                      "text-foreground",
                   )}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
@@ -129,7 +129,7 @@ export function Header() {
                     className={cn(
                       "transition-transform duration-200",
                       (hoveredIndex === index || isActive(item.href)) &&
-                      "translate-x-2",
+                        "translate-x-2",
                     )}
                   >
                     {item.label}

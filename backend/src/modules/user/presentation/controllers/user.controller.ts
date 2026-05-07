@@ -31,7 +31,12 @@ import {
   SuccessArrayResponse,
   SuccessResponse,
 } from "@common/responses/envelope.response";
-import { UserResponse } from "../responses/user.response";
+import {
+  UserListResponse,
+  UserRankingListResponse,
+  UserResponse,
+  UserWithRankResponse,
+} from "../responses/user.response";
 import { UserClientService } from "@modules/user/app/services/user-client.service";
 import { AuthMessageResponse } from "@modules/auth/presentation/responses/message.response";
 import { EmailSignUpInput } from "@modules/auth/presentation/inputs/email-sign-up.input";
@@ -53,18 +58,29 @@ export class UserController {
   @ApiOperation({ summary: "Lista de usuários" })
   @ApiResponse({
     status: 200,
-    type: SuccessResponse(UserResponse),
+    type: SuccessResponse(UserListResponse),
     description: "Dados do utilizadores",
   })
   async allUser(@CurrentUser() user: AuthUser) {
     return this.service.getAll();
   }
 
+  @Get("rankingGlobal")
+  @ApiOperation({ summary: "Ranking global de usuários" })
+  @ApiResponse({
+    status: 200,
+    type: SuccessResponse(UserRankingListResponse),
+    description: "Dados do ranking global",
+  })
+  async rankingGlobal(@CurrentUser() user: AuthUser) {
+    return this.service.getRankingGlobal();
+  }
+
   @Get("me")
   @ApiOperation({ summary: "Meu perfil" })
   @ApiResponse({
     status: 200,
-    type: SuccessResponse(UserResponse),
+    type: SuccessResponse(UserWithRankResponse),
     description: "Dados do utilizador",
   })
   async me(@CurrentUser() user: AuthUser) {

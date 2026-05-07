@@ -10,6 +10,12 @@ export class GetUserUseCase {
     this.logger.log(`Procurar utilizador: ${userId}`);
     const user = await this.userRepo.findById(userId);
     if (!user) throw new NotFoundException("Utilizador não encontrado");
-    return user.publicData();
+    const users = await this.userRepo.findRanking();
+    const rank =
+      users.findIndex((u) => u.publicData().id === userId.toString()) + 1;
+    return {
+      ...user.publicData(),
+      rankGlobal: rank,
+    };
   }
 }

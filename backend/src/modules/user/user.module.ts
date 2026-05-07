@@ -22,6 +22,7 @@ import { SuspendUserUseCase } from "./app/use-case/suspend-user.use-case";
 import { UserSecurityListener } from "./app/listeners/user-security.listener";
 import { UserNotificationGateway } from "./presentation/gateways/user-notification.gateway";
 import { GetRecentXpUseCase } from "./app/use-case/get-recent-xp.use-case";
+import { GetRankingGlobalUseCase } from "./app/use-case/get-rankingGlobal.use-case";
 
 const USE_CASES = [
   UserEmailRegisterUseCase,
@@ -35,6 +36,7 @@ const USE_CASES = [
   BlockUserUseCase,
   SuspendUserUseCase,
   GetRecentXpUseCase,
+  GetRankingGlobalUseCase,
 ];
 
 @Module({})

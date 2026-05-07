@@ -97,3 +97,31 @@ export class UserResponse {
   @ApiPropertyOptional()
   lastLoginAt?: Date;
 }
+
+export class UserWithRankResponse extends UserResponse {
+  @ApiProperty({
+    title: "Rank Global",
+    description: "Rank global do usuário",
+  })
+  rankGlobal: number;
+}
+
+// List response
+export class UserListResponse {
+  @ApiProperty({
+    title: "Users",
+    description: "Lista de usuários",
+    type: () => [UserResponse],
+  })
+  users: UserResponse[];
+}
+
+// Ranking list response
+export class UserRankingListResponse {
+  @ApiProperty({
+    title: "Users",
+    description: "Lista de usuários",
+    type: () => [UserWithRankResponse],
+  })
+  users: UserWithRankResponse[];
+}

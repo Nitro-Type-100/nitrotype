@@ -23,7 +23,11 @@ export class FakeUserRepository extends UserRepository {
     );
   }
 
-  async findAll(): Promise<UserEntity[] | []> {
+  async findRanking(): Promise<UserEntity[]> {
+    return [...this.store.values()];
+  }
+
+  async findAll(): Promise<UserEntity[]> {
     return [...this.store.values()];
   }
 

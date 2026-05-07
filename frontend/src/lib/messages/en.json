@@ -59,7 +59,8 @@
     "my_profile": "My Profile",
     "notifications": "Notifications",
     "community": "Community",
-    "events": "Events"
+    "events": "Events",
+    "ranking": "Ranking"
   },
   "common": {
     "loading": "Loading...",

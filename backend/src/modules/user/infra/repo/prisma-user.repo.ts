@@ -32,7 +32,7 @@ export class PrismaUserRepository extends UserRepository {
     return raw ? this.toDomain(raw) : null;
   }
 
-  async findAll(): Promise<UserEntity[] | []> {
+  async findAll(): Promise<UserEntity[]> {
     const raws = await this.prisma.user.findMany({
       where: { role: Role.USER },
       include: {
@@ -42,6 +42,27 @@ export class PrismaUserRepository extends UserRepository {
           include: { xpTransactions: true },
         },
       },
+    });
+    return raws.map((raw) => this.toDomain(raw));
+  }
+
+  async findRanking(): Promise<UserEntity[]> {
+    const raws = await this.prisma.user.findMany({
+      where: { role: Role.USER },
+      include: {
+        profile: true,
+        accounts: true,
+        userProgress: {
+          include: { xpTransactions: true },
+        },
+      },
+      orderBy: [
+        {
+          userProgress: {
+            totalXp: "desc",
+          },
+        },
+      ],
     });
     return raws.map((raw) => this.toDomain(raw));
   }

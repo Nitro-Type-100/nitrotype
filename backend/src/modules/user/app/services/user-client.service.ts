@@ -14,6 +14,7 @@ import { UpdateUserProgressInput } from "@modules/user/presentation/responses/us
 import { GetRecentXpUseCase } from "../use-case/get-recent-xp.use-case";
 
 import { UserGetAllUseCase } from "../use-case/admin/user-getAll.use-case";
+import { GetRankingGlobalUseCase } from "../use-case/get-rankingGlobal.use-case";
 
 @Injectable()
 export class UserClientService {
@@ -29,6 +30,7 @@ export class UserClientService {
     private readonly deleteUser: DeleteUserUseCase,
     private readonly blockUser: BlockUserUseCase,
     private readonly suspendUser: SuspendUserUseCase,
+    private readonly getRankingGlobalUseCase: GetRankingGlobalUseCase,
     private readonly getRecentXpUseCase: GetRecentXpUseCase,
   ) {}
 
@@ -36,10 +38,9 @@ export class UserClientService {
     return this.getUser.execute(userId);
   }
 
-async getAll() {
+  async getAll() {
     return this.getUserAll.execute();
   }
-
 
   async searchUsers(query: string) {
     return this.searchUser.execute(query);
@@ -55,6 +56,10 @@ async getAll() {
 
   async getUserProgress(userId: string) {
     return this.getProgress.execute(userId);
+  }
+
+  async getRankingGlobal() {
+    return this.getRankingGlobalUseCase.execute();
   }
 
   async updateUserProgress(userId: string, input: UpdateUserProgressInput) {
