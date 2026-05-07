@@ -5,6 +5,7 @@ npm-debug.log
 # Build outputs
 dist
 build
+.next
 
 # Variáveis de ambiente sensíveis
 .env

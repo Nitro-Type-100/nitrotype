@@ -50,6 +50,7 @@ function handleApiError(error: unknown) {
 export interface EventStateProgress {
   correctChars: number;
   incorrectChars: number;
+  totalChars: number;
   typedChars: number;
 }
 
@@ -64,7 +65,6 @@ export default function EventDetailPage() {
     data: eventData,
     isLoading: isLoadingEvent,
     isError,
-
   } = useEvent(eventId);
   const event = eventData?.data;
   const scheduleMutation = useScheduleEvent();
@@ -79,15 +79,21 @@ export default function EventDetailPage() {
     useState<EventStateProgress>({
       correctChars: 0,
       incorrectChars: 0,
+      totalChars: 0,
       typedChars: 0,
     });
-  const [roundResultUser, setRoundResultUser] = useState<RoundResultPayload | null>(null);
+  const [roundResultUser, setRoundResultUser] =
+    useState<RoundResultPayload | null>(null);
   const prevLastResult = useRef(eventSocket.lastResult);
 
   // Derive timeLimit, wordCount, & roundNumber directly (no state duplication)
   const timeLimit = eventSocket.roundStarted?.timeLimit ?? 0;
   const wordCount = eventSocket.roundStarted?.wordCount ?? 0;
-  const roundNumber = eventSocket.roundStarted?.roundNumber ?? eventSocket.event?.currentRound ?? event?.currentRound ?? 1;
+  const roundNumber =
+    eventSocket.roundStarted?.roundNumber ??
+    eventSocket.event?.currentRound ??
+    event?.currentRound ??
+    1;
 
   // Store timeLimit, wordCount, and roundNumber in refs to preserve them when round finishes
   const timeLimitRef = useRef(timeLimit);
@@ -99,6 +105,15 @@ export default function EventDetailPage() {
       timeLimitRef.current = timeLimit;
       wordCountRef.current = wordCount;
       roundNumberRef.current = roundNumber;
+      // Reset submission state for the new round
+      setHasSubmitted(false);
+      setRoundResultUser(null);
+      setEventStateProgress({
+        correctChars: 0,
+        incorrectChars: 0,
+        totalChars: eventSocket.roundStarted?.text.length ?? 0,
+        typedChars: 0,
+      });
     }
   }, [timeLimit, wordCount, roundNumber, eventSocket.roundStarted]);
 
@@ -107,25 +122,56 @@ export default function EventDetailPage() {
     submitRoundRef.current = submitRound;
   }, [submitRound]);
 
-  // Show toast when round finishes (avoids side-effect during render)
-  const prevRoundFinished = useRef(eventSocket.roundFinished);
-  useEffect(() => {
-    if (
-      eventSocket.roundFinished &&
-      eventSocket.roundFinished !== prevRoundFinished.current
-    ) {
-      toast.info("Round finalizado! Aguardando resultados...");
-      handleFinish({ timeLeft: timeLimit });
-      setEventStateProgress({
-        correctChars: 0,
-        incorrectChars: 0,
-        typedChars: 0,
-      });
-      setRoundResultUser(null);
-      setHasSubmitted(false);
-    }
-    prevRoundFinished.current = eventSocket.roundFinished;
-  }, [eventSocket.roundFinished]);
+  const handleFinish = useCallback(
+    async ({ timeLeft }: { timeLeft: number }) => {
+      if (hasSubmitted || !event) {
+        toast.error("Round ja finalizado!");
+        return;
+      }
+      const timeToSend =
+        (eventSocket.roundStarted?.timeLimit ?? timeLimitRef.current) -
+        timeLeft;
+      console.log("Current round: ", roundNumberRef.current);
+      try {
+        const data = {
+          eventId: event.id,
+          roundNumber: roundNumberRef.current,
+          typedChars: eventStateProgress.typedChars,
+          correctChars: eventStateProgress.correctChars,
+          totalChars: eventStateProgress.totalChars,
+          incorrectChars: eventStateProgress.incorrectChars,
+          completionTime: timeToSend,
+          wordCount: wordCountRef.current,
+          timeLimit: timeLimitRef.current,
+        };
+        toast.success("Round finalizado! Aguardando resultados...");
+
+        console.log("Submitting round results with data:", data);
+        await submitRoundRef.current.mutateAsync(
+          {
+            eventId: event.id,
+            input: data,
+          },
+          {
+            onSuccess: () => {
+              toast.success("Resultados enviados com sucesso!");
+              toast.info(`Resultados enviados! Tempo restante: ${timeLeft}s`);
+              setHasSubmitted(true);
+            },
+          },
+        );
+      } catch (error) {
+        console.error("Error submitting round results 2:", error);
+        handleApiError(error);
+      }
+    },
+    [
+      hasSubmitted,
+      event,
+      eventStateProgress,
+      eventSocket.roundStarted?.timeLimit,
+    ],
+  );
 
   // Handle round results (moved from render to useEffect to prevent infinite loop)
   useEffect(() => {
@@ -144,42 +190,23 @@ export default function EventDetailPage() {
     }
   }, [user, eventSocket.lastResult, hasSubmitted]);
 
-  const handleFinish = useCallback(
-    async ({ timeLeft }: { timeLeft: number }) => {
-      if (hasSubmitted || !event) return;
-      const timeToSend = (eventSocket.roundStarted?.timeLimit ?? timeLimitRef.current) - timeLeft;
-      console.log("Current round: ", roundNumberRef.current);
-      try {
-        const data = {
-          eventId: event.id,
-          roundNumber: roundNumberRef.current,
-          typedChars: eventStateProgress.typedChars,
-          correctChars: eventStateProgress.correctChars,
-          incorrectChars: eventStateProgress.incorrectChars,
-          completionTime: timeToSend,
-          wordCount: wordCountRef.current,
-          timeLimit: timeLimitRef.current,
-        };
-        toast.success("Round finalizado! Aguardando resultados...");
-
-        console.log("Submitting round results with data:", data);
-        await submitRoundRef.current.mutateAsync({
-          eventId: event.id,
-          input: data,
-        }, {
-          onSuccess: () => {
-            toast.success("Resultados enviados com sucesso!");
-            toast.info(`Resultados enviados! Tempo restante: ${timeLeft}s`);
-            setHasSubmitted(true);
-          }
-        });
-      } catch (error) {
-        console.error("Error submitting round results 2:", error);
-        handleApiError(error);
+  // Show toast when round finishes (avoids side-effect during render)
+  const prevRoundFinished = useRef(eventSocket.roundFinished);
+  useEffect(() => {
+    if (
+      eventSocket.roundFinished &&
+      eventSocket.roundFinished !== prevRoundFinished.current
+    ) {
+      toast.info("Round finalizado! Aguardando resultados...");
+      // Force submit if not already submitted (user didn't finish in time)
+      if (!hasSubmitted) {
+        handleFinish({ timeLeft: 0 });
       }
-    },
-    [hasSubmitted, event, eventStateProgress],
-  );
+      // NOTE: state reset (hasSubmitted, eventStateProgress, roundResultUser)
+      // is handled by the roundStarted effect when the next round begins
+    }
+    prevRoundFinished.current = eventSocket.roundFinished;
+  }, [eventSocket.roundFinished, hasSubmitted, handleFinish]);
 
   const sendProgressSocketRef = useRef(eventSocket.sendProgress);
   useEffect(() => {
@@ -188,11 +215,12 @@ export default function EventDetailPage() {
 
   const handleSendProgress = useCallback((data: SendProgressInput) => {
     sendProgressSocketRef.current(data);
-    setEventStateProgress({
+    setEventStateProgress((prev: EventStateProgress) => ({
+      ...prev,
       correctChars: data.correctTypedChars,
       incorrectChars: data.incorrectTypedChars,
       typedChars: data.typedChars,
-    });
+    }));
   }, []);
 
   if (isLoadingEvent) {
@@ -234,7 +262,9 @@ export default function EventDetailPage() {
   const isCreator = event.creatorId === user?.id;
 
   // Consider all users in the event if no one has the INVITED status
-  const allUserInEvent = participants.length > 1 && participants.every((p) => p.status !== ParticipantStatus.INVITED);
+  const allUserInEvent =
+    participants.length > 1 &&
+    participants.every((p) => p.status !== ParticipantStatus.INVITED);
 
   const isPublic = event.type === EventType.PUBLIC;
 
@@ -291,7 +321,6 @@ export default function EventDetailPage() {
   };
 
   if (eventSocket.roundStarted) {
-
     if (roundResultUser && eventSocket.lastResult) {
       return <RoundFinishResults result={roundResultUser} />;
     }
@@ -323,7 +352,6 @@ export default function EventDetailPage() {
       />
     );
   }
-
 
   return (
     <div className="min-h-screen bg-background flex flex-col font-mono text-foreground overflow-x-hidden scanlines">
@@ -406,7 +434,8 @@ export default function EventDetailPage() {
             )}
 
             {isCreator &&
-              event.status === EventStatus.WAITING && allUserInEvent && (
+              event.status === EventStatus.WAITING &&
+              allUserInEvent && (
                 <Button
                   className="w-full h-12 font-mono font-bold bg-primary hover:bg-primary/90 text-primary-foreground group"
                   onClick={handleStartEvent}

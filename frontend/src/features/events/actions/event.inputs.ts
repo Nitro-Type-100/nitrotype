@@ -29,6 +29,7 @@ export const submitRoundResultsSchema = z.object({
   eventId: z.string().uuid(),
   typedChars: z.number(),
   correctChars: z.number(),
+  totalChars: z.number(),
   incorrectChars: z.number(),
   completionTime: z.number(),
   wordCount: z.number(),
