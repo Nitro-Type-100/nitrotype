@@ -1,17 +1,17 @@
 "use client";
 
 import { Suspense, useState, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { CursorGlow } from "@/components/cursor-glow";
 import {
   requestPasswordReset,
   resendVerificationCode,
   resetPassword,
-  verifyEmailCode,
-} from "@/lib/api/endpoints/auth/auth.feature";
-import { passwordSchema } from "@/lib/api/endpoints/auth/auth.schema";
+} from "@/features/auth/actions";
+import { passwordSchema } from "@/features/auth/schema";
 import { ApiRequestError } from "@/lib/api/errors";
+import { useVerifyEmail } from "@/features/auth/hooks/verifyEmail.hook";
 import {
   ShieldCheck,
   ArrowRight,
@@ -25,11 +25,14 @@ import {
 
 function VerifyOtpPageContent() {
   const searchParams = useSearchParams();
-  const email = searchParams.get("email") ?? "";
+  const router = useRouter();
+  const emailParam = searchParams.get("email") ?? "";
   const intent =
     searchParams.get("intent") === "reset-password"
       ? "reset-password"
       : "verify-email";
+  
+  const [email, setEmail] = useState(emailParam);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [timer, setTimer] = useState(60);
   const [newPassword, setNewPassword] = useState("");
@@ -40,8 +43,39 @@ function VerifyOtpPageContent() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isResending, setIsResending] = useState(false);
+  const { isLoading: isVerifying, error: verifyError, success: verifySuccess, verify } = useVerifyEmail();
 
   const isResetFlow = intent === "reset-password";
+
+  // Obter email do sessionStorage se não estiver nos params
+  useEffect(() => {
+    if (!email && typeof window !== "undefined") {
+      const storedEmail = sessionStorage.getItem("activationEmail");
+      if (storedEmail) {
+        setEmail(storedEmail);
+      }
+    }
+  }, [email]);
+
+  // Redirecionar para login se verificação bem-sucedida
+  useEffect(() => {
+    if (verifySuccess && !isResetFlow) {
+      setSuccessMessage("Email verificado com sucesso.");
+      const timer = setTimeout(() => {
+        sessionStorage.removeItem("activationEmail");
+        router.push("/login");
+      }, 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [verifySuccess, isResetFlow, router]);
+
+  // Atualizar erro se houver erro na verificação
+  useEffect(() => {
+    if (verifyError && isSubmitting) {
+      setError(verifyError);
+    }
+  }, [verifyError, isSubmitting]);
+
   const code = otp.join("");
   const backHref = isResetFlow ? "/forgot-password" : "/login";
   const pageTitle = isResetFlow ? "Redefinir Password" : "Verificar Código";
@@ -195,12 +229,7 @@ function VerifyOtpPageContent() {
           response.data.message || "Password actualizada com sucesso.",
         );
       } else {
-        await verifyEmailCode({
-          email,
-          code,
-        });
-
-        setSuccessMessage("Email verificado com sucesso.");
+        await verify(email, code);
       }
     } catch (apiError) {
       if (apiError instanceof ApiRequestError) {

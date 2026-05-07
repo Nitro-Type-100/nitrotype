@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { CursorGlow } from "@/components/cursor-glow";
 import { TerminalAuth } from "@/components/terminal-auth";
@@ -11,12 +12,38 @@ import {
   ChevronLeft,
   Terminal as TerminalIcon,
   Eye,
+  Loader2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useResendVerification } from "@/features/auth/hooks/resendVerification.hook";
+import { useTranslation } from "@/lib/i18n";
 
 export default function ActivateAccountPage() {
+  const router = useRouter();
+  const { t } = useTranslation();
   const [viewMode, setViewMode] = useState<"visual" | "terminal">("visual");
   const [submitted, setSubmitted] = useState(false);
+  const [email, setEmail] = useState("");
+  const { isLoading, error, success, resend } = useResendVerification();
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!email) return;
+
+    await resend(email);
+    
+    if (success || !error) {
+      // Armazenar email na sessão para usar em verify-otp
+      sessionStorage.setItem("activationEmail", email);
+      
+      // Redirecionar para verify-otp
+      setTimeout(() => {
+        router.push("/verify-otp?intent=verify-email");
+      }, 1500);
+    }
+    
+    setSubmitted(true);
+  };
 
   return (
     <main className="relative min-h-screen overflow-hidden scanlines flex flex-col bg-background">
@@ -76,10 +103,7 @@ export default function ActivateAccountPage() {
               {!submitted ? (
                 <form
                   className="space-y-6"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    setSubmitted(true);
-                  }}
+                  onSubmit={handleSubmit}
                 >
                   <div className="space-y-2">
                     <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
@@ -90,31 +114,62 @@ export default function ActivateAccountPage() {
                       <input
                         type="email"
                         required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
                         placeholder="coder@nhc.io"
-                        className="w-full bg-card/40 border border-border rounded-xl py-4 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
+                        disabled={isLoading}
+                        className="w-full bg-card/40 border border-border rounded-xl py-4 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm disabled:opacity-50"
                       />
                     </div>
+                    {error && (
+                      <p className="text-xs text-destructive font-mono mt-2">
+                        ✗ {error}
+                      </p>
+                    )}
                   </div>
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3"
+                    disabled={isLoading}
+                    className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
                   >
-                    SOLICITAR ATIVAÇÃO <ArrowRight className="h-4 w-4" />
+                    {isLoading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        ENVIANDO...
+                      </>
+                    ) : (
+                      <>
+                        SOLICITAR ATIVAÇÃO <ArrowRight className="h-4 w-4" />
+                      </>
+                    )}
                   </button>
                 </form>
               ) : (
                 <div className="space-y-6 text-center">
-                  <div className="p-8 rounded-xl border border-primary/20 bg-primary/5 glass">
-                    <ShieldAlert className="h-10 w-10 text-orange-400 mx-auto mb-4 animate-pulse" />
+                  <div className={cn(
+                    "p-8 rounded-xl border glass",
+                    success
+                      ? "border-primary/20 bg-primary/5"
+                      : "border-destructive/20 bg-destructive/5"
+                  )}>
+                    <ShieldAlert className={cn(
+                      "h-10 w-10 mx-auto mb-4 animate-pulse",
+                      success ? "text-primary" : "text-destructive"
+                    )} />
                     <p className="text-sm text-muted-foreground font-mono leading-relaxed">
-                      Link de ativação reenviado.
+                      {success
+                        ? "Link de ativação reenviado com sucesso."
+                        : error || "Erro ao reenviar o link de ativação."}
                     </p>
                   </div>
                   <button
-                    onClick={() => (window.location.href = "/verify-otp")}
-                    className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setEmail("");
+                    }}
+                    className="w-full rounded-xl bg-secondary py-4 font-mono text-sm font-bold uppercase tracking-widest text-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3"
                   >
-                    VALIDAR AGORA <ArrowRight className="h-4 w-4" />
+                    TENTAR NOVAMENTE <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
               )}

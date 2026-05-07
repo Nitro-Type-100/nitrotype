@@ -19,8 +19,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { TerminalAuth2 } from "@/components/auth/terminal-auth";
-import { SignInInput } from "@/lib/api/endpoints/auth/auth.inputs";
-import { signInSchema } from "@/lib/api/endpoints/auth/auth.schema";
+import { SignInInput } from "@/features/auth/inputs/auth.input";
+import { signInSchema } from "@/features/auth/schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "@/lib/i18n";

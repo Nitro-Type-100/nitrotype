@@ -7,9 +7,9 @@ import { useForm } from "react-hook-form";
 import { CursorGlow } from "@/components/cursor-glow";
 import {
   type ForgotPasswordInput,
-} from "@/lib/api/endpoints/auth/auth.inputs";
-import { requestPasswordReset } from "@/lib/api/endpoints/auth/auth.feature";
-import { forgotPasswordSchema } from "@/lib/api/endpoints/auth/auth.schema";
+} from "@/features/auth/inputs/auth.input";
+import { requestPasswordReset } from "@/features/auth/actions/forgotPassword.action";
+import { forgotPasswordSchema } from "@/features/auth/schema";
 import { ApiRequestError } from "@/lib/api/errors";
 import {
   Mail,
