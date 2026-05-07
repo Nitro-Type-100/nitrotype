@@ -145,7 +145,10 @@ vite.config.ts.timestamp-*
 
 nginx/certs
 
-# ai
+# SGI
+*.nfs*
+
+# AI
 .claude
 .agent
 .gemini
