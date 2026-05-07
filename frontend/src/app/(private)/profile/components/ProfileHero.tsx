@@ -153,7 +153,7 @@ export function ProfileHero({
 
         <div className="flex flex-row sm:flex-col gap-8 sm:gap-4 sm:items-end shrink-0 border-l border-border/40 pl-6 h-full">
           <StatChip label={labels.totalXp} value={(progress?.totalXp || 0).toLocaleString()} accent />
-          <StatChip label={labels.rank} value={`#${progress?.rank || "---"}`} />
+          <StatChip label={labels.rank} value={`# ${user?.rankGlobal || "---"}`} />
           <StatChip label={labels.status} value={user?.status || "OFFLINE"} />
         </div>
       </div>

@@ -80,13 +80,15 @@ export default function EventsPage() {
       <Header />
       <CursorGlow />
       <main className="flex-1 pt-24 pb-12 px-4 md:px-8 max-w-7xl mx-auto w-full">
-        <EventsShowcase
-          totalXp={progress?.totalXp || 0}
-          rank={progress?.rank || 0}
-          totalEvents={progress?.totalEvents || 0}
-          eventsWon={progress?.eventsWon || 0}
-        />
-        <EventsCarousel locale={locale} labels={labels} />
+        <div className="flex flex-col lg:flex-column gap-8">
+          <EventsShowcase
+            totalXp={progress?.totalXp || 0}
+            rank={progress?.rank || 0}
+            totalEvents={progress?.totalEvents || 0}
+            eventsWon={progress?.eventsWon || 0}
+          />
+          <EventsCarousel locale={locale} labels={labels} />
+        </div>
 
         {/* ── MAIN CONTENT GRID ────────────────────────────────────── */}
         <div className="grid grid-cols-1 gap-6 mx-auto mt-12">

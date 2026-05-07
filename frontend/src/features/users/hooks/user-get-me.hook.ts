@@ -6,6 +6,6 @@ export const userGetMeHook = () => {
     return useQuery<UserResponse>({
         queryKey: ["users", "me"],
         queryFn: getMe,
-        enabled: false
+        // enabled: false
     });
 }

@@ -178,6 +178,10 @@ export const {
     async signIn() {
       return;
     },
+    async signOut() {
+      
+      return;
+    }
   },
   logger: {
     debug: () => false,
