@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Timer } from "lucide-react";
+import { AlertCircle, Timer } from "lucide-react";
 import { TypingSection } from "@/lib/api/endpoints/typing/typing.type";
 import { useTranslation } from "@/hooks/use-translation";
+import { useRouter } from "next/navigation";
 
 interface ArenaHeaderProps {
   section: TypingSection;
@@ -10,12 +11,21 @@ interface ArenaHeaderProps {
   currentText: string;
 }
 
+
+
 /**
  * ArenaHeader - Componente responsável por exibir o cabeçalho da arena
  * Contém informações da sessão, timer e barra de progresso
  */
 export function ArenaHeader({ section, timeLeft, input, currentText }: ArenaHeaderProps) {
+  
   const t = useTranslation();
+  const router = useRouter()
+
+  const leaveArena = () => {
+    router.push("/typing");
+  };
+
 
   return (
     <div className="w-full max-w-4xl mb-12 text-center">
@@ -31,6 +41,15 @@ export function ArenaHeader({ section, timeLeft, input, currentText }: ArenaHead
         <span className="text-amber-500 text-4xl font-bold flex items-center gap-2">
           {timeLeft ?? section.timeLimit}s
         </span>
+      </div>
+      <div className="flex items-center gap-2 justify-center mt-4">
+        <button
+          onClick={leaveArena}
+          className="px-8 py-3 rounded-lg border text-center  relative z-10 border-border/40 bg-secondary cursor-pointer text-[10px] font-mono font-bold uppercase tracking-widest hover:border-destructive/40 hover:text-destructive transition-all flex items-center gap-2 group disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {t.leaveArena}{" "}
+          <AlertCircle className="h-4 w-4 group-hover:animate-pulse" />
+        </button>
       </div>
       <div className="w-full h-1 bg-border/20 rounded-full overflow-hidden mt-8 max-w-sm mx-auto">
         <motion.div

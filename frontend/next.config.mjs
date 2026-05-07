@@ -6,7 +6,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  logging:false
+  logging: false
 }
 
 export default nextConfig

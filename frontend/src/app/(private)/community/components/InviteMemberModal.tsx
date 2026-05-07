@@ -267,9 +267,6 @@ export function InviteMemberModal({
                               <p className="font-mono text-xs text-foreground">
                                 {u.name}
                               </p>
-                              <p className="text-[9px] text-muted-foreground">
-                                @{u.username}
-                              </p>
                             </div>
                             <div
                               className={cn(
@@ -299,7 +296,7 @@ export function InviteMemberModal({
                         key={u.id}
                         className="flex items-center gap-1 text-[9px] font-mono bg-card border border-border rounded-full px-2 py-0.5"
                       >
-                        {u.username}
+                        {u.name}
                         <button
                           onClick={() => toggle(u.id)}
                           className="text-muted-foreground hover:text-foreground"

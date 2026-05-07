@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { MessageCircle, Plus, Search, Check } from "lucide-react";
+import { MessageCircle, Plus, Search, Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { InviteMemberModal } from "./InviteMemberModal";
 import { useTranslation } from "@/lib/i18n";
@@ -41,6 +41,7 @@ interface Props {
   onInviteToGroup?: (groupId: string, userIds: string[]) => void;
   onSearchUsers?: (query: string) => Promise<CommunityUser[]>;
   onAcceptInvite?: (code: string) => Promise<void> | void;
+  onRejectInvite?: (code: string) => Promise<void> | void;
   onAddDirectFriends?: (users: CommunityUser[]) => void;
 }
 
@@ -59,6 +60,7 @@ export function CommunitySidebar({
   onInviteToGroup,
   onSearchUsers,
   onAcceptInvite,
+  onRejectInvite,
   onAddDirectFriends,
 }: Props) {
   const { locale } = useTranslation();
@@ -112,6 +114,11 @@ export function CommunitySidebar({
     setSearchingUsers(true);
 
     const timeoutId = window.setTimeout(() => {
+      if (!onSearchUsers) {
+        setSearchResults([]);
+        setSearchingUsers(false);
+        return;
+      }
       void onSearchUsers(normalizedQuery)
         .then((results) => {
           if (searchRequestIdRef.current !== requestId) return;
@@ -248,9 +255,6 @@ export function CommunitySidebar({
                         <p className="font-mono text-xs text-foreground truncate">
                           {user.name}
                         </p>
-                        <p className="text-[10px] text-muted-foreground/70 truncate">
-                          @{user.username}
-                        </p>
                       </div>
                       <span className="text-[9px] font-mono text-primary shrink-0">
                         {dmUserIds.has(user.id) ? labels.openDm : labels.startDm}
@@ -332,13 +336,23 @@ export function CommunitySidebar({
                 </div>
                 <button
                   onClick={() => {
-                    void onAcceptInvite?.(invite.code);
+                    Promise.resolve(onAcceptInvite?.(invite.code)).catch(() => {});
                   }}
                   className="inline-flex items-center gap-1 px-1.5 py-1 rounded-sm border border-primary/30 text-primary hover:bg-primary/10 transition-colors"
                   title={labels.acceptInvite}
                 >
                   <Check className="h-3 w-3" />
                   <span className="text-[9px] font-mono">{labels.acceptInvite}</span>
+                </button>
+                <button
+                  onClick={() => {
+                    Promise.resolve(onRejectInvite?.(invite.code)).catch(() => {});
+                  }}
+                  className="inline-flex items-center gap-1 px-1.5 py-1 rounded-sm border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors shrink-0"
+                  title="Recusar"
+                >
+                  <X className="h-3 w-3" />
+                  <span className="text-[9px] font-mono">Recusar</span>
                 </button>
               </div>
             ))

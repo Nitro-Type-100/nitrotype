@@ -15,6 +15,7 @@ import {
   inviteToChannel,
   getMyInvites,
   acceptInvite,
+  rejectInvite,
   getDMConversations,
   createOrOpenDM,
   getDMMessages,
@@ -179,6 +180,12 @@ export async function fetchAcceptInvite(code: string) {
   const response = await acceptInvite(code);
   if (!response.success) throw new Error("Falha ao aceitar convite");
   return response.data;
+}
+
+export async function fetchRejectInvite(code: string) {
+  const response = await rejectInvite(code);
+  if (!response.success) throw new Error("Falha ao rejeitar convite");
+  return response.success;
 }
 
 // ─── DMs ─────────────────────────────────────────────────────────────

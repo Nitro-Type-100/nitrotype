@@ -97,9 +97,20 @@ export function ChannelView({
       .slice(0, 6);
   }, [mentionCandidates, mentionTarget]);
 
+  const prevLengthRef = useRef(localMessages.length);
+  const lastChannelIdRef = useRef(channelId);
+
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [localMessages]);
+    const isNewChannel = channelId !== lastChannelIdRef.current;
+    const isNewMessage = localMessages.length > prevLengthRef.current;
+
+    if (isNewChannel || isNewMessage) {
+      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    lastChannelIdRef.current = channelId;
+    prevLengthRef.current = localMessages.length;
+  }, [localMessages.length, channelId]);
 
   useEffect(() => {
     if (!emojiPickerOpen) return;

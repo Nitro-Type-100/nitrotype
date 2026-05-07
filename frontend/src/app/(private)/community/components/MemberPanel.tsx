@@ -24,6 +24,7 @@ interface Props {
   channelDescription: string;
   memberCount?: number;
   isPrivate: boolean;
+  isPlatformManaged?: boolean;
   onRoleChange?: (memberId: string, newRole: MemberRole) => Promise<void> | void;
   onRemoveMember?: (memberId: string) => Promise<void> | void;
   onBanMember?: (memberId: string) => Promise<void> | void;
@@ -38,6 +39,7 @@ export function MemberPanel({
   channelDescription,
   memberCount,
   isPrivate,
+  isPlatformManaged = false,
   onRoleChange,
   onRemoveMember,
   onBanMember,
@@ -55,9 +57,10 @@ export function MemberPanel({
   }, [initialMembers]);
 
   const canManage =
-    currentUserRole === "GROUP_OWNER" ||
-    currentUserRole === "GROUP_ADMIN" ||
-    currentUserRole === "MASTER_ADMIN";
+    (currentUserRole === "GROUP_OWNER" ||
+     currentUserRole === "GROUP_ADMIN" ||
+     currentUserRole === "MASTER_ADMIN") &&
+    (!isPlatformManaged || currentUserRole === "MASTER_ADMIN");
 
   const online = members.filter(
     (m) => m.status === "online" || m.status === "dnd",
@@ -102,7 +105,7 @@ export function MemberPanel({
             <span className="font-mono text-xs font-bold text-foreground">
               {channelName}
             </span>
-            {onEditChannel && canManage && (
+            {onEditChannel && canManage && !isPlatformManaged && (
               <button
                 onClick={onEditChannel}
                 className="p-1 rounded-sm hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors ml-auto"

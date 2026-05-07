@@ -53,16 +53,7 @@ export function MemberPanelRow({
           </span>
           {roleIcon(member.role)}
         </div>
-        {member.username && (
-          <span className="text-[9px] text-muted-foreground/80 truncate block">
-            @{member.username}
-          </span>
-        )}
-        {member.badge && (
-          <span className="text-[9px] text-muted-foreground">
-            {member.badge}
-          </span>
-        )}
+
       </div>
       {showManage && (
         <button

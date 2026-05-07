@@ -110,7 +110,7 @@ export default function Home() {
 
                   <div className="flex flex-wrap gap-4">
                     <Link
-                      href="/practice"
+                      href="/typing"
                       className="rounded-lg group flex items-center gap-3 border-2 border-primary bg-primary text-primary-foreground px-8 py-4 font-display text-sm tracking-wider transition-all hover:bg-transparent hover:text-primary"
                     >
                       START TYPING

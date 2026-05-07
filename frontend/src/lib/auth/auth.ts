@@ -134,12 +134,9 @@ export const {
           avatarUrl: avatarUrl ?? undefined,
         });
         if (!res.success || !res.data) {
-          console.log("ERROR!!!");
-          console.log(res);
           return false;
         }
 
-        console.log("Response Data:", res.data);
         await forwardCookiesToBrowser(res._rawHeaders);
         user.id = res.data.user.id.toString();
         user.role = res.data.user.role;
@@ -148,8 +145,6 @@ export const {
 
         return true;
       } catch (error) {
-        console.log("ERROR!!!");
-        console.log(error);
         return false;
       }
     },
@@ -184,11 +179,10 @@ export const {
       return;
     },
   },
-  // logger: {
-  //   error: console.error,
-  //   warn: console.warn,
-  //   info: console.info,
-  //   debug: console.debug,
-  // },
-  // debug: true,
+  logger: {
+    debug: () => false,
+    info: () => false,
+    warn: () => false,
+    error: () => false,
+  },
 });

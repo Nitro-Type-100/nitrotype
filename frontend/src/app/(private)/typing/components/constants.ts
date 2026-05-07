@@ -52,7 +52,6 @@ export interface Labels {
   sessionIntegrityDescription: string;
   experienceAndScore: string;
   experienceXp: string;
-  sessionScore: string;
   back: string;
   creating: string;
   repeat: string;
@@ -62,6 +61,7 @@ export interface Labels {
   duration: string;
   soloPractice: string;
   soloSession: string;
+  leaveArena: string;
 };
 
 export const labelsByLocale = {
@@ -75,7 +75,7 @@ export const labelsByLocale = {
     codeCategory: "Categoria de Código",
     difficulty: "Nível de Dificuldade",
     startSolo: "Inicializar Solo",
-    challengeFriends: "Desafiar Amigos",
+    challengeFriends: "Jogar com Amigos",
     accuracyMap: "Mapa de Precisão",
     accuracySubtitle: "Últimas sessões e pontos fracos do teclado técnico",
     problematic: "Problemático",
@@ -118,7 +118,6 @@ export const labelsByLocale = {
     sessionIntegrityDescription: "Estado geral de conclusão e saúde da sessão.",
     experienceAndScore: "Experiência e Pontuação",
     experienceXp: "Experiência XP",
-    sessionScore: "Pontuação da Sessão",
     back: "Voltar",
     creating: "Criando...",
     repeat: "Repetir",
@@ -129,6 +128,7 @@ export const labelsByLocale = {
     duration: "Duração",
     soloPractice: "PRÁTICA SOLO",
     soloSession: "SESSÃO SOLO",
+    leaveArena: "Abandonar Arena",
   },
   en: {
     module: "Module 1",
@@ -140,7 +140,7 @@ export const labelsByLocale = {
     codeCategory: "Code Category",
     difficulty: "Difficulty Level",
     startSolo: "Start Solo",
-    challengeFriends: "Challenge Friends",
+    challengeFriends: "Play with Friends",
     accuracyMap: "Accuracy Map",
     accuracySubtitle:
       "Recent sessions and weak points on the technical keyboard",
@@ -184,7 +184,6 @@ export const labelsByLocale = {
     sessionIntegrityDescription: "Overall session completion and health status.",
     experienceAndScore: "Experience & Score",
     experienceXp: "Experience XP",
-    sessionScore: "Session Score",
     back: "Back",
     creating: "Creating...",
     repeat: "Repeat",
@@ -195,6 +194,7 @@ export const labelsByLocale = {
     duration: "Duration",
     soloPractice: "SOLO PRACTICE",
     soloSession: "SOLO SESSION",
+    leaveArena: "Leave Arena",
   },
   fr: {
     module: "Module 1",
@@ -206,7 +206,7 @@ export const labelsByLocale = {
     codeCategory: "Catégorie de code",
     difficulty: "Niveau de difficulté",
     startSolo: "Démarrer solo",
-    challengeFriends: "Défier des amis",
+    challengeFriends: "Jouer avec des amis",
     accuracyMap: "Carte de précision",
     accuracySubtitle:
       "Sessions récentes et points faibles du clavier technique",
@@ -250,7 +250,6 @@ export const labelsByLocale = {
     sessionIntegrityDescription: "État général d'achèvement et de santé de la session.",
     experienceAndScore: "Expérience et Score",
     experienceXp: "Expérience XP",
-    sessionScore: "Score de Session",
     back: "Retour",
     creating: "Création...",
     repeat: "Répéter",
@@ -261,6 +260,7 @@ export const labelsByLocale = {
     duration: "Durée",
     soloPractice: "PRATIQUE SOLO",
     soloSession: "SESSION SOLO",
+    leaveArena: "Quitter l'Arène",
   },
 } as const;
 

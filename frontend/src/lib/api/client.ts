@@ -31,6 +31,7 @@ export async function apiFetch<T>(
     // Session expired: backend returns 401 for auth, or 404 specifically for the user profile
     if (res.status === 401 || (res.status === 404 && path === "/users/me")) {
       handleSessionExpired();
+      return undefined as unknown as T;
     }
 
     throw new ApiRequestError(

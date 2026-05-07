@@ -183,6 +183,12 @@ export function acceptInvite(code: string) {
   });
 }
 
+export function rejectInvite(code: string) {
+  return apiFetch<{ success: boolean }>(`/community/invites/${code}/reject`, {
+    method: "POST",
+  });
+}
+
 // ─── DMs ─────────────────────────────────────────────────────────────
 
 export function getDMConversations() {

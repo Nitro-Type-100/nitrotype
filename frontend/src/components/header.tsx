@@ -31,8 +31,8 @@ export function Header() {
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const pathname = usePathname();
   const { data: session, status } = useSession();
-  const user = userGetMeHook();
-  const avatarUrl = user?.data?.data.avatarUrl
+  const { data: user, refetch: refetchUser, error } = userGetMeHook();
+  const avatarUrl = user?.data?.avatarUrl
 
 
   const isActive = (href: string) => {
@@ -57,18 +57,18 @@ export function Header() {
     const API_URL = process.env.NEXT_PUBLIC_API_URL;
     if (!API_URL) return;
 
-    fetch(`${API_URL}/users/me`, {
-      credentials: "include",
-      headers: { "Content-Type": "application/json" },
-    })
-      .then((res) => {
-        if (!res.ok && (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 500)) {
-          signOut({ callbackUrl: "/login" });
-        }
-      })
-      .catch(() => {
-        // Network error — don't force logout
-      });
+    // fetch(`${API_URL}/users/me`, {
+    //   credentials: "include",
+    //   headers: { "Content-Type": "application/json" },
+    // })
+    //   .then((res) => {
+    //     if (!res.ok && (res.status === 401 || res.status === 403 || res.status === 404 || res.status === 500)) {
+    //       signOut({ callbackUrl: "/login" });
+    //     }
+    //   })
+    //   .catch(() => {
+    //     // Network error — don't force logout
+    //   });
   }, [status]);
 
   return (
@@ -107,8 +107,8 @@ export function Header() {
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/50",
                     hoveredIndex === index &&
-                      !isActive(item.href) &&
-                      "text-foreground",
+                    !isActive(item.href) &&
+                    "text-foreground",
                   )}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
@@ -129,7 +129,7 @@ export function Header() {
                     className={cn(
                       "transition-transform duration-200",
                       (hoveredIndex === index || isActive(item.href)) &&
-                        "translate-x-2",
+                      "translate-x-2",
                     )}
                   >
                     {item.label}

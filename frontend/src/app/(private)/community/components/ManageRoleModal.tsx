@@ -201,9 +201,6 @@ export function ManageRoleModal({
                     <p className="font-mono text-xs font-bold text-foreground">
                       {member.name}
                     </p>
-                    <p className="text-[10px] font-mono text-muted-foreground">
-                      @{member.username}
-                    </p>
                   </div>
                   <div className="ml-auto">
                     <span
@@ -313,14 +310,7 @@ export function ManageRoleModal({
                     <div className="flex items-center gap-2">
                       {!confirmAction ? (
                         <>
-                          <button
-                            onClick={() => setConfirmAction("remove")}
-                            disabled={isSubmitting}
-                            className="flex items-center gap-1.5 px-3 py-2 rounded-sm border border-destructive/30 text-destructive text-[10px] font-mono hover:bg-destructive/10 transition-colors disabled:opacity-50"
-                          >
-                            <UserMinus className="h-3.5 w-3.5" />
-                            {labels.remove}
-                          </button>
+
                           {onBan && (
                             <button
                               onClick={() => setConfirmAction("ban")}
