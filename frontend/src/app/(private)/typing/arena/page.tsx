@@ -239,22 +239,6 @@ function ArenaContent() {
     }
   };
 
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    // Permite scroll apenas dentro da caixa de texto
-    if (textContainerRef.current) {
-      const container = textContainerRef.current;
-      const isScrollable = container.scrollHeight > container.clientHeight;
-
-      if (isScrollable) {
-        // Se há mais conteúdo que o visível, permite scroll normal
-        return;
-      } else {
-        // Se não há scroll necessário, bloqueia o scroll da página
-        e.preventDefault();
-      }
-    }
-  };
-
   const handleInput = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
     processInputChange(e.target.value, input);
   };
