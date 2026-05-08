@@ -25,23 +25,23 @@ export default function ActivateAccountPage() {
   const [submitted, setSubmitted] = useState(false);
   const [email, setEmail] = useState("");
   const { isLoading, error, success, resend } = useResendVerification();
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!email) return;
 
     await resend(email);
-    
     if (success || !error) {
       // Armazenar email na sessão para usar em verify-otp
       sessionStorage.setItem("activationEmail", email);
-      
+
       // Redirecionar para verify-otp
       setTimeout(() => {
-        router.push("/verify-otp?intent=verify-email");
+        router.push(
+          `/verify-otp?intent=verify-email&email=${encodeURIComponent(email)}`,
+        );
       }, 1500);
     }
-    
+
     setSubmitted(true);
   };
 
@@ -55,7 +55,7 @@ export default function ActivateAccountPage() {
           className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
         >
           <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          VOLTAR AO LOGIN
+          VOLTAR AO LOGIN xxxxxxxxxx
         </Link>
       </div>
 
@@ -65,9 +65,7 @@ export default function ActivateAccountPage() {
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-orange-500/10 border border-orange-500/20 mb-4 mx-auto">
               <ShieldAlert className="h-6 w-6 text-orange-500" />
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-gradient">
-              Ativação
-            </h1>
+            <h1 className="text-3xl font-bold tracking-tight">Ativação</h1>
             <p className="text-sm text-muted-foreground font-mono italic text-center">
               Revalida a tua conta no 42 NHC
             </p>
@@ -101,10 +99,7 @@ export default function ActivateAccountPage() {
           {viewMode === "visual" ? (
             <div className="space-y-6">
               {!submitted ? (
-                <form
-                  className="space-y-6"
-                  onSubmit={handleSubmit}
-                >
+                <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="space-y-2">
                     <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
                       Email de Registo
@@ -146,16 +141,20 @@ export default function ActivateAccountPage() {
                 </form>
               ) : (
                 <div className="space-y-6 text-center">
-                  <div className={cn(
-                    "p-8 rounded-xl border glass",
-                    success
-                      ? "border-primary/20 bg-primary/5"
-                      : "border-destructive/20 bg-destructive/5"
-                  )}>
-                    <ShieldAlert className={cn(
-                      "h-10 w-10 mx-auto mb-4 animate-pulse",
-                      success ? "text-primary" : "text-destructive"
-                    )} />
+                  <div
+                    className={cn(
+                      "p-8 rounded-xl border glass",
+                      success
+                        ? "border-primary/20 bg-primary/5"
+                        : "border-destructive/20 bg-destructive/5",
+                    )}
+                  >
+                    <ShieldAlert
+                      className={cn(
+                        "h-10 w-10 mx-auto mb-4 animate-pulse",
+                        success ? "text-primary" : "text-destructive",
+                      )}
+                    />
                     <p className="text-sm text-muted-foreground font-mono leading-relaxed">
                       {success
                         ? "Link de ativação reenviado com sucesso."

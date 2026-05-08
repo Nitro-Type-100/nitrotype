@@ -26,6 +26,7 @@ export class AuthPasswordController {
     private readonly resetPassword: ResetPasswordService,
   ) {}
 
+  @Public()
   @Post("forgot")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "Solicitar reset de password" })
