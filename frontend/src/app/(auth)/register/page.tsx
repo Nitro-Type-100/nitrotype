@@ -26,6 +26,8 @@ import {
 } from "@/features/auth/inputs/register.input";
 import { useRegister } from "@/features/auth/hooks/use-register";
 import { ApiClientError } from "@/features/apiClient";
+import { ChangeLocale } from "@/components/change-locale";
+import { useTranslation } from "@/lib/i18n";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -34,6 +36,7 @@ export default function RegisterPage() {
   const [apiError, setApiError] = useState<string | null>(null);
   const [apiMessage, setApiMessage] = useState<string | null>(null);
   const registerMutation = useRegister();
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -75,18 +78,20 @@ export default function RegisterPage() {
           className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
         >
           <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          VOLTAR AO DASHBOARD
+          {t("auth.back_to_dashboard")}
         </Link>
       </div>
+
+      <ChangeLocale />
 
       <div className="flex-1 flex flex-col items-center justify-center px-4 relative z-10">
         <div className="w-full max-w-md space-y-8 animate-fade-in-up">
           <div className="text-center space-y-2">
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl ">
-              Criar Conta
+              {t("auth.register")}
             </h1>
             <p className="text-sm text-muted-foreground font-mono">
-              Inicia o teu percurso no 42 NHC
+              {t("auth.register2.start_your_journey")}
             </p>
           </div>
 
@@ -100,7 +105,7 @@ export default function RegisterPage() {
                   : "border-border bg-card/40 text-muted-foreground",
               )}
             >
-              <Eye className="h-3 w-3" /> Visual
+              <Eye className="h-3 w-3" /> {t("auth.register2.visual")}
             </button>
             <button
               onClick={() => setViewMode("terminal")}
@@ -111,7 +116,7 @@ export default function RegisterPage() {
                   : "border-border bg-card/40 text-muted-foreground",
               )}
             >
-              <TerminalIcon className="h-3 w-3" /> Terminal
+              <TerminalIcon className="h-3 w-3" /> {t("auth.register2.terminal")}
             </button>
           </div>
 
@@ -120,7 +125,7 @@ export default function RegisterPage() {
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="space-y-2">
                   <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
-                    Nome
+                    {t("auth.register2.name")}
                   </label>
                   <div className="relative">
                     <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -138,7 +143,7 @@ export default function RegisterPage() {
 
                 <div className="space-y-2">
                   <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
-                    Email
+                    {t("auth.register2.email")}
                   </label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -156,7 +161,7 @@ export default function RegisterPage() {
 
                 <div className="space-y-2">
                   <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
-                    Senha
+                    {t("auth.register2.password")}
                   </label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -192,7 +197,7 @@ export default function RegisterPage() {
                 >
                   {isSubmitting || registerMutation.isPending
                     ? "A processar..."
-                    : "Registar & Validar"}
+                    : t("auth.register2.registerAndVlidate")}
                 </button>
                 {apiError && (
                   <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs font-mono text-red-400">
@@ -212,7 +217,7 @@ export default function RegisterPage() {
                 </div>
                 <div className="relative flex justify-center text-[10px] uppercase">
                   <span className="bg-background px-2 text-muted-foreground font-mono">
-                    ou registar com
+                    {t("auth.register2.or_register_with")}
                   </span>
                 </div>
               </div>
@@ -231,12 +236,12 @@ export default function RegisterPage() {
 
               <div className="text-center pt-2">
                 <p className="text-xs text-muted-foreground font-mono">
-                  Já tens conta?{" "}
+                  {t("auth.register2.already_have_account")}{" "}
                   <Link
                     href="/login"
                     className="text-primary font-bold hover:underline"
                   >
-                    Iniciar Sessão
+                    {t("auth.register2.login_here")}
                   </Link>
                 </p>
               </div>
@@ -244,8 +249,7 @@ export default function RegisterPage() {
               <div className="p-4 rounded-lg bg-primary/5 border border-primary/20 flex gap-3">
                 <ShieldCheck className="h-5 w-5 text-primary shrink-0" />
                 <p className="text-[10px] leading-relaxed text-muted-foreground">
-                  Após o registo, enviaremos um código OTP para validar a tua
-                  identidade.
+                  {t("auth.register2.message")}
                 </p>
               </div>
             </div>

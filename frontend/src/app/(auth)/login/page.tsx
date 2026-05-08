@@ -25,10 +25,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "@/lib/i18n";
 import { AUTH_ERROR_CODES } from "@/lib/auth/credentials-errors";
+import { ChangeLocale } from "@/components/change-locale";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { t, locale, setLocale } = useTranslation();
+  const { t } = useTranslation();
   const [viewMode, setViewMode] = useState<"visual" | "terminal">("visual");
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -89,7 +90,8 @@ export default function LoginPage() {
         </Link>
       </div>
 
-      <div className="absolute top-6 right-6 z-20 flex gap-2">
+      {/* locale translation */}
+      {/* <div className="absolute top-6 right-6 z-20 flex gap-2">
         <button
           onClick={() => setLocale("pt")}
           className={cn(
@@ -123,7 +125,9 @@ export default function LoginPage() {
         >
           FR
         </button>
-      </div>
+      </div> */}
+      <ChangeLocale />
+
 
       <div className="grid min-h-svh lg:grid-cols-2">
         <div className="flex-1 flex flex-col items-center justify-center px-4 relative z-10">
