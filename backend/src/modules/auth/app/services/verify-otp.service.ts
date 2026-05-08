@@ -17,7 +17,7 @@ export class VerifyOtpService {
     const user = await this.userRepo.findByEmail(email);
     if (!user) throw new UnauthorizedException("Utilizador não encontrado");
 
-    if (user.isActive())
+    if (user.isEmailVerified())
       throw new UnauthorizedException("Utilizador já verificado");
 
     const verification = await this.verificationRepo.findByIdentifier(email);

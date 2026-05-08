@@ -2,6 +2,7 @@ const IS_SERVER = typeof window === "undefined";
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL;
 export const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL;
+export const PRIVATE_API_URL = process.env.NEXT_PRIVATE_API_URL;
 
 /**
  * Parses SOCKET_URL (e.g. "https://localhost:3000/backend") into:

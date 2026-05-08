@@ -136,6 +136,10 @@ export class UserEntity extends BaseEntity {
     return this.props.status === UserStatus.SUSPENDED;
   }
 
+  isEmailVerified(): boolean {
+    return this.props.emailVerified === true;
+  }
+
   verifyEmail(): void {
     this.props.emailVerified = true;
     this.props.status = UserStatus.ACTIVE;

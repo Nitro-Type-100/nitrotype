@@ -7,13 +7,15 @@ import { authConfig } from "./auth.config";
 import {
   signInEmail,
   signInProvider,
-} from "../api/endpoints/auth/auth.feature";
+} from "@/features/auth/queries/auth.query";
 import { forwardCookiesToBrowser } from "../api/helpers/forward-cookies.helper";
 import { ApiRequestError } from "../api/errors";
 import {
   EmailNotVerifiedError,
   InvalidCredentialsError,
 } from "./credentials-errors";
+import { logoutAction } from "@/features/auth/actions/logout.action";
+import { cookies } from "next/dist/server/request/cookies";
 
 const PROVIDER_MAP = {
   google: "google",
@@ -179,7 +181,18 @@ export const {
       return;
     },
     async signOut() {
-      
+      try {
+        const res = await logoutAction();
+         const cookieStore = await cookies();
+        // Limpa todos os cookies
+        for (const cookie of cookieStore.getAll()) {
+          cookieStore.delete(cookie.name);
+        }
+        console.log("Logout successful on API: ", res);
+
+      } catch (error) {
+        console.error("Erro ao fazer logout na API:", error);
+      }
       return;
     }
   },

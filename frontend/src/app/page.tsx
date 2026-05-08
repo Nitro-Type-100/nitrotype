@@ -16,6 +16,7 @@ import {
   generateWebsiteStructuredData,
   generatePersonStructuredData,
 } from "@/lib/structured-data";
+import { HeaderPublic } from "@/components/header-public";
 
 const features = [
   {
@@ -75,7 +76,7 @@ export default function Home() {
       <main className="relative min-h-screen overflow-hidden scanlines">
         <CursorGlow />
         <div className="relative z-10">
-          <Header />
+          <HeaderPublic />
 
           <div className="pt-16">
             {/* Hero */}
