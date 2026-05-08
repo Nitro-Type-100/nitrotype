@@ -11,7 +11,14 @@ interface ArenaHeaderProps {
   currentText: string;
 }
 
-
+/**
+ * Formata tempo em segundos para formato MM:SS
+ */
+function formatTime(seconds: number): string {
+  const minutes = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${minutes === 0 ? "" : `${minutes}:`}${secs.toString().padStart(2, "0")}s`;
+}
 
 /**
  * ArenaHeader - Componente responsável por exibir o cabeçalho da arena
@@ -26,6 +33,8 @@ export function ArenaHeader({ section, timeLeft, input, currentText }: ArenaHead
     router.push("/typing");
   };
 
+  // Usar timeLeft se disponível, caso contrário usar timeLimit
+  const displayTime = timeLeft !== null ? timeLeft : section.timeLimit;
 
   return (
     <div className="w-full max-w-4xl mb-12 text-center">
@@ -39,7 +48,7 @@ export function ArenaHeader({ section, timeLeft, input, currentText }: ArenaHead
       <div className="pt-4 border-t border-border/10 flex items-center gap-2 justify-center">
         <Timer className="h-10 w-10 text-amber-500" />
         <span className="text-amber-500 text-4xl font-bold flex items-center gap-2">
-          {timeLeft ?? section.timeLimit}s
+          {formatTime(displayTime)}
         </span>
       </div>
       <div className="flex items-center gap-2 justify-center mt-4">
