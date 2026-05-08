@@ -73,7 +73,7 @@ export default function ForgotPasswordPage() {
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/20 mb-4 mx-auto">
               <ShieldAlert className="h-6 w-6 text-primary" />
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-gradient">
+            <h1 className="text-3xl font-bold tracking-tight ">
               Recuperação
             </h1>
             <p className="text-sm text-muted-foreground font-mono max-w-sm mx-auto">

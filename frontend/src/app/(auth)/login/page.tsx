@@ -129,7 +129,7 @@ export default function LoginPage() {
         <div className="flex-1 flex flex-col items-center justify-center px-4 relative z-10">
           <div className="w-full max-w-md space-y-8 animate-fade-in-up">
             <div className="text-center space-y-2">
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-gradient">
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
                 {t("auth.login_title")}
               </h1>
               <p className="text-sm text-muted-foreground font-mono">
