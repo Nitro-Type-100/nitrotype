@@ -25,7 +25,7 @@ export class VerifyOtpService {
     if (!verification)
       throw new UnauthorizedException("OTP não encontrado ou já usado");
     if (verification.isExpired()) {
-      await this.verificationRepo.delete(verification.id);
+      await this.verificationRepo.deleteByIdentifier(email);
       throw new UnauthorizedException("OTP expirado — solicita um novo");
     }
     if (verification.value !== code)

@@ -55,7 +55,7 @@ export default function ActivateAccountPage() {
           className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
         >
           <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          VOLTAR AO LOGIN xxxxxxxxxx
+          VOLTAR AO LOGIN
         </Link>
       </div>
 
