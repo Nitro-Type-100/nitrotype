@@ -6,7 +6,7 @@ import { X, UserPlus, Search, Check, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
 import type { CommunityUser } from "@/data/community-mock";
-import { addFriendLabelsByLocale } from "./add-friend.labels";
+import { addFriendLabelsByLocale } from "../locates/add-friend.labels";
 
 interface Props {
   open: boolean;

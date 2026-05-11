@@ -4,8 +4,8 @@ import { Settings } from "lucide-react";
 import type { CommunityMember } from "@/data/community-mock";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
-import { memberPanelLabelsByLocale } from "./member-panel.labels";
-import { roleIcon, statusColor } from "./member-panel.utils";
+import { memberPanelLabelsByLocale } from "../locates/member-panel.labels";
+import { roleIcon, statusColor } from "../lib/member-panel.utils";
 
 interface MemberPanelRowProps {
   member: CommunityMember;

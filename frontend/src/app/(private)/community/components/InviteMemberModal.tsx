@@ -6,7 +6,7 @@ import { X, UserPlus, Search, Link2, Check, Copy, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
 import type { CommunityUser } from "@/data/community-mock";
-import { inviteMemberLabelsByLocale } from "./invite-member.labels";
+import { inviteMemberLabelsByLocale } from "../locates/invite-member.labels";
 
 interface Props {
   open: boolean;
@@ -46,10 +46,10 @@ export function InviteMemberModal({
     () =>
       normalizedQuery
         ? users.filter(
-            (u) =>
-              u.name.toLowerCase().includes(normalizedQuery) ||
-              u.username.toLowerCase().includes(normalizedQuery),
-          )
+          (u) =>
+            u.name.toLowerCase().includes(normalizedQuery) ||
+            u.username.toLowerCase().includes(normalizedQuery),
+        )
         : users,
     [normalizedQuery, users],
   );

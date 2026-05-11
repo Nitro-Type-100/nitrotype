@@ -4,13 +4,13 @@ import type { CommunityMessage, MemberRole } from "@/data/community-mock";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { useTranslation } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
-import { channelViewLabelsByLocale } from "./channel-view.labels";
+import { channelViewLabelsByLocale } from "../locates/channel-view.labels";
 import {
   type MentionCandidate,
   type MentionTarget,
   type MessageAttachment,
   type RenderMessage,
-} from "./channel-view.types";
+} from "../lib/channel-view.types";
 import { ChannelViewHeader } from "./ChannelViewHeader";
 import { ChannelMessageFeed } from "./ChannelMessageFeed";
 import { ChannelComposer } from "./ChannelComposer";

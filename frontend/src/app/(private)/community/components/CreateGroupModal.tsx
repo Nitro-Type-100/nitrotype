@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Lock, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
-import { createGroupLabelsByLocale } from "./create-group.labels";
+import { createGroupLabelsByLocale } from "../locates/create-group.labels";
 
 interface Props {
   open: boolean;

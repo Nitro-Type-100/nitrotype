@@ -12,9 +12,9 @@ import type { CommunityMember, MemberRole } from "@/data/community-mock";
 import { useEffect, useState } from "react";
 import { ManageRoleModal } from "./ManageRoleModal";
 import { useTranslation } from "@/lib/i18n";
-import { memberPanelLabelsByLocale } from "./member-panel.labels";
+import { memberPanelLabelsByLocale } from "../locates/member-panel.labels";
 import { MemberPanelRow } from "./MemberPanelRow";
-import { roleBadgeClass } from "./member-panel.utils";
+import { roleBadgeClass } from "../lib/member-panel.utils";
 
 interface Props {
   members: CommunityMember[];
@@ -58,8 +58,8 @@ export function MemberPanel({
 
   const canManage =
     (currentUserRole === "GROUP_OWNER" ||
-     currentUserRole === "GROUP_ADMIN" ||
-     currentUserRole === "MASTER_ADMIN") &&
+      currentUserRole === "GROUP_ADMIN" ||
+      currentUserRole === "MASTER_ADMIN") &&
     (!isPlatformManaged || currentUserRole === "MASTER_ADMIN");
 
   const online = members.filter(

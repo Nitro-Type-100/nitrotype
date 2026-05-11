@@ -1,14 +1,14 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { CommunitySidebar } from "./CommunitySidebar";
-import { ChannelView } from "./ChannelView";
-import { MemberPanel } from "./MemberPanel";
-import { CreateGroupModal } from "./CreateGroupModal";
-import { EditGroupModal } from "./EditGroupModal";
+import { CommunitySidebar } from "../components/CommunitySidebar";
+import { ChannelView } from "../components/ChannelView";
+import { MemberPanel } from "../components/MemberPanel";
+import { CreateGroupModal } from "../components/CreateGroupModal";
+import { EditGroupModal } from "../components/EditGroupModal";
 import { Header } from "@/components/header";
 import { MessageCircle, ArrowLeft } from "lucide-react";
-import { useCommunityPageController } from "./useCommunityPageController";
+import { useCommunityPageController } from "../lib/useCommunityPageController";
 
 export default function CommunityPageClient() {
   const {

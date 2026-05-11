@@ -10,8 +10,8 @@ import { formatMessageTime } from "@/data/community-mock";
 import {
   channelViewEmojiGroups,
   channelViewLabelsByLocale,
-} from "./channel-view.labels";
-import type { RenderMessage } from "./channel-view.types";
+} from "../locates/channel-view.labels";
+import type { RenderMessage } from "../lib/channel-view.types";
 
 interface ChannelMessageBubbleProps {
   msg: RenderMessage;
