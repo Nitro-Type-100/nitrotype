@@ -9,6 +9,7 @@ import { userGetMeHook } from "@/features/users/hooks/user-get-me.hook";
 import { useUserResults } from "@/hooks/use-typing";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useState } from "react";
+import { Footer } from "@/components/footer";
 
   
 // ─── components ───────────────────────────────────────────────────────────────
@@ -81,6 +82,7 @@ export default function Profile() {
           moduleNames={moduleNames}
         />
       </div>
+      <Footer />
     </div>
   );
 }
