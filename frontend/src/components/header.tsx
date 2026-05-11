@@ -210,7 +210,11 @@ export function Header() {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <User className="h-4 w-4 text-primary" />
+                      <img
+                        src="/default-image.png"
+                        alt="Default Avatar"
+                        className="h-full w-full object-cover opacity-50"
+                      />
                     )}
                   </div>
                   <ChevronDown

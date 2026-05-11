@@ -16,7 +16,7 @@ import { useTranslation } from "@/lib/i18n";
 export default function RankingPage() {
   const { data, isLoading, isError } = useGetRankingGlobal();
   const { t, locale } = useTranslation();
-  
+
   const ranking = data?.data || [];
   const topThree = ranking.slice(0, 3);
   const remaining = ranking.slice(3);
@@ -43,7 +43,7 @@ export default function RankingPage() {
     <div className="min-h-screen bg-background flex flex-col font-mono text-foreground overflow-x-hidden scanlines">
       <Header />
       <CursorGlow />
-      
+
       <main className="flex-1 pt-24 pb-12 px-4 md:px-8 max-w-6xl mx-auto w-full">
         {/* Hero Section */}
         <div className="text-center mb-16 relative">
@@ -57,8 +57,8 @@ export default function RankingPage() {
               Hall of Fame
             </Badge>
           </motion.div>
-          
-          <motion.h1 
+
+          <motion.h1
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2 }}
@@ -66,7 +66,7 @@ export default function RankingPage() {
           >
             Ranking <span className="text-primary italic">Global</span>
           </motion.h1>
-          
+
           <motion.p
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
@@ -75,7 +75,7 @@ export default function RankingPage() {
           >
             A elite do 42 NHC. Os programadores que dominam o ecossistema e lideram o progresso técnico.
           </motion.p>
-          
+
           {/* Decorative elements */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] pointer-events-none opacity-10 bg-[radial-gradient(circle,var(--primary)_0%,transparent_70%)] blur-3xl -z-10" />
         </div>
@@ -116,14 +116,14 @@ export default function RankingPage() {
                   <PodiumCard user={topThree[1]} position={2} />
                 </motion.div>
               )}
-              
+
               {/* Gold - 1st Place */}
               {topThree[0] && (
                 <motion.div variants={itemVariants} className="order-1 md:order-2 scale-100 md:scale-85 z-10">
                   <PodiumCard user={topThree[0]} position={1} />
                 </motion.div>
               )}
-              
+
               {/* Bronze - 3rd Place */}
               {topThree[2] && (
                 <motion.div variants={itemVariants} className="order-3 md:order-3 scale-100 md:scale-80 z-10">
@@ -140,7 +140,7 @@ export default function RankingPage() {
                 <div className="col-span-3 md:col-span-2 text-right">Level</div>
                 <div className="col-span-3 text-right">XP Total</div>
               </div>
-              
+
               <div className="space-y-2">
                 {remaining.map((user) => (
                   <motion.div
@@ -152,10 +152,10 @@ export default function RankingPage() {
                     <div className="col-span-1 font-mono text-xs font-bold text-muted-foreground">
                       {user.rankGlobal}
                     </div>
-                    
+
                     <div className="col-span-5 md:col-span-6 flex items-center gap-4">
                       <Avatar className="h-10 w-10 border border-border group-hover:border-primary/50 transition-colors">
-                        <AvatarImage src={user.avatarUrl || ""} alt={user.name} />
+                        <AvatarImage src={user.avatarUrl || "/default-image.png"} alt={user.name} />
                         <AvatarFallback className="bg-muted text-[10px]">{user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
                       </Avatar>
                       <div className="min-w-0">
@@ -163,13 +163,13 @@ export default function RankingPage() {
                         <p className="text-[10px] text-muted-foreground uppercase">{user.progress?.rankTitle || "Novato"}</p>
                       </div>
                     </div>
-                    
+
                     <div className="col-span-3 md:col-span-2 text-right">
                       <Badge variant="secondary" className="bg-primary/10 text-primary border-none font-mono text-[10px]">
                         LVL {user.progress?.level || 1}
                       </Badge>
                     </div>
-                    
+
                     <div className="col-span-3 text-right flex flex-col items-end">
                       <span className="text-sm font-bold tabular-nums">
                         {user.progress?.totalXp.toLocaleString()}
@@ -183,7 +183,7 @@ export default function RankingPage() {
           </motion.div>
         )}
       </main>
-      
+
       <Footer />
     </div>
   );
@@ -209,7 +209,7 @@ function PodiumCard({ user, position }: { user: any, position: number }) {
       border: "border-amber-700/50",
       bg: "bg-amber-700/5"
     }
-  }[position as 1|2|3];
+  }[position as 1 | 2 | 3];
 
   return (
     <Card className={cn(
@@ -220,13 +220,13 @@ function PodiumCard({ user, position }: { user: any, position: number }) {
       "overflow-hidden relative group"
     )}>
       <div className={cn("h-1.5 w-full bg-gradient-to-r", configs.color)} />
-      
+
       <CardContent className="pt-8 pb-6 text-center">
         <div className="relative inline-block mb-4">
           <div className={cn(
             "absolute -top-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-black text-xs z-10 shadow-lg",
-            configs.color === "from-yellow-400 to-yellow-600" ? "bg-yellow-500" : 
-            configs.color === "from-slate-300 to-slate-500" ? "bg-slate-400" : "bg-amber-600"
+            configs.color === "from-yellow-400 to-yellow-600" ? "bg-yellow-500" :
+              configs.color === "from-slate-300 to-slate-500" ? "bg-slate-400" : "bg-amber-600"
           )}>
             {position}
           </div>
@@ -234,7 +234,7 @@ function PodiumCard({ user, position }: { user: any, position: number }) {
             "h-24 w-24 border-2 transition-transform duration-500 group-hover:rotate-3",
             configs.border
           )}>
-            <AvatarImage src={user.avatarUrl || ""} alt={user.name} />
+            <AvatarImage src={user.avatarUrl || "/default-image.png"} alt={user.name} />
             <AvatarFallback className="bg-muted text-lg">{user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
           </Avatar>
         </div>
@@ -242,7 +242,7 @@ function PodiumCard({ user, position }: { user: any, position: number }) {
         <h3 className="text-lg font-black tracking-tighter truncate px-2 mb-1 group-hover:text-primary transition-colors">
           {user.name}
         </h3>
-        
+
         <p className="text-[10px] uppercase tracking-widest text-muted-foreground font-bold mb-4">
           {user.progress?.rankTitle || "Novato"}
         </p>
@@ -260,16 +260,16 @@ function PodiumCard({ user, position }: { user: any, position: number }) {
 
         <div className="mt-6 flex gap-2 justify-center">
           <div className="flex flex-col items-center gap-1">
-             <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
-                <Target className="w-4 h-4" />
-             </div>
-             <span className="text-[8px] uppercase font-bold text-muted-foreground">{user.progress?.totalEvents || 0} Eventos</span>
+            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+              <Target className="w-4 h-4" />
+            </div>
+            <span className="text-[8px] uppercase font-bold text-muted-foreground">{user.progress?.totalEvents || 0} Eventos</span>
           </div>
           <div className="flex flex-col items-center gap-1">
-             <div className="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500">
-                <Trophy className="w-4 h-4" />
-             </div>
-             <span className="text-[8px] uppercase font-bold text-muted-foreground">{user.progress?.eventsWon || 0} Vitórias</span>
+            <div className="w-8 h-8 rounded-lg bg-yellow-500/10 flex items-center justify-center text-yellow-500">
+              <Trophy className="w-4 h-4" />
+            </div>
+            <span className="text-[8px] uppercase font-bold text-muted-foreground">{user.progress?.eventsWon || 0} Vitórias</span>
           </div>
         </div>
       </CardContent>
