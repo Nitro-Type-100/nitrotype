@@ -44,7 +44,21 @@
     "new_here": "New here?",
     "inactive_account": "Inactive account?",
     "activate_now": "Activate now",
-    "back_to_dashboard": "BACK TO DASHBOARD"
+    "back_to_dashboard": "BACK TO DASHBOARD",
+    "register2": {
+      "start_your_journey": "Start your journey at 42 NHC",
+      "already_have_account": "Already have an account?",
+      "login_here": "Login here",
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "visual": "Visual",
+      "terminal": "Terminal",
+      "registerAndVlidate": "Register and Validate",
+      "processing": "Processing...",
+      "or_register_with": "or register with",
+      "message": "After registering, we'll send an OTP code to validate your identity."
+    }
   },
   "nav": {
     "dashboard": "Dashboard",

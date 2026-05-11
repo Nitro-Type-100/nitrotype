@@ -44,7 +44,21 @@
     "new_here": "Nouveau ici ?",
     "inactive_account": "Compte inactif ?",
     "activate_now": "Activer maintenant",
-    "back_to_dashboard": "RETOUR AU TABLEAU DE BORD"
+    "back_to_dashboard": "RETOUR AU TABLEAU DE BORD",
+    "register2": {
+      "start_your_journey": "Commencez votre parcours chez 42 NHC",
+      "already_have_account": "Vous avez déjà un compte ?",
+      "login_here": "Connectez-vous ici",
+      "name": "Nom",
+      "email": "Email",
+      "password": "Mot de passe",
+      "visual": "Visuel",
+      "terminal": "Terminal",
+      "registerAndVlidate": "S'inscrire et valider",
+      "processing": "Traitement en cours...",
+      "or_register_with": "ou s'inscrire avec",
+      "message": "Après l'inscription, nous enverrons un code OTP pour valider votre identité."
+    }
   },
   "nav": {
     "dashboard": "Tableau de bord",

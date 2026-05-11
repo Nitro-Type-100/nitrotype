@@ -6,6 +6,7 @@ import { useUser } from "@/hooks/use-user";
 import { notificationKeys } from "./use-notifications";
 import { Notification, NotificationType } from "../type";
 import { getSocketConfig } from "@/features/config";
+import { metadata } from "@/app/layout";
 
 let socket: Socket | null = null;
 
@@ -39,24 +40,25 @@ export function useNotificationSocket() {
         );
         queryClient.invalidateQueries({ queryKey: notificationKeys.all });
         if (notification.type === NotificationType.EVENT) {
+          const ky = `event-${notification.metadata.eventId}`
           if (user.id == notification.metadata.receiverId) {
             queryClient.invalidateQueries({
               queryKey: [
                 "events",
                 "events-public",
-                notification.metadata.eventId,
+                ky,
               ],
             });
             queryClient.refetchQueries({
               queryKey: [
                 "events",
                 "events-public",
-                notification.metadata.eventId,
+                ky,
               ],
             });
           } else {
             queryClient.invalidateQueries({
-              queryKey: ["events-public"],
+              queryKey: ["events", ky],
             });
           }
         }

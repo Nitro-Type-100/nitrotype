@@ -10,7 +10,7 @@ interface ArenaHeaderProps {
 export function ArenaHeader({ event, roundNumber, timeLeft }: ArenaHeaderProps) {
 
   return (
-    <div className="w-full max-w-4xl mb-12 text-center">
+    <div className="w-full max-w-4xl mb-12 text-center mt-6">
       <h3 className="text-3xl leading-4 font-bold my-4">{event.name}</h3>
 
       <p className="text-[10px] font-mono uppercase tracking-[0.3em] mb-2">

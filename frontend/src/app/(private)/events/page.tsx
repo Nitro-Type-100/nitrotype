@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSession } from "next-auth/react";
 import { Header } from "@/components/header";
 import { useTranslation } from "@/lib/i18n";
 
@@ -35,28 +36,49 @@ function deriveApiParams(filter: ActiveFilter): {
 export default function EventsPage() {
   const router = useRouter();
   const { locale } = useTranslation();
+  const { data: session } = useSession();
   const [activeFilter, setActiveFilter] = useState<ActiveFilter>({
     kind: "ALL",
   });
   const [searchQuery, setSearchQuery] = useState("");
 
-  const { status, type } = deriveApiParams(activeFilter);
+  const { status, type, mine } = deriveApiParams(activeFilter);
+  // Para "mine", ainda buscamos todos os eventos e filtramos client-side
   const { data: result, isLoading, isError } = useEvents(status, type);
   const { id: eventId } = useParams() as { id: string };
 
   const events = result?.data ?? [];
   const labels = labelsByLocale[locale];
+  const currentUserId = session?.user?.id;
 
-  // Filtro de search client-side enquanto API não suporta
-  const filteredEvents = searchQuery.trim()
-    ? events.filter((event) => {
-        const q = searchQuery.toLowerCase();
-        return (
-          event.name.toLowerCase().includes(q) ||
-          event.description?.toLowerCase().includes(q)
-        );
-      })
-    : events;
+  // Aplicar filtros corretamente
+  let filteredEvents: TypingEvent[] = events;
+
+  // Filtro por status (apenas para STATUS filter)
+  if (activeFilter.kind === "STATUS") {
+    filteredEvents = filteredEvents.filter((event) => event.status === activeFilter.status);
+  }
+
+  // Filtro por tipo (apenas para TYPE filter)
+  if (activeFilter.kind === "TYPE") {
+    filteredEvents = filteredEvents.filter((event) => event.type === activeFilter.type);
+  }
+
+  // Filtro por eventos do usuário (mine)
+  if (activeFilter.kind === "MINE" && currentUserId) {
+    filteredEvents = filteredEvents.filter((event) => event.creatorId === currentUserId);
+  }
+
+  // Filtro de search client-side
+  if (searchQuery.trim()) {
+    filteredEvents = filteredEvents.filter((event) => {
+      const q = searchQuery.toLowerCase();
+      return (
+        event.name.toLowerCase().includes(q) ||
+        event.description?.toLowerCase().includes(q)
+      );
+    });
+  }
 
   if (isError) {
     return (

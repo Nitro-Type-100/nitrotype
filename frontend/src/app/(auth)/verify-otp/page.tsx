@@ -293,7 +293,7 @@ function VerifyOtpPageContent() {
             <div className="p-8 rounded-2xl border border-primary/20 bg-primary/5 glass space-y-4">
               <CheckCircle2 className="h-12 w-12 text-primary mx-auto" />
               <div className="space-y-2">
-                <h1 className="text-3xl font-bold tracking-tight text-gradient">
+                <h1 className="text-3xl font-bold tracking-tight ">
                   {successTitle}
                 </h1>
                 <p className="text-sm text-muted-foreground font-mono">
@@ -337,7 +337,7 @@ function VerifyOtpPageContent() {
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/20 mb-4 mx-auto">
               <ShieldCheck className="h-6 w-6 text-primary" />
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-gradient">
+            <h1 className="text-3xl font-bold tracking-tight ">
               {pageTitle}
             </h1>
             <p className="text-xs text-muted-foreground font-mono max-w-xs mx-auto text-center">
@@ -490,7 +490,7 @@ function VerifyOtpLoading() {
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 border border-primary/20 mx-auto">
             <ShieldCheck className="h-6 w-6 text-primary" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight text-gradient">
+          <h1 className="text-3xl font-bold tracking-tight ">
             Verificar Codigo
           </h1>
           <p className="text-xs text-muted-foreground font-mono">
