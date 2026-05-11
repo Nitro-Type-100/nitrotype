@@ -44,7 +44,21 @@
     "new_here": "Novo aqui?",
     "inactive_account": "Conta inativa?",
     "activate_now": "Ativar agora",
-    "back_to_dashboard": "VOLTAR AO DASHBOARD"
+    "back_to_dashboard": "VOLTAR AO DASHBOARD",
+    "register2": {
+      "start_your_journey": "Inicia a tua jornada no 42 NHC",
+      "already_have_account": "Já tens uma conta?",
+      "login_here": "Entrar aqui",
+      "name": "Nome",
+      "email": "Email",
+      "password": "Senha",
+      "visual": "Visual",
+      "terminal": "Terminal",
+      "registerAndVlidate": "Registrar e Validar",
+      "processing": "A Processar...",
+      "or_register_with": "ou registar com",
+      "message": "Após o registo, enviaremos um código OTP para validar a tua identidade."
+    }
   },
   "nav": {
     "dashboard": "Painel",

@@ -88,10 +88,7 @@ export function ProgressionSidebar({ result, theme }: ProgressionSidebarProps) {
           <button
             onClick={() => router.push("/typing")}
             className={cn(
-              "w-full py-4 rounded-sm font-mono font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 group shadow-lg",
-              result.status === TypingSessionStatus.COMPLETED
-                ? "bg-primary text-primary-foreground hover:brightness-110"
-                : "bg-card/60 border border-border/40 text-foreground hover:border-primary",
+              "w-full py-4 rounded-sm font-mono font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 group shadow-lg bg-primary",
             )}
           >
             <ArrowLeft className="h-4 w-4 group-hover:-translate-x-3 transition-transform" />
@@ -102,10 +99,7 @@ export function ProgressionSidebar({ result, theme }: ProgressionSidebarProps) {
             onClick={handleRepeat}
             disabled={isRepeating || isSessionLoading}
             className={cn(
-              "w-full py-4 rounded-sm font-mono font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 group shadow-lg",
-              result.status === TypingSessionStatus.COMPLETED
-                ? "bg-card/60 border border-border/40 text-foreground hover:border-primary"
-                : "bg-primary text-primary-foreground hover:brightness-110",
+              "text-foreground w-full py-4 rounded-sm font-mono font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2 group border border-border/40 text-foreground border-primary hover:bg-primary/10",
               (isRepeating || isSessionLoading) && "opacity-50 cursor-not-allowed"
             )}
           >

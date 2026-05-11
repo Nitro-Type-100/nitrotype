@@ -11,6 +11,7 @@ import { ApiUser } from "@/lib/api/endpoints/user/user.type";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TypingArenaContent } from "@/features/typing/components/TypingArenaContent";
 import { ParticipantsProgress } from "./ParticipantsProgress";
+import { Header } from "@/components/header";
 
 interface EventArenaPageProps {
   event: TypingEvent;
@@ -90,6 +91,7 @@ export function EventArenaPage({
 
   return (
     <div className="max-w-6xl mx-auto flex flex-col items-center pt-10 pb-32">
+      <Header />
       <CursorGlow />
       <ArenaHeader
         event={event}

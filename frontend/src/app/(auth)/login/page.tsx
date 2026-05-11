@@ -25,10 +25,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "@/lib/i18n";
 import { AUTH_ERROR_CODES } from "@/lib/auth/credentials-errors";
+import { ChangeLocale } from "@/components/change-locale";
+import { SocialButtons } from "@/components/auth/social_buttons";
 
 export default function LoginPage() {
   const router = useRouter();
-  const { t, locale, setLocale } = useTranslation();
+  const { t } = useTranslation();
   const [viewMode, setViewMode] = useState<"visual" | "terminal">("visual");
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -89,7 +91,8 @@ export default function LoginPage() {
         </Link>
       </div>
 
-      <div className="absolute top-6 right-6 z-20 flex gap-2">
+      {/* locale translation */}
+      {/* <div className="absolute top-6 right-6 z-20 flex gap-2">
         <button
           onClick={() => setLocale("pt")}
           className={cn(
@@ -123,13 +126,15 @@ export default function LoginPage() {
         >
           FR
         </button>
-      </div>
+      </div> */}
+      <ChangeLocale />
+
 
       <div className="grid min-h-svh lg:grid-cols-2">
         <div className="flex-1 flex flex-col items-center justify-center px-4 relative z-10">
           <div className="w-full max-w-md space-y-8 animate-fade-in-up">
             <div className="text-center space-y-2">
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-gradient">
+              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
                 {t("auth.login_title")}
               </h1>
               <p className="text-sm text-muted-foreground font-mono">
@@ -252,26 +257,8 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                <button
-                  onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
-                  className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group"
-                >
-                  <FcGoogle className="h-5 w-5 group-hover:text-primary transition-colors" />
-                </button>
-                <button
-                  onClick={() => signIn("github", { callbackUrl: "/dashboard" })}
-                  className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group"
-                >
-                  <Github className="h-5 w-5 group-hover:text-primary transition-colors" />
-                </button>
-                <button
-                  onClick={() => signIn("42-school", { callbackUrl: "/dashboard" })}
-                  className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group font-mono font-bold text-sm"
-                >
-                  42
-                </button>
-              </div>
+              {/* Social Login Buttons */}
+              <SocialButtons />
 
               <div className="text-center pt-2">
                 <p className="text-xs text-muted-foreground font-mono">

@@ -33,13 +33,7 @@ export function StatusHero({ theme, id, completedAt, labels }: StatusHeroProps) 
         {theme.icon} {theme.label}
       </div>
 
-      <motion.div
-        initial={{ scale: 0.8, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ delay: 0.2, type: "spring" }}
-      >
-        {theme.heroIcon}
-      </motion.div>
+      
 
       <h1 className="text-5xl font-bold font-mono tracking-tighter uppercase sm:text-7xl">
         {labels.performance}{" "}

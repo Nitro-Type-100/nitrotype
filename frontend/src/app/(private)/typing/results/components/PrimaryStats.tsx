@@ -20,7 +20,7 @@ export function PrimaryStats({ result, theme }: PrimaryStatsProps) {
   const t = useTranslation();
 
   return (
-    <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="lg:col-span-7  grid grid-cols-1 md:grid-cols-2 gap-4">
       <StatBox
         label={t.averageSpeed}
         value={result.wpm.toString()}

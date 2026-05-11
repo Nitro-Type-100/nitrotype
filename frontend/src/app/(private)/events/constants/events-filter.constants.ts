@@ -8,20 +8,8 @@ export type TabConfig = {
 
 export const TAB_CONFIG: TabConfig[] = [
   { filter: { kind: "ALL" }, labelKey: "ALL" },
-  { filter: { kind: "TYPE", type: EventType.PUBLIC }, labelKey: "PUBLIC" },
-  { filter: { kind: "TYPE", type: EventType.PRIVATE }, labelKey: "PRIVATE" },
-  {
-    filter: { kind: "STATUS", status: EventStatus.SCHEDULED },
-    labelKey: "SCHEDULED",
-  },
-  {
-    filter: { kind: "STATUS", status: EventStatus.ACTIVE },
-    labelKey: "ACTIVE",
-  },
-  {
-    filter: { kind: "STATUS", status: EventStatus.FINISHED },
-    labelKey: "FINISHED",
-  },
+  { filter: { kind: "STATUS", status: EventStatus.ACTIVE }, labelKey: "ACTIVE"},
+  { filter: { kind: "STATUS", status: EventStatus.FINISHED }, labelKey: "FINISHED"},
   { filter: { kind: "MINE" }, labelKey: "MINE" },
 ];
 
