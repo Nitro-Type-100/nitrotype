@@ -135,7 +135,7 @@ export default function RankingPage() {
             {/* List Table */}
             <div className="space-y-3">
               <div className="grid grid-cols-12 px-6 py-2 text-[10px] uppercase tracking-widest text-muted-foreground font-bold">
-                <div className="col-span-1">#</div>
+                <div className="col-span-1">Ranking</div>
                 <div className="col-span-5 md:col-span-6">Programador</div>
                 <div className="col-span-3 md:col-span-2 text-right">Level</div>
                 <div className="col-span-3 text-right">XP Total</div>

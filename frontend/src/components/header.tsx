@@ -213,7 +213,7 @@ export function Header() {
                       <img
                         src="/default-image.png"
                         alt="Default Avatar"
-                        className="h-full w-full object-cover opacity-50"
+                        className="h-full w-full object-cover "
                       />
                     )}
                   </div>
