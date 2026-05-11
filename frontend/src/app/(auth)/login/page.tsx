@@ -26,6 +26,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslation } from "@/lib/i18n";
 import { AUTH_ERROR_CODES } from "@/lib/auth/credentials-errors";
 import { ChangeLocale } from "@/components/change-locale";
+import { SocialButtons } from "@/components/auth/social_buttons";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -256,26 +257,8 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                <button
-                  onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
-                  className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group"
-                >
-                  <FcGoogle className="h-5 w-5 group-hover:text-primary transition-colors" />
-                </button>
-                <button
-                  onClick={() => signIn("github", { callbackUrl: "/dashboard" })}
-                  className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group"
-                >
-                  <Github className="h-5 w-5 group-hover:text-primary transition-colors" />
-                </button>
-                <button
-                  onClick={() => signIn("42-school", { callbackUrl: "/dashboard" })}
-                  className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group font-mono font-bold text-sm"
-                >
-                  42
-                </button>
-              </div>
+              {/* Social Login Buttons */}
+              <SocialButtons />
 
               <div className="text-center pt-2">
                 <p className="text-xs text-muted-foreground font-mono">

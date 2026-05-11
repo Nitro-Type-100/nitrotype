@@ -28,6 +28,7 @@ import { useRegister } from "@/features/auth/hooks/use-register";
 import { ApiClientError } from "@/features/apiClient";
 import { ChangeLocale } from "@/components/change-locale";
 import { useTranslation } from "@/lib/i18n";
+import { SocialButtons } from "@/components/auth/social_buttons";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -99,7 +100,7 @@ export default function RegisterPage() {
             <button
               onClick={() => setViewMode("visual")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-[10px] uppercase transition-all",
+                " cursor-pointer flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-[10px] uppercase transition-all",
                 viewMode === "visual"
                   ? "border-primary bg-primary/10 text-primary"
                   : "border-border bg-card/40 text-muted-foreground",
@@ -110,7 +111,7 @@ export default function RegisterPage() {
             <button
               onClick={() => setViewMode("terminal")}
               className={cn(
-                "flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-[10px] uppercase transition-all",
+                " cursor-pointer flex items-center gap-2 px-4 py-2 rounded-lg border font-mono text-[10px] uppercase transition-all",
                 viewMode === "terminal"
                   ? "border-primary bg-primary/10 text-primary"
                   : "border-border bg-card/40 text-muted-foreground",
@@ -193,7 +194,7 @@ export default function RegisterPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting || registerMutation.isPending}
-                  className="w-full rounded-xl bg-primary py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all shadow-lg shadow-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="cursor-pointer w-full rounded-xl bg-primary py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all shadow-lg shadow-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSubmitting || registerMutation.isPending
                     ? "A processar..."
@@ -222,17 +223,8 @@ export default function RegisterPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3">
-                <button className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group">
-                  <Chrome className="h-5 w-5 group-hover:text-primary transition-colors" />
-                </button>
-                <button className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group">
-                  <Github className="h-5 w-5 group-hover:text-primary transition-colors" />
-                </button>
-                <button className="flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group font-mono font-bold text-sm">
-                  42
-                </button>
-              </div>
+              {/* Social Login Buttons */}
+              <SocialButtons />
 
               <div className="text-center pt-2">
                 <p className="text-xs text-muted-foreground font-mono">
