@@ -52,7 +52,7 @@ export function MemberPanelRow({
           <span className="font-mono text-[11px] text-foreground truncate">
             {member.name}
           </span>
-          {roleIcon(member.role)}
+          {<RoleIcon role={member.role} />}
         </div>
 
       </div>
