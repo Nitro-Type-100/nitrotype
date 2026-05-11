@@ -13,7 +13,7 @@ import {
   Check,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { CommunityMember, MemberRole } from "@/data/community-mock";
+import type { CommunityMember, MemberRole } from "../types/member.types";
 import { useTranslation } from "@/lib/i18n";
 import { manageRoleLabelsByLocale } from "../locates/manage-role.labels";
 

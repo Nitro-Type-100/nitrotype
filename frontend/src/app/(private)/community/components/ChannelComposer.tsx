@@ -12,7 +12,7 @@ import type {
   MentionCandidate,
   MentionTarget,
   MessageAttachment,
-} from "./channel-view.types";
+} from "../types/channel-view.types";
 
 interface ChannelComposerProps {
   isViewOnly: boolean;

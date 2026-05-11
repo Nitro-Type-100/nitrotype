@@ -3,7 +3,7 @@
 import type { RefObject } from "react";
 import { Hash, Lock } from "lucide-react";
 import { ChannelMessageBubble } from "./ChannelMessageBubble";
-import type { RenderMessage } from "../lib/channel-view.types";
+import type { RenderMessage } from "../types/channel-view.types";
 
 interface ChannelMessageFeedProps {
   isPrivate: boolean;

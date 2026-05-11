@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, UserPlus, Search, Link2, Check, Copy, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
-import type { CommunityUser } from "@/data/community-mock";
+import type { CommunityUser } from "@/app/(private)/community/types";
 import { inviteMemberLabelsByLocale } from "../locates/invite-member.labels";
 
 interface Props {
@@ -48,7 +48,8 @@ export function InviteMemberModal({
         ? users.filter(
           (u) =>
             u.name.toLowerCase().includes(normalizedQuery) ||
-            u.username.toLowerCase().includes(normalizedQuery),
+            u.username.toLowerCase().includes(normalizedQuery) ||
+            u.avatarUrl.toLowerCase().includes(normalizedQuery)
         )
         : users,
     [normalizedQuery, users],
@@ -261,7 +262,7 @@ export function InviteMemberModal({
                             )}
                           >
                             <div className="w-7 h-7 rounded-full bg-card border border-border flex items-center justify-center text-[10px] font-mono font-bold text-foreground shrink-0">
-                              {u.initials}
+                              {u.avatarUrl}
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="font-mono text-xs text-foreground">

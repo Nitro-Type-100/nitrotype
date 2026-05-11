@@ -6,7 +6,7 @@ import { MessageCircle, Plus, Search, Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { InviteMemberModal } from "./InviteMemberModal";
 import { useTranslation } from "@/lib/i18n";
-import { formatRelativeTime } from "@/data/community-mock";
+import { formatRelativeTime } from "../utils/format-relative-time";
 import { communitySidebarLabelsByLocale } from "../locates/community-sidebar.labels";
 import {
   ChannelRow,
@@ -17,7 +17,7 @@ import type {
   CommunityChannel,
   DirectMessage,
   CommunityUser,
-} from "@/data/community-mock";
+} from "../types";
 
 interface Props {
   platformChannels: CommunityChannel[];
@@ -103,7 +103,8 @@ export function CommunitySidebar({
           : localUsers.filter(
             (user) =>
               user.name.toLowerCase().includes(normalizedQuery) ||
-              user.username.toLowerCase().includes(normalizedQuery),
+              user.username.toLowerCase().includes(normalizedQuery) ||
+              user.avatarUrl.toLowerCase().includes(normalizedQuery)
           ),
       );
       return;
@@ -159,7 +160,8 @@ export function CommunitySidebar({
 
     return (
       user.name.toLowerCase().includes(normalizedQuery) ||
-      user.username.toLowerCase().includes(normalizedQuery)
+      user.username.toLowerCase().includes(normalizedQuery) ||
+      user.avatarUrl.toLowerCase().includes(normalizedQuery)
     );
   });
 

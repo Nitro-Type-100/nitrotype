@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, UserPlus, Search, Check, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
-import type { CommunityUser } from "@/data/community-mock";
+import type { CommunityUser } from "../types/user.types";
 import { addFriendLabelsByLocale } from "../locates/add-friend.labels";
 
 interface Props {

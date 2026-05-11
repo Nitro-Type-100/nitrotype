@@ -1,5 +1,5 @@
 import { Crown, ShieldCheck, Eye } from "lucide-react";
-import type { MemberRole } from "@/data/community-mock";
+import type { MemberRole } from "../types/member.types";
 
 export function roleIcon(role: MemberRole) {
   switch (role) {

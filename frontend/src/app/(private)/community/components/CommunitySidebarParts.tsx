@@ -3,12 +3,12 @@
 import type { ReactNode } from "react";
 import { Hash, Lock, Megaphone, UserPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatRelativeTime } from "@/data/community-mock";
+import { formatRelativeTime } from "../utils/format-relative-time";
 import type {
   CommunityChannel,
   DirectMessage,
   OnlineStatus,
-} from "@/data/community-mock";
+} from "../types";
 
 export function OnlineDot({ status }: { status: OnlineStatus }) {
   const colors = {

@@ -1,11 +1,12 @@
 "use client";
 
-import { Settings } from "lucide-react";
-import type { CommunityMember } from "@/data/community-mock";
 import { cn } from "@/lib/utils";
+import { RoleIcon } from "./RoleIcon";
 import { useTranslation } from "@/lib/i18n";
+import { Settings } from "lucide-react";
+import { statusColor } from "../utils/member-panel.utils";
+import type { CommunityMember } from "../types/member.types";
 import { memberPanelLabelsByLocale } from "../locates/member-panel.labels";
-import { roleIcon, statusColor } from "../lib/member-panel.utils";
 
 interface MemberPanelRowProps {
   member: CommunityMember;

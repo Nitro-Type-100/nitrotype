@@ -1,6 +1,6 @@
 "use client";
 
-import type { CommunityMessage, MemberRole } from "@/data/community-mock";
+import type { CommunityMessage, MemberRole } from "../types/message.types";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { useTranslation } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
@@ -10,7 +10,7 @@ import {
   type MentionTarget,
   type MessageAttachment,
   type RenderMessage,
-} from "../lib/channel-view.types";
+} from "../types/channel-view.types";
 import { ChannelViewHeader } from "./ChannelViewHeader";
 import { ChannelMessageFeed } from "./ChannelMessageFeed";
 import { ChannelComposer } from "./ChannelComposer";

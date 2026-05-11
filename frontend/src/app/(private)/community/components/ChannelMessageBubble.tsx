@@ -5,13 +5,13 @@ import { Smile, Crown, ShieldCheck, FileText } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import type { MemberRole } from "@/data/community-mock";
-import { formatMessageTime } from "@/data/community-mock";
+import type { MemberRole } from "../types/member.types";
+import { formatMessageTime } from "../utils/format-message-time";
 import {
   channelViewEmojiGroups,
   channelViewLabelsByLocale,
 } from "../locates/channel-view.labels";
-import type { RenderMessage } from "../lib/channel-view.types";
+import type { RenderMessage } from "../types/channel-view.types";
 
 interface ChannelMessageBubbleProps {
   msg: RenderMessage;

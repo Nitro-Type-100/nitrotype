@@ -9,7 +9,7 @@ import type {
   OnlineStatus,
   CommunityChannel,
   CommunityMessage,
-} from "@/data/community-mock";
+} from "../types";
 import {
   fetchChannels,
   fetchCreateChannel,
@@ -73,7 +73,7 @@ import {
   mapApiUserToCommunityUser,
   mapConversationToDM,
   mapPresenceToOnlineStatus,
-} from "./community-page.mappers";
+} from "../mappers/index.mappers";
 
 type UiMessage = CommunityMessage;
 

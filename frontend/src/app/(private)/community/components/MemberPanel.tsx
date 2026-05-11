@@ -8,13 +8,13 @@ import {
   Settings,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { CommunityMember, MemberRole } from "@/data/community-mock";
+import type { CommunityMember, MemberRole } from "../types/member.types";
 import { useEffect, useState } from "react";
 import { ManageRoleModal } from "./ManageRoleModal";
 import { useTranslation } from "@/lib/i18n";
 import { memberPanelLabelsByLocale } from "../locates/member-panel.labels";
 import { MemberPanelRow } from "./MemberPanelRow";
-import { roleBadgeClass } from "../lib/member-panel.utils";
+import { roleBadgeClass } from "./member-panel.utils";
 
 interface Props {
   members: CommunityMember[];

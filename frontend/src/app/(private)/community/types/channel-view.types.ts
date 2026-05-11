@@ -1,4 +1,4 @@
-import type { CommunityMessage } from "@/data/community-mock";
+import type { CommunityMessage } from ".";
 
 export interface MentionCandidate {
   id: string;
