@@ -78,7 +78,7 @@ export class PrismaUserRepository extends UserRepository {
 
   async findByEmail(email: string): Promise<UserEntity | null> {
     const raw = await this.prisma.user.findUnique({
-      where: { email, status: UserStatus.ACTIVE },
+      where: { email },
       include: {
         profile: true,
         accounts: true,
