@@ -8,7 +8,10 @@ import { UserEntity } from "@modules/user/domain/entities/user.entity";
 import { UserProfileEntity } from "@modules/user/domain/entities/user-profile.entity";
 import { generateSlug } from "@shared/helpers/slug.helper";
 import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
-import { UserRegisteredEvent } from "@modules/auth/domain/events/user-registered.event";
+import {
+  StateEventAction,
+  UserRegisteredEvent,
+} from "@modules/auth/domain/events/user-registered.event";
 
 const PROVIDER_MAP: Record<string, AuthProvider> = {
   google: AuthProvider.GOOGLE,
@@ -81,7 +84,12 @@ export class ProviderSignInService {
     await this.userRepo.save(user);
 
     await this.eventBus.publish([
-      new UserRegisteredEvent(user.id, user.email, user.name),
+      new UserRegisteredEvent(
+        user.id,
+        user.email,
+        user.name,
+        StateEventAction.ONLY_REGISTER,
+      ),
     ]);
     const pair = this.token.generatePair({
       sub: user.id,
