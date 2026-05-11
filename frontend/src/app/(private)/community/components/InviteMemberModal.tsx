@@ -192,7 +192,7 @@ export function InviteMemberModal({
 
               <div className="px-5 py-4 space-y-4">
                 {/* Invite link */}
-                <div>
+                {/* <div>
                   <p className="text-[10px] font-mono text-muted-foreground uppercase tracking-widest mb-1.5">
                     {labels.shareLink}
                   </p>
@@ -224,7 +224,7 @@ export function InviteMemberModal({
                       )}
                     </button>
                   </div>
-                </div>
+                </div> */}
 
                 {/* Search users */}
                 <div>
