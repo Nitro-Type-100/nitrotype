@@ -63,7 +63,7 @@ import { ApiRequestError } from "@/lib/api/errors";
 import {
   communityPageLabelsByLocale,
   communityPageNoticesByLocale,
-} from "./community-page.labels";
+} from "../locates/community-page.labels";
 import {
   getInitials,
   isUuid,
@@ -256,9 +256,9 @@ function upsertDMCollection(collection: DirectMessage[], nextDM: DirectMessage) 
 
   const merged: DirectMessage = existing
     ? {
-        ...existing,
-        ...nextDM,
-      }
+      ...existing,
+      ...nextDM,
+    }
     : nextDM;
 
   if (existing) {
@@ -452,8 +452,8 @@ export function useCommunityPageController() {
         participantName ||
         (incomingFromCounterpart
           ? message.author?.name?.trim() ||
-            message.author?.username ||
-            message.author?.email?.split("@")[0]
+          message.author?.username ||
+          message.author?.email?.split("@")[0]
           : undefined) ||
         `User ${counterpartId.slice(0, 6)}`;
       const fallbackUsername =
@@ -461,7 +461,7 @@ export function useCommunityPageController() {
         participantUsername ||
         (incomingFromCounterpart
           ? message.author?.username ||
-            message.author?.email?.split("@")[0]
+          message.author?.email?.split("@")[0]
           : undefined) ||
         counterpartId.slice(0, 10);
 
@@ -592,7 +592,7 @@ export function useCommunityPageController() {
     if (selectedId) {
       try {
         localStorage.setItem("community_selected_id", selectedId);
-      } catch {}
+      } catch { }
     }
   }, [selectedId]);
 
@@ -619,7 +619,7 @@ export function useCommunityPageController() {
       if (typeof window !== "undefined") {
         try {
           localStorage.setItem("community_removed_members", JSON.stringify(next));
-        } catch {}
+        } catch { }
       }
       return next;
     });
@@ -665,18 +665,18 @@ export function useCommunityPageController() {
 
     const selfFallback: CommunityMember[] =
       channelMembers.length === 0 &&
-      visibleMessageMembers.length === 0 &&
-      resolvedCurrentUserId
+        visibleMessageMembers.length === 0 &&
+        resolvedCurrentUserId
         ? [
-            {
-              id: resolvedCurrentUserId,
-              name: session?.user?.name?.trim() || "You",
-              username: session?.user?.email?.split("@")[0]?.trim() || "you",
-              avatarInitials: getInitials(session?.user?.name?.trim() || "You"),
-              role: "GROUP_MEMBER",
-              status: "online",
-            },
-          ]
+          {
+            id: resolvedCurrentUserId,
+            name: session?.user?.name?.trim() || "You",
+            username: session?.user?.email?.split("@")[0]?.trim() || "you",
+            avatarInitials: getInitials(session?.user?.name?.trim() || "You"),
+            role: "GROUP_MEMBER",
+            status: "online",
+          },
+        ]
         : [];
 
     let baseMembers = Array.from(
@@ -861,7 +861,7 @@ export function useCommunityPageController() {
         const counterpartId =
           conversation.participantId ??
           (resolvedCurrentUserId &&
-          conversation.participantAId === resolvedCurrentUserId
+            conversation.participantAId === resolvedCurrentUserId
             ? conversation.participantBId
             : conversation.participantAId);
         const participantName = conversation.participantName?.trim();
@@ -1010,10 +1010,10 @@ export function useCommunityPageController() {
           [channelId]: currentMembers.map((member, index) =>
             index === existingIndex
               ? {
-                  ...mappedMember,
-                  ...member,
-                  status: presenceByUserId[mappedMember.id] ?? member.status,
-                }
+                ...mappedMember,
+                ...member,
+                status: presenceByUserId[mappedMember.id] ?? member.status,
+              }
               : member,
           ),
         };
@@ -1103,17 +1103,17 @@ export function useCommunityPageController() {
       const nextMessage: UiMessage =
         payload.userId === resolvedCurrentUserId
           ? {
-              ...mappedMessage,
-              reactions: (mappedMessage.reactions ?? []).map((reaction) =>
-                reaction.emoji === payload.emoji
-                  ? {
-                      ...reaction,
-                      reacted: true,
-                      count: Math.max(reaction.count, 1),
-                    }
-                  : reaction,
-              ),
-            }
+            ...mappedMessage,
+            reactions: (mappedMessage.reactions ?? []).map((reaction) =>
+              reaction.emoji === payload.emoji
+                ? {
+                  ...reaction,
+                  reacted: true,
+                  count: Math.max(reaction.count, 1),
+                }
+                : reaction,
+            ),
+          }
           : mappedMessage;
 
       if (updatedMessage.channelId) {
@@ -1212,13 +1212,13 @@ export function useCommunityPageController() {
           if (!payload || (typeof payload === "object" && Object.keys(payload).length === 0)) {
             return; // Ignore empty error payloads
           }
-          
+
           console.warn("[CommunitySocket] Error:", payload);
           const message = typeof payload === "string" ? payload : payload?.message;
-          
+
           if (message) {
             const lowerMsg = message.toLowerCase();
-            
+
             // If session expired, redirect to login
             if (lowerMsg.includes("unauthorized") || lowerMsg.includes("auth") || lowerMsg.includes("token") || lowerMsg.includes("sessão expirou")) {
               signOut({ callbackUrl: "/login" });
@@ -1834,7 +1834,7 @@ export function useCommunityPageController() {
       const next = [...prev, code];
       try {
         localStorage.setItem("rejected_invites", JSON.stringify(next));
-      } catch {}
+      } catch { }
       return next;
     });
     setSidebarNotice({ kind: "info", message: "Convite recusado" });
@@ -2069,10 +2069,10 @@ export function useCommunityPageController() {
             reactions: reactionsWithTarget.map((reaction) =>
               reaction.emoji === emoji
                 ? {
-                    ...reaction,
-                    reacted: true,
-                    count: Math.max(reaction.count, 1),
-                  }
+                  ...reaction,
+                  reacted: true,
+                  count: Math.max(reaction.count, 1),
+                }
                 : reaction,
             ),
           };
@@ -2268,10 +2268,10 @@ export function useCommunityPageController() {
             reactions: reactionsWithTarget.map((reaction) =>
               reaction.emoji === emoji
                 ? {
-                    ...reaction,
-                    reacted: true,
-                    count: Math.max(reaction.count, 1),
-                  }
+                  ...reaction,
+                  reacted: true,
+                  count: Math.max(reaction.count, 1),
+                }
                 : reaction,
             ),
           };
