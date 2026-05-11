@@ -58,7 +58,7 @@ export function useNotificationSocket() {
             });
           } else {
             queryClient.invalidateQueries({
-              queryKey: ["events", ky],
+              queryKey: ["events"],
             });
           }
         }
