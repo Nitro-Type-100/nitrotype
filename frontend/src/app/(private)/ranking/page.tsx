@@ -112,21 +112,21 @@ export default function RankingPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end mb-12">
               {/* Silver - 2nd Place */}
               {topThree[1] && (
-                <motion.div variants={itemVariants} className="order-2 md:order-1">
+                <motion.div variants={itemVariants} className="order-2 md:order-1 scale-100 md:scale-80">
                   <PodiumCard user={topThree[1]} position={2} />
                 </motion.div>
               )}
               
               {/* Gold - 1st Place */}
               {topThree[0] && (
-                <motion.div variants={itemVariants} className="order-1 md:order-2 scale-105 md:scale-110 z-10">
+                <motion.div variants={itemVariants} className="order-1 md:order-2 scale-100 md:scale-85 z-10">
                   <PodiumCard user={topThree[0]} position={1} />
                 </motion.div>
               )}
               
               {/* Bronze - 3rd Place */}
               {topThree[2] && (
-                <motion.div variants={itemVariants} className="order-3 md:order-3">
+                <motion.div variants={itemVariants} className="order-3 md:order-3 scale-100 md:scale-80 z-10">
                   <PodiumCard user={topThree[2]} position={3} />
                 </motion.div>
               )}
@@ -193,28 +193,23 @@ function PodiumCard({ user, position }: { user: any, position: number }) {
   const configs = {
     1: {
       color: "from-yellow-400 to-yellow-600",
-      icon: Crown,
       shadow: "shadow-yellow-500/20",
       border: "border-yellow-500/50",
       bg: "bg-yellow-500/5"
     },
     2: {
       color: "from-slate-300 to-slate-500",
-      icon: Medal,
       shadow: "shadow-slate-400/20",
       border: "border-slate-400/50",
       bg: "bg-slate-400/5"
     },
     3: {
       color: "from-amber-600 to-amber-800",
-      icon: Trophy,
       shadow: "shadow-amber-700/20",
       border: "border-amber-700/50",
       bg: "bg-amber-700/5"
     }
   }[position as 1|2|3];
-
-  const Icon = configs.icon;
 
   return (
     <Card className={cn(
@@ -227,10 +222,6 @@ function PodiumCard({ user, position }: { user: any, position: number }) {
       <div className={cn("h-1.5 w-full bg-gradient-to-r", configs.color)} />
       
       <CardContent className="pt-8 pb-6 text-center">
-        <div className="absolute top-4 right-4 opacity-10 group-hover:opacity-20 transition-opacity">
-          <Icon className="w-16 h-16" />
-        </div>
-        
         <div className="relative inline-block mb-4">
           <div className={cn(
             "absolute -top-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center text-white font-black text-xs z-10 shadow-lg",
