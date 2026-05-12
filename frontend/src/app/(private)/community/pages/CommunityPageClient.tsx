@@ -8,7 +8,7 @@ import { CreateGroupModal } from "../components/CreateGroupModal";
 import { EditGroupModal } from "../components/EditGroupModal";
 import { Header } from "@/components/header";
 import { MessageCircle, ArrowLeft } from "lucide-react";
-import { useCommunityPageController } from "../lib/useCommunityPageController";
+import { useCommunityPageController } from "../hooks/useCommunityPageController";
 
 export default function CommunityPageClient() {
   const {
