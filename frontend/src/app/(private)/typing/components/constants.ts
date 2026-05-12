@@ -1,4 +1,5 @@
 import { TypingCategory } from "@/lib/api/endpoints/typing/typing.type";
+import { RecentActivity } from "./RecentActivity";
 
 export interface Labels {
   module: string;
@@ -62,6 +63,7 @@ export interface Labels {
   soloPractice: string;
   soloSession: string;
   leaveArena: string;
+  noRecentActivity: string;
 };
 
 export const labelsByLocale = {
@@ -129,6 +131,7 @@ export const labelsByLocale = {
     soloPractice: "PRÁTICA SOLO",
     soloSession: "SESSÃO SOLO",
     leaveArena: "Abandonar Arena",
+    noRecentActivity: "Nenhuma Atividade Recente",
   },
   en: {
     module: "Module 1",
@@ -195,6 +198,7 @@ export const labelsByLocale = {
     soloPractice: "SOLO PRACTICE",
     soloSession: "SOLO SESSION",
     leaveArena: "Leave Arena",
+    noRecentActivity: "No Recent Activity",
   },
   fr: {
     module: "Module 1",
@@ -261,6 +265,7 @@ export const labelsByLocale = {
     soloPractice: "PRATIQUE SOLO",
     soloSession: "SESSION SOLO",
     leaveArena: "Quitter l'Arène",
+    noRecentActivity: "Aucune Activité Récente",
   },
 } as const;
 
