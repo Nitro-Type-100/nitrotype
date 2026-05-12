@@ -2,7 +2,6 @@
 
 import { useState, useCallback, useMemo } from "react";
 import type { UiInvite, SidebarNotice } from "../types/controller.types";
-import type { CommunityChannel } from "../types";
 import {
     fetchMyInvites,
     fetchAcceptInvite,
