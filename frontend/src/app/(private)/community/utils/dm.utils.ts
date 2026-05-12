@@ -2,6 +2,7 @@ import type { DirectMessage } from "../types";
 import type { DMMessageEnvelope } from "../types/controller.types";
 import type {
     DMConversation as ApiDMConversation,
+    Message as ApiMessage,
 } from "@/features/community/model/community.type";
 import type {
     SocketDMMessagePayload,
@@ -23,6 +24,23 @@ export function normalizeSocketDMMessage(
 
     return null;
 }
+
+// export function normalizeSocketDMMessage(
+//   payload: SocketDMMessagePayload["message"],
+// ): DMMessageEnvelope | null {
+//   if (!payload || typeof payload !== "object") return null;
+
+//   if ("id" in payload && typeof payload.id === "string") {
+//     return { message: payload as ApiMessage };
+//   }
+
+//   const envelope = payload as DMMessageEnvelope;
+//   if (envelope.message && typeof envelope.message.id === "string") {
+//     return envelope;
+//   }
+
+//   return null;
+// }
 
 export function resolveDMCounterpartId(
     conversation: ApiDMConversation | undefined,
