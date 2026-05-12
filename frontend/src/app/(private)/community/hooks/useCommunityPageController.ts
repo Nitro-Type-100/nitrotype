@@ -55,7 +55,7 @@ import { usePresenceHeartbeat } from "./usePresenceHeartbeat";
 import { useCommunityUsers } from "./useCommunityUsers";
 import { useInvites } from "./useInvites";
 import { useDMConversations } from "./useDMConversations";
-import { useSocketHandlers } from "./useSocketHandlers";
+import { useSocketEvents } from "../socket/index";
 
 export function useCommunityPageController() {
     const { locale } = useTranslation();
@@ -321,7 +321,7 @@ export function useCommunityPageController() {
     const {
         communitySocketConnected,
         emitCommunityEvent,
-    } = useSocketHandlers({
+    } = useSocketEvents({
         resolvedCurrentUserId,
         selectedId,
         presenceByUserId,
