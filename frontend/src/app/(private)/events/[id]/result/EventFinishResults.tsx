@@ -20,11 +20,17 @@ import { MedalType } from "@/lib/api/endpoints/events/event.type";
 import { useEvent } from "@/features/events/hooks/use-event";
 import { useEventRanking } from "@/features/events/hooks/use-event-ranking";
 import { TypingEvent } from "@/features/events/types";
+import PodiumPosition from "./components/PodiumPosition";
 
 import { labelsByLocale } from "../../components/details/constants";
 
 interface EventFinishResultsProps {
   eventId: string;
+}
+
+const getParticipant = (event: TypingEvent, userId: string) => {
+  const participant = event.participants.find((p) => p.userId === userId);
+  return participant || null;
 }
 
 export default function EventFinishResults({
@@ -93,7 +99,7 @@ export default function EventFinishResults({
       <main className="flex-1 pt-24 pb-24 px-4 md:px-8 max-w-6xl mx-auto w-full">
         {/* Podium Section */}
         <section className="mb-20">
-          <div className="text-center mb-12">
+          <div className="text-center">
             <h1 className="text-xs font-mono font-bold uppercase tracking-[0.3em] text-primary mb-2">
               {labels.officialResults}
             </h1>
@@ -102,7 +108,7 @@ export default function EventFinishResults({
             </h2>
           </div>
 
-          <div className="flex justify-center items-end gap-2 md:gap-8 h-[320px] pt-12">
+          <div className="flex justify-center items-end gap-2 md:gap-8 h-[210px] pt-12">
             {/* 3rd Place */}
             {ranking[2] && (
               <PodiumPosition
@@ -212,7 +218,8 @@ export default function EventFinishResults({
                 <Users className="h-3.5 w-3.5" />
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Desktop: Table View */}
+              <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left">
                   <thead>
                     <tr className="border-b border-border/50 text-[10px] font-mono text-muted-foreground uppercase tracking-wider">
@@ -282,6 +289,74 @@ export default function EventFinishResults({
                   </tbody>
                 </table>
               </div>
+
+              {/* Mobile: Card View */}
+              <div className="md:hidden space-y-3 p-4">
+                {ranking.map((p, i) => (
+                  <motion.div
+                    key={p.userId}
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 2.5 + i * 0.1 }}
+                    className={cn(
+                      "p-4 rounded-sm border border-border/50 bg-muted/5 transition-colors",
+                      p.userId === currentUser?.id &&
+                      "bg-primary/10 border-primary/30",
+                    )}
+                  >
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <span className="text-xl font-mono font-bold">
+                          {i === 0
+                            ? "🥇"
+                            : i === 1
+                              ? "🥈"
+                              : i === 2
+                                ? "🥉"
+                                : `#${p.rank}`}
+                        </span>
+                        <span className="font-mono font-bold text-foreground">
+                          {event.participants
+                            .find((u) => u.userId === p.userId)
+                            ?.user.name.substring(0, 24)}
+                        </span>
+                        {p.userId === currentUser?.id && (
+                          <ChevronUp className="h-4 w-4 text-green-500 ml-auto" />
+                        )}
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-2 gap-4 font-mono text-[10px]">
+                      <div>
+                        <p className="text-muted-foreground uppercase mb-1">
+                          {labels.score}
+                        </p>
+                        <p className="font-bold text-lg text-foreground">
+                          {p.totalScore.toFixed(1)}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-muted-foreground uppercase mb-1">
+                          {labels.medal}
+                        </p>
+                        <p
+                          className={cn(
+                            "font-bold uppercase text-sm",
+                            p.medal === MedalType.GOLD
+                              ? "text-amber-500"
+                              : p.medal === MedalType.SILVER
+                                ? "text-slate-400"
+                                : p.medal === MedalType.BRONZE
+                                  ? "text-amber-700"
+                                  : "text-muted-foreground/30",
+                          )}
+                        >
+                          {p.medal || "-"}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </motion.div>
           </div>
         </div>
@@ -290,106 +365,3 @@ export default function EventFinishResults({
   );
 }
 
-
-const getParticipant = (event: TypingEvent, userId: string) => {
-  const participant = event.participants.find((p) => p.userId === userId);
-  return participant || null;
-}
-
-function PodiumPosition({
-  participant,
-  rank,
-  height,
-  delay,
-  show,
-  isWinner = false,
-}: {
-  participant: any;
-  rank: number;
-  height: string;
-  delay: number;
-  show: boolean;
-  isWinner?: boolean;
-}) {
-  const { locale } = useTranslation();
-  const labels =
-    labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLocale.en;
-
-  if (!participant) return null;
-  return (
-    <div className="flex flex-col items-center group w-24 md:w-40 relative">
-      <AnimatePresence>
-        {show && (
-          <>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay }}
-              className="absolute bottom-full mb-6 flex flex-col items-center w-full z-30"
-            >
-              <div
-                className={cn(
-                  "w-12 h-12 md:w-16 md:h-16 rounded-full border-2 bg-card flex items-center justify-center shadow-xl mb-2",
-                  isWinner
-                    ? "border-amber-500"
-                    : rank === 2
-                      ? "border-slate-400"
-                      : "border-amber-700",
-                )}
-              >
-                <span className="text-[10px] font-mono font-bold">
-                  {participant.user.name.substring(0, 2).toUpperCase()}
-                </span>
-              </div>
-              <span className="text-[10px] font-mono font-bold truncate max-w-full">
-                {participant.user.name.substring(0, 8)}...
-              </span>
-              <span className="text-[9px] font-mono text-muted-foreground uppercase mt-0.5">
-                {participant.totalScore.toFixed(1)} pts
-              </span>
-            </motion.div>
-
-            <motion.div
-              initial={{ height: 0 }}
-              animate={{ height }}
-              transition={{ delay, duration: 1, ease: "easeOut" }}
-              className={cn(
-                "w-full bg-card border-x border-t border-border flex flex-col items-center pt-4 relative",
-                isWinner
-                  ? "z-20 border-amber-500/30 bg-amber-500/5 shadow-[0_-20px_40px_rgba(245,158,11,0.05)]"
-                  : "z-10",
-              )}
-            >
-              {isWinner && (
-                <div className="absolute inset-0 bg-linear-to-b from-amber-500/10 to-transparent pointer-events-none" />
-              )}
-              <span
-                className={cn(
-                  "text-4xl md:text-6xl font-mono font-black italic",
-                  isWinner
-                    ? "text-amber-500"
-                    : "text-muted-foreground opacity-20",
-                )}
-              >
-                {rank}
-              </span>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-widest mt-2 opacity-50">
-                {labels.place}
-              </span>
-              {isWinner && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: delay + 1.2 }}
-                  className="absolute -top-4"
-                >
-                  <Trophy className="h-8 w-8 text-amber-500 fill-amber-500 drop-shadow-glow" />
-                </motion.div>
-              )}
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
