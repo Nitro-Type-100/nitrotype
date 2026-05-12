@@ -12,6 +12,7 @@ export interface CommunityMember {
   name: string;
   username: string;
   avatarInitials: string;
+  avatarUrl?: string;
   role: MemberRole;
   status: OnlineStatus;
   badge?: string;

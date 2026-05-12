@@ -1,4 +1,4 @@
-import type { Message } from "@/features/community/model/community.type";
+import type { Message } from "@/lib/api/endpoints/community/community.type";
 import type { CommunityMember } from "../types";
 import { getInitials } from "./utils.mapper";
 
@@ -19,6 +19,7 @@ export function mapApiMessageToCommunityMember(message: Message): CommunityMembe
     name: authorName,
     username: usernameFallback,
     avatarInitials: getInitials(authorName),
+    avatarUrl: message.author?.avatarUrl ?? undefined,
     role: "GROUP_MEMBER",
     status: "offline",
   };

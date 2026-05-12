@@ -125,8 +125,12 @@ export function DMRow({
       )}
     >
       <div className="relative shrink-0">
-        <div className="w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] font-mono font-bold text-foreground">
-          {dm.initials}
+        <div className="w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] font-mono font-bold text-foreground overflow-hidden">
+          {dm.avatarUrl ? (
+            <img src={dm.avatarUrl} alt={dm.name} className="w-full h-full object-cover" />
+          ) : (
+            dm.initials
+          )}
         </div>
         <OnlineDot status={dm.status} />
       </div>

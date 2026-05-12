@@ -9,7 +9,7 @@ import type {
     DirectMessage,
 } from "../types";
 import type { SidebarNotice, MessagePayload, UiMessage } from "../types/controller.types";
-import type { Message as ApiMessage } from "@/features/community/model/community.type";
+import type { Message as ApiMessage } from "@/lib/api/endpoints/community/community.type";
 import {
     fetchChannels,
     fetchCreateChannel,
@@ -29,11 +29,11 @@ import {
     fetchRemoveReaction,
     fetchDMMessages,
     fetchSendDMMessage,
-} from "@/features/community/api/community.service";
+} from "@/lib/api/endpoints/community/community.service";
 import {
     ChannelType,
     MemberRole as ApiMemberRole,
-} from "@/features/community/model/community.type";
+} from "@/lib/api/endpoints/community/community.type";
 import { useTranslation } from "@/lib/i18n";
 import { useSession, signOut } from "next-auth/react";
 import { toast } from "sonner";
@@ -235,6 +235,7 @@ export function useCommunityPageController() {
         notices,
         loadChannels,
         setSidebarNotice,
+        setSelectedId,
     });
 
     // Hydrate live message

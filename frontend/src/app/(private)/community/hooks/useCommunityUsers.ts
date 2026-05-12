@@ -12,7 +12,7 @@ import {
     fetchChannels,
     fetchChannelMessages,
     fetchDMConversations,
-} from "@/features/community/api/community.service";
+} from "@/lib/api/endpoints/community/community.service";
 import { ApiRequestError } from "@/lib/api/errors";
 import { getInitials, mapApiUserToCommunityUser } from "../mappers/index.mappers";
 import { normalizeParticipantUsername } from "../utils/dm.utils";
@@ -68,7 +68,8 @@ export function useCommunityUsers({
                     existing.name === nextUser.name &&
                     existing.username === nextUser.username &&
                     existing.initials === nextUser.initials &&
-                    existing.status === nextUser.status
+                    existing.status === nextUser.status &&
+                    existing.avatarUrl === nextUser.avatarUrl
                 ) {
                     return prev;
                 }
@@ -159,6 +160,7 @@ export function useCommunityUsers({
                                     message.author.email?.split("@")[0] ||
                                     message.author.id.slice(0, 10),
                                 initials: getInitials(displayName),
+                                avatarUrl: message.author.avatarUrl ?? undefined,
                                 status: "offline",
                             });
                         });

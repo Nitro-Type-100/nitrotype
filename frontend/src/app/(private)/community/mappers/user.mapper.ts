@@ -22,6 +22,7 @@ export function mapApiUserToCommunityUser(
         name: displayName,
         username,
         initials: getInitials(displayName),
+        avatarUrl: user.profile?.avatarUrl ?? undefined,
         status: "offline",
     };
 }

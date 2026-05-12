@@ -25,6 +25,7 @@ export interface DirectMessage {
   name: string;
   username: string;
   initials: string;
+  avatarUrl?: string;
   status: OnlineStatus;
   lastMessage: string;
   lastAt: string;

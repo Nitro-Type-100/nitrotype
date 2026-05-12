@@ -16,7 +16,7 @@ import {
   fetchPresence,
   fetchUpdateChannel,
   fetchDeleteChannel,
-} from "@/features/community/api/community.service";
+} from "@/lib/api/endpoints/community/community.service";
 import {
   CreateChannelInput,
   AddMemberInput,
@@ -24,14 +24,14 @@ import {
   SendDMInput,
   UpdatePresenceInput,
   UpdateChannelInput,
-} from "@/features/community/model/community.input";
+} from "@/lib/api/endpoints/community/community.input";
 import {
   Channel,
   Message,
   ChannelInvite,
   DMConversation,
   UserPresence,
-} from "@/features/community/model/community.type";
+} from "@/lib/api/endpoints/community/community.type";
 
 export const communityKeys = {
   all: ["community"] as const,

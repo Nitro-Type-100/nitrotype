@@ -1,4 +1,4 @@
-import type { Channel } from "@/features/community/model/community.type";
+import type { Channel } from "@/lib/api/endpoints/community/community.type";
 import type { CommunityChannel } from "../types/channel.types";
 
 export function mapApiChannelToCommunityChannel(

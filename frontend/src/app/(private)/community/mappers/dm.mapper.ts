@@ -1,4 +1,4 @@
-import type { DMConversation } from "@/features/community/model/community.type";
+import type { DMConversation } from "@/lib/api/endpoints/community/community.type";
 import type { DirectMessage, CommunityUser } from "../types";
 import { getInitials } from "./utils.mapper";
 
@@ -11,7 +11,7 @@ export function mapConversationToDM(
   const counterpartId =
     conversation.participantId ??
     (currentUserId &&
-    conversation.participantAId === currentUserId
+      conversation.participantAId === currentUserId
       ? conversation.participantBId
       : conversation.participantAId);
 
@@ -41,6 +41,7 @@ export function mapConversationToDM(
     username: resolvedUsername,
     initials:
       knownUser?.initials ?? getInitials(resolvedName),
+    avatarUrl: knownUser?.avatarUrl ?? undefined,
     status: knownUser?.status ?? "offline",
     lastMessage:
       locale === "fr"

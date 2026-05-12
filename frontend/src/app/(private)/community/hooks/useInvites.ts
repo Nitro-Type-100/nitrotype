@@ -6,7 +6,7 @@ import {
     fetchMyInvites,
     fetchAcceptInvite,
     fetchRejectInvite,
-} from "@/features/community/api/community.service";
+} from "@/lib/api/endpoints/community/community.service";
 import { ApiRequestError } from "@/lib/api/errors";
 import { toast } from "sonner";
 
@@ -20,6 +20,7 @@ interface UseInvitesParams {
     };
     loadChannels: () => Promise<void>;
     setSidebarNotice: React.Dispatch<React.SetStateAction<SidebarNotice | null>>;
+    setSelectedId: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export function useInvites({
@@ -27,6 +28,7 @@ export function useInvites({
     notices,
     loadChannels,
     setSidebarNotice,
+    setSelectedId,
 }: UseInvitesParams) {
     const [pendingInvites, setPendingInvites] = useState<UiInvite[]>([]);
     const [invitesLoading, setInvitesLoading] = useState(false);
@@ -89,6 +91,9 @@ export function useInvites({
 
         if (result.success) {
             await Promise.all([loadChannels(), loadInvites()]);
+            if (result.data?.channelId) {
+                setSelectedId(result.data.channelId);
+            }
             setSidebarNotice({ kind: "success", message: notices.inviteAccepted });
         } else {
             void loadInvites();

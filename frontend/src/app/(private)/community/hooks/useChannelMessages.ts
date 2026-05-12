@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import type { CommunityUser, CommunityMember, OnlineStatus } from "../types";
 import type { UiMessage } from "../types/controller.types";
-import type { Message as ApiMessage } from "@/features/community/model/community.type";
+import type { Message as ApiMessage } from "@/lib/api/endpoints/community/community.type";
 import {
     fetchChannel,
     fetchChannelMessages,
@@ -12,8 +12,8 @@ import {
     fetchDeleteMessage,
     fetchAddReaction,
     fetchRemoveReaction,
-} from "@/features/community/api/community.service";
-import { ChannelType } from "@/features/community/model/community.type";
+} from "@/lib/api/endpoints/community/community.service";
+import { ChannelType } from "@/lib/api/endpoints/community/community.type";
 import {
     mapApiChannelToCommunityChannel,
     mapApiMessageToCommunityMember,

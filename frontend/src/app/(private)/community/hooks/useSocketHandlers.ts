@@ -5,7 +5,7 @@ import type { CommunityUser, CommunityMember, OnlineStatus, DirectMessage } from
 import type { UiMessage } from "../types/controller.types";
 import type {
     Message as ApiMessage,
-} from "@/features/community/model/community.type";
+} from "@/lib/api/endpoints/community/community.type";
 import {
     type SocketDMMessagePayload,
     type SocketPresencePayload,

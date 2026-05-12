@@ -104,7 +104,9 @@ export function ChannelView({
     const isNewChannel = channelId !== lastChannelIdRef.current;
     const isNewMessage = localMessages.length > prevLengthRef.current;
 
-    if (isNewChannel || isNewMessage) {
+    if (isNewChannel) {
+      bottomRef.current?.scrollIntoView({ behavior: "instant" });
+    } else if (isNewMessage) {
       bottomRef.current?.scrollIntoView({ behavior: "smooth" });
     }
 

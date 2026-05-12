@@ -191,11 +191,15 @@ export function ManageRoleModal({
                 <div className="flex items-center gap-3 p-3 rounded-sm bg-muted/20 border border-border/50">
                   <div
                     className={cn(
-                      "w-9 h-9 rounded-full flex items-center justify-center text-xs font-mono font-bold border shrink-0",
+                      "w-9 h-9 rounded-full flex items-center justify-center text-xs font-mono font-bold border shrink-0 overflow-hidden",
                       avatarColor(member.role),
                     )}
                   >
-                    {member.avatarInitials}
+                    {member.avatarUrl ? (
+                      <img src={member.avatarUrl} alt={member.name} className="w-full h-full object-cover" />
+                    ) : (
+                      member.avatarInitials
+                    )}
                   </div>
                   <div>
                     <p className="font-mono text-xs font-bold text-foreground">

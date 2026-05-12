@@ -3,11 +3,11 @@
 import { useState, useCallback, useMemo } from "react";
 import type { CommunityUser, DirectMessage, CommunityMember, OnlineStatus } from "../types";
 import type { SidebarNotice } from "../types/controller.types";
-import type { Message as ApiMessage, DMConversation as ApiDMConversation } from "@/features/community/model/community.type";
+import type { Message as ApiMessage, DMConversation as ApiDMConversation } from "@/lib/api/endpoints/community/community.type";
 import {
     fetchDMConversations,
     fetchCreateOrOpenDM,
-} from "@/features/community/api/community.service";
+} from "@/lib/api/endpoints/community/community.service";
 import {
     mapConversationToDM,
     getInitials,

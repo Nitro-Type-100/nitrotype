@@ -7,7 +7,7 @@ import { getSocketConfig } from "@/features/config";
 import type {
   DMConversation,
   Message,
-} from "@/features/community/model/community.type";
+} from "@/lib/api/endpoints/community/community.type";
 
 export interface SocketChannelMessagePayload {
   channelId: string;

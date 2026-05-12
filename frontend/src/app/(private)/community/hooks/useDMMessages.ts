@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import type { UiMessage, MessagePayload } from "../types/controller.types";
 import type { DirectMessage, OnlineStatus } from "../types";
-import type { Message as ApiMessage } from "@/features/community/model/community.type";
+import type { Message as ApiMessage } from "@/lib/api/endpoints/community/community.type";
 import {
     fetchDMMessages,
     fetchSendDMMessage,
@@ -11,7 +11,7 @@ import {
     fetchDeleteMessage,
     fetchAddReaction,
     fetchRemoveReaction,
-} from "@/features/community/api/community.service";
+} from "@/lib/api/endpoints/community/community.service";
 import { mapApiMessageToUiMessage } from "../mappers/index.mappers";
 import { isUuid } from "../mappers/index.mappers";
 
