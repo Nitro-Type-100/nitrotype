@@ -24,14 +24,14 @@ export class FriendshipListener {
     );
 
     // Emite evento para o módulo de notificação persistir
-    // await this.eventBus.publish([
-    //   new FriendNotificationEvent(
-    //     event.receiverId,
-    //     "FRIEND_REQUEST",
-    //     event.senderName,
-    //     { senderId: event.senderId },
-    //   ),
-    // ]);
+    await this.eventBus.publish([
+      new FriendNotificationEvent(
+        event.receiverId,
+        "FRIEND_REQUEST",
+        event.senderName,
+        { senderId: event.senderId },
+      ),
+    ]);
 
     // Notifica o receiver via WS
     this.gateway.notifyFriendRequest(event.receiverId, {
@@ -49,14 +49,14 @@ export class FriendshipListener {
       `[friend.request.accepted] ${event.receiverId} aceitou ${event.senderId}`,
     );
 
-    // await this.eventBus.publish([
-    //   new FriendNotificationEvent(
-    //     event.senderId,
-    //     "FRIEND_ACCEPTED",
-    //     event.receiverName,
-    //     { receiverId: event.receiverId },
-    //   ),
-    // ]);
+    await this.eventBus.publish([
+      new FriendNotificationEvent(
+        event.senderId,
+        "FRIEND_ACCEPTED",
+        event.receiverName,
+        { receiverId: event.receiverId },
+      ),
+    ]);
 
     this.gateway.notifyFriendRequest(event.senderId, {
       action: "FRIEND_ACCEPTED",
@@ -73,14 +73,14 @@ export class FriendshipListener {
       `[friend.request.rejected] ${event.receiverId} rejeitou ${event.senderId}`,
     );
 
-    // await this.eventBus.publish([
-    //   new FriendNotificationEvent(
-    //     event.senderId,
-    //     "FRIEND_REJECTED",
-    //     event.receiverName,
-    //     { receiverId: event.receiverId },
-    //   ),
-    // ]);
+    await this.eventBus.publish([
+      new FriendNotificationEvent(
+        event.senderId,
+        "FRIEND_REJECTED",
+        event.receiverName,
+        { receiverId: event.receiverId },
+      ),
+    ]);
 
     this.gateway.notifyFriendRequest(event.senderId, {
       action: "FRIEND_REJECTED",
@@ -95,14 +95,14 @@ export class FriendshipListener {
       `[friend.removed] ${event.userId} removeu ${event.friendId}`,
     );
 
-    // await this.eventBus.publish([
-    //   new FriendNotificationEvent(
-    //     event.friendId,
-    //     "FRIEND_REMOVED",
-    //     event.userName,
-    //     { userId: event.userId },
-    //   ),
-    // ]);
+    await this.eventBus.publish([
+      new FriendNotificationEvent(
+        event.friendId,
+        "FRIEND_REMOVED",
+        event.userName,
+        { userId: event.userId },
+      ),
+    ]);
 
     this.gateway.notifyFriendRequest(event.friendId, {
       action: "FRIEND_REMOVED",
