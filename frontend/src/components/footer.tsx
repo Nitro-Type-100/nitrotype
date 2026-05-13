@@ -15,7 +15,7 @@ export function Footer() {
 						href="/privacy-policy"
 						className="font-mono text-xs text-muted-foreground hover:text-foreground transition-colors"
 					>
-						Política de Privacidade
+						{t("home.footer.privacy_policy")}
 					</Link>
 				</div>
 				
