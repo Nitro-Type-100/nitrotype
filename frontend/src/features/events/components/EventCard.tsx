@@ -13,6 +13,7 @@ import {
 } from "@/lib/api/endpoints/events/event.type";
 import { EventBadge } from "@/components/events/EventBadge";
 import { useRouter } from "next/navigation";
+import { eventCardLabelsByLocale } from "./constants";
 
 interface Props {
   event: TypingEvent;
@@ -22,41 +23,7 @@ interface Props {
 export function EventCard({ event, index }: Props) {
   const { locale } = useTranslation();
   const router = useRouter();
-  const labels = {
-    pt: {
-      official: "Oficial",
-      private: "Privado",
-      participating: "participando",
-      full: "cheio",
-      xpActive: "XP Ativo",
-      casualPersonal: "Casual & Pessoal",
-      ongoing: "A decorrer...",
-      finished: "Terminado",
-      starts: "Começa",
-    },
-    en: {
-      official: "Official",
-      private: "Private",
-      participating: "participating",
-      full: "full",
-      xpActive: "Active XP",
-      casualPersonal: "Casual & Personal",
-      ongoing: "In progress...",
-      finished: "Finished",
-      starts: "Starts",
-    },
-    fr: {
-      official: "Officiel",
-      private: "Privé",
-      participating: "participants",
-      full: "rempli",
-      xpActive: "XP actif",
-      casualPersonal: "Décontracté & Personnel",
-      ongoing: "En cours...",
-      finished: "Terminé",
-      starts: "Commence",
-    },
-  }[locale];
+  const labels = eventCardLabelsByLocale[locale as keyof typeof eventCardLabelsByLocale] || eventCardLabelsByLocale.en;
   const isPublic = event.type === EventType.PUBLIC;
   const isScheduled = event.status === EventStatus.SCHEDULED;
   const isFinished = event.status === EventStatus.FINISHED;
@@ -76,7 +43,7 @@ export function EventCard({ event, index }: Props) {
       transition={{ delay: index * 0.05 }}
       whileHover={{ y: -4 }}
       className={cn(
-        "group relative flex flex-col rounded-sm border bg-card/40 glass overflow-hidden transition-all",
+        "group relative flex flex-col rounded-sm border bg-card/40 glass overflow-hidden transition-all cursor-pointer",
         isPublic
           ? "border-primary/20 hover:border-primary/40"
           : "border-border hover:border-border/80",
@@ -96,7 +63,7 @@ export function EventCard({ event, index }: Props) {
         <div className="absolute top-0 right-0 px-2 py-1 bg-primary/10 border-b border-l border-primary/20 rounded-bl-sm flex items-center gap-1 z-10">
           <Lock className="h-3 w-3 text-muted-foreground/60" />
           <span className="text-[9px] font-mono font-bold text-primary uppercase tracking-tighter">
-            {labels.private}
+            {labels.event}
           </span>
         </div>
       )}
