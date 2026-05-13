@@ -8,6 +8,7 @@ import { EventsCarousel } from "@/features/events/components/EventsCarousel";
 import { useGetRecentXpTransations } from "@/features/users/hooks/user-get-recent-xp-transations.hook";
 import { userGetMeHook } from "@/features/users/hooks/user-get-me.hook";
 import { EventsShowcase } from "./components/EventsShowCase";
+import { Footer } from "@/components/footer";
 
 const labelsByLocale = {
   pt: {
@@ -144,6 +145,7 @@ export default function EventsPage() {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

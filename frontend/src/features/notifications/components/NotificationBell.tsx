@@ -65,7 +65,7 @@ export function NotificationBell() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-3 w-80 sm:w-96 rounded-xl border border-border bg-background/95 backdrop-blur-md shadow-2xl overflow-hidden z-60 animate-in fade-in zoom-in-95 duration-200">
+        <div className="absolute right-0 mt-3 w-72 sm:w-80 md:w-96 rounded-xl border border-border bg-background/95 backdrop-blur-md shadow-2xl overflow-hidden z-60 animate-in fade-in zoom-in-95 duration-200">
           <div className="p-4 border-b border-border flex items-center justify-between bg-card/20">
             <div className="flex items-center gap-2">
               <h3 className="text-xs font-mono font-bold uppercase tracking-widest leading-none">
