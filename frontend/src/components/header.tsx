@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { User, LogOut, ChevronDown, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import { ThemeChanger } from "./theme-changer";
+import { LanguageSelector } from "./language-selector";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useTranslation } from "@/lib/i18n";
@@ -14,7 +15,7 @@ import { useUser } from "@/hooks/use-user";
 import { userGetMeHook } from "@/features/users/hooks/user-get-me.hook";
 
 export function Header() {
-  const { t, locale, setLocale } = useTranslation();
+  const { t, locale } = useTranslation();
 
   const navItems = [
     { label: t("nav.dashboard"), href: "/dashboard" },
@@ -34,6 +35,8 @@ export function Header() {
   const { data: session, status } = useSession();
   const { data: user, refetch: refetchUser, error } = userGetMeHook();
   const avatarUrl = user?.data?.avatarUrl;
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const hamburgerButtonRef = useRef<HTMLButtonElement>(null);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -47,6 +50,28 @@ export function Header() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (!isMobileMenuOpen) return;
+
+      const target = event.target as Node;
+      if (
+        mobileMenuRef.current &&
+        hamburgerButtonRef.current &&
+        !mobileMenuRef.current.contains(target) &&
+        !hamburgerButtonRef.current.contains(target)
+      ) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    if (isMobileMenuOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+      return () => document.removeEventListener("mousedown", handleClickOutside);
+    }
+  }, [isMobileMenuOpen]);
 
   // Validate backend session when NextAuth considers user authenticated
   const sessionCheckedRef = useRef(false);
@@ -95,7 +120,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 xl:flex">
             {status === "authenticated" &&
               navItems.map((item, index) => (
                 <Link
@@ -149,52 +174,13 @@ export function Header() {
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="hidden items-center gap-1 sm:flex">
-              <div className="flex bg-secondary/30 rounded-lg p-0.5 mr-2 border border-border/50">
-                <button
-                  onClick={() => setLocale("pt")}
-                  className={cn(
-                    "px-2 py-1 rounded-md font-mono text-[10px] uppercase transition-all",
-                    locale === "pt"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  PT
-                </button>
-                <button
-                  onClick={() => setLocale("en")}
-                  className={cn(
-                    "px-2 py-1 rounded-md font-mono text-[10px] uppercase transition-all",
-                    locale === "en"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  EN
-                </button>
-                <button
-                  onClick={() => setLocale("fr")}
-                  className={cn(
-                    "px-2 py-1 rounded-md font-mono text-[10px] uppercase transition-all",
-                    locale === "fr"
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  FR
-                </button>
-              </div>
-              {status === "authenticated" && <NotificationBell />}
-              <ThemeChanger />
-              <ThemeToggle />
-            </div>
+            <LanguageSelector compact showNotifications layout="horizontal" />
 
             <div className="hidden h-5 w-px bg-border sm:block" />
 
             {/* Auth Section */}
             {status === "authenticated" ? (
-              <div className="relative hidden md:block">
+              <div className="relative hidden xl:block">
                 <button
                   onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
                   className="flex items-center gap-2 pl-2 pr-1 py-1 rounded-full border border-border bg-card/40 hover:bg-secondary/50 transition-all font-mono text-xs text-foreground group"
@@ -244,9 +230,9 @@ export function Header() {
                 )}
               </div>
             ) : status === "loading" ? (
-              <div className="h-9 w-24 bg-card/40 animate-pulse rounded-full border border-border hidden md:block" />
+              <div className="h-9 w-24 bg-card/40 animate-pulse rounded-full border border-border hidden xl:block" />
             ) : (
-              <div className="hidden items-center gap-3 md:flex">
+              <div className="hidden items-center gap-3 xl:flex">
                 <Link
                   href="/login"
                   className="rounded-lg px-4 py-2 font-mono text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
@@ -263,8 +249,9 @@ export function Header() {
             )}
 
             <button
+              ref={hamburgerButtonRef}
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card/50 md:hidden transition-colors hover:bg-secondary"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-card/50 xl:hidden transition-colors hover:bg-secondary"
               aria-label="Toggle menu"
             >
               {isMobileMenuOpen ? (
@@ -278,11 +265,12 @@ export function Header() {
 
         {/* Mobile Menu */}
         <div
+          ref={mobileMenuRef}
           className={cn(
-            " transition-all duration-400 md:hidden bg-background overflow-hidden",
+            "transition-all duration-400 xl:hidden bg-background overflow-visible",
             isMobileMenuOpen
-              ? "max-h-125 opacity-100 pt-4"
-              : "max-h-0 opacity-0",
+              ? "max-h-fit opacity-100 pt-4"
+              : "max-h-0 opacity-0 pointer-events-none",
           )}
         >
           <div className="flex flex-col gap-1 border-t border-border/50 pt-4">
@@ -320,47 +308,34 @@ export function Header() {
                   >
                     <LogOut className="h-4 w-4" /> {t("nav.logout")}
                   </button>
-                </>
-              ) : (
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="col-span-2 flex bg-secondary/30 rounded-lg p-0.5 mb-2 border border-border/50">
-                    <button
-                      onClick={() => setLocale("pt")}
-                      className={cn(
-                        "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
-                        locale === "pt"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      Português
-                    </button>
-                    <button
-                      onClick={() => setLocale("en")}
-                      className={cn(
-                        "flex-1 px-2 py-2.5 rounded-md font-mono text-xs uppercase transition-all",
-                        locale === "en"
-                          ? "bg-primary text-primary-foreground shadow-sm"
-                          : "text-muted-foreground",
-                      )}
-                    >
-                      English
-                    </button>
+                  <div className="border-t border-border/50 pt-4 mt-2 flex justify-center">
+                    <LanguageSelector compact={false} showNotifications={false} layout="horizontal" hideOnMobile={false} />
                   </div>
-                  <Link
-                    href="/login"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex h-12 items-center justify-center rounded-lg border border-border font-mono text-xs text-muted-foreground"
-                  >
-                    {t("nav.login")}
-                  </Link>
-                  <Link
-                    href="/register"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex h-12 items-center justify-center rounded-lg bg-primary font-mono text-xs font-bold text-primary-foreground"
-                  >
-                    {t("nav.register")}
-                  </Link>
+                </>
+              ) : status === "loading" ? (
+                <div className="space-y-2">
+                  <div className="h-12 bg-card/40 animate-pulse rounded-lg" />
+                  <div className="h-12 bg-card/40 animate-pulse rounded-lg" />
+                </div>
+              ) : (
+                <div className="flex flex-col gap-3 w-full items-center">
+                  <LanguageSelector compact={false} showNotifications={false} layout="vertical" hideOnMobile={false} />
+                  <div className="grid grid-cols-2 gap-3 w-full">
+                    <Link
+                      href="/login"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="flex h-12 items-center justify-center rounded-lg border border-border font-mono text-xs text-muted-foreground"
+                    >
+                      {t("nav.login")}
+                    </Link>
+                    <Link
+                      href="/register"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="flex h-12 items-center justify-center rounded-lg bg-primary font-mono text-xs font-bold text-primary-foreground"
+                    >
+                      {t("nav.register")}
+                    </Link>
+                  </div>
                 </div>
               )}
             </div>
