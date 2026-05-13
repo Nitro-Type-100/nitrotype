@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import type { UiMessage, MessagePayload } from "../types/controller.types";
 import type { DirectMessage, OnlineStatus } from "../types";
 import type { Message as ApiMessage } from "@/lib/api/endpoints/community/community.type";
@@ -25,6 +25,8 @@ interface UseDMMessagesParams {
     setApiDMs: React.Dispatch<React.SetStateAction<DirectMessage[]>>;
     setExtraDMs: React.Dispatch<React.SetStateAction<DirectMessage[]>>;
     setSelectedId: React.Dispatch<React.SetStateAction<string>>;
+    dmMessagesById: Record<string, UiMessage[]>;
+    setDmMessagesById: React.Dispatch<React.SetStateAction<Record<string, UiMessage[]>>>;
 }
 
 export function useDMMessages({
@@ -37,8 +39,9 @@ export function useDMMessages({
     setApiDMs,
     setExtraDMs,
     setSelectedId,
+    dmMessagesById,
+    setDmMessagesById,
 }: UseDMMessagesParams) {
-    const [dmMessagesById, setDmMessagesById] = useState<Record<string, UiMessage[]>>({});
 
     // Load DM messages when selected
     useEffect(() => {

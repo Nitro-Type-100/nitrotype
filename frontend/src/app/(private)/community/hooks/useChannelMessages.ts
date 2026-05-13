@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import type { CommunityUser, CommunityMember, OnlineStatus } from "../types";
 import type { UiMessage } from "../types/controller.types";
 import type { Message as ApiMessage } from "@/lib/api/endpoints/community/community.type";
@@ -36,6 +36,10 @@ interface UseChannelMessagesParams {
     setPrivateGroups: React.Dispatch<React.SetStateAction<CommunityChannel[]>>;
     communitySocketConnected: boolean;
     emitCommunityEvent: (event: string, data: any) => void;
+    channelMessagesById: Record<string, UiMessage[]>;
+    setChannelMessagesById: React.Dispatch<React.SetStateAction<Record<string, UiMessage[]>>>;
+    channelMembersById: Record<string, CommunityMember[]>;
+    setChannelMembersById: React.Dispatch<React.SetStateAction<Record<string, CommunityMember[]>>>;
 }
 
 export function useChannelMessages({
@@ -51,9 +55,11 @@ export function useChannelMessages({
     setPrivateGroups,
     communitySocketConnected,
     emitCommunityEvent,
+    channelMessagesById,
+    setChannelMessagesById,
+    channelMembersById,
+    setChannelMembersById,
 }: UseChannelMessagesParams) {
-    const [channelMessagesById, setChannelMessagesById] = useState<Record<string, UiMessage[]>>({});
-    const [channelMembersById, setChannelMembersById] = useState<Record<string, CommunityMember[]>>({});
     const [, setMessagesLoading] = useState(false);
     const [, setMessagesError] = useState<string | null>(null);
 
