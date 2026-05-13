@@ -106,8 +106,12 @@ export function ChannelView({
     const isNewMessage = localMessages.length > prevLengthRef.current;
 
     if (isNewChannel) {
-      // Don't auto-scroll to bottom on channel entry — let user start
-      // reading from the top (oldest messages first).
+      requestAnimationFrame(() => {
+        bottomRef.current?.scrollIntoView({
+          behavior: "instant",
+          block: "end",
+        });
+      });
     } else if (isNewMessage) {
       // Only auto-scroll if user is already near the bottom
       const container = feedContainerRef.current ?? bottomRef.current?.parentElement;

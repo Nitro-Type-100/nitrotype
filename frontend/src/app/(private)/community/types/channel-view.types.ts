@@ -4,6 +4,7 @@ export interface MentionCandidate {
   id: string;
   name: string;
   username: string;
+  avatarUrl: string;
 }
 
 export interface MentionTarget {
