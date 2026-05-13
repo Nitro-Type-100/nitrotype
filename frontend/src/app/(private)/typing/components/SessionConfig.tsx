@@ -35,10 +35,6 @@ export function SessionConfig({
 
   return (
     <div className="relative overflow-hidden rounded-sm border border-border bg-card/40 p-6 glass sm:p-8">
-      <div className="absolute right-0 top-0 p-4 opacity-10">
-        <Keyboard className="h-24 w-24" />
-      </div>
-
       <div className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-sm border border-primary/20 bg-primary/10">
@@ -61,7 +57,7 @@ export function SessionConfig({
             <Zap className="h-3 w-3 text-primary" />
             {labels.codeCategory}
           </label>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Object.values(TypingCategory).map((category) => (
               <button
                 key={category}
@@ -88,7 +84,7 @@ export function SessionConfig({
             <Target className="h-3 w-3 text-primary" />
             {labels.difficulty}
           </label>
-          <div className="grid grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {Object.values(TypingDifficulty).map((difficulty) => (
               <button
                 key={difficulty}
