@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { fetchDeleteChannel } from "../api/community.service";
+import { fetchDeleteChannel } from "../services/channel.service";
 import { communityKeys } from "@/hooks/use-community";
 
 export function useDeleteChannel() {

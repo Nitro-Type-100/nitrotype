@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { fetchUpdatePresence } from "@/features/community/services/community.service";
-import { UserPresenceStatus } from "@/features/community/types/community.type";
+import { UserPresenceStatus } from "@/features/community/types/enums.type";
 import { PRESENCE_HEARTBEAT_MS } from "../utils/presence.utils";
 
 export function usePresenceHeartbeat() {

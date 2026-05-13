@@ -13,7 +13,7 @@ import {
     fetchAddReaction,
     fetchRemoveReaction,
 } from "@/features/community/services/community.service";
-import { ChannelType } from "@/features/community/types/community.type";
+import { ChannelType } from "@/features/community/types/enums.type";
 import {
     mapApiChannelToCommunityChannel,
     mapApiMessageToCommunityMember,

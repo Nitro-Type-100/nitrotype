@@ -1,7 +1,7 @@
 import {
     UserPresenceStatus,
-    type UserPresence,
-} from "@/features/community/types/community.type";
+} from "@/features/community/types/enums.type";
+import type { UserPresence } from "@/features/community/types/community.type";
 
 import type { OnlineStatus } from "../types/user.types";
 

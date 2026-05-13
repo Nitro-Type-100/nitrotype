@@ -10,7 +10,7 @@ import {
     fetchUpdateChannel,
     fetchDeleteChannel,
 } from "@/features/community/services/community.service";
-import { ChannelType } from "@/features/community/types/community.type";
+import { ChannelType } from "@/features/community/types/enums.type";
 import { mapApiChannelToCommunityChannel } from "../mappers/index.mappers";
 
 interface UseGroupManagementProps {

@@ -9,7 +9,7 @@ import {
     fetchRemoveMember,
     fetchBanMember,
 } from "@/features/community/services/community.service";
-import { MemberRole as ApiMemberRole } from "@/features/community/types/community.type";
+import { MemberRole as ApiMemberRole } from "@/features/community/types/enums.type";
 import { isUuid } from "../mappers/index.mappers";
 import { ApiRequestError } from "@/lib/api/errors";
 
