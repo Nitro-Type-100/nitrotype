@@ -12,7 +12,7 @@ import type {
 
 import type {
   Message as ApiMessage,
-} from "@/lib/api/endpoints/community/community.type";
+} from "@/features/community/types/community.type";
 
 export interface SocketContext {
   resolvedCurrentUserId: string | undefined;

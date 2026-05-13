@@ -3,8 +3,8 @@
 import React, { useMemo, useState, useEffect, useCallback } from "react";
 import type { DirectMessage, CommunityMember } from "../types";
 import type { SidebarNotice, UiMessage } from "../types/controller.types";
-import type { Message as ApiMessage } from "@/lib/api/endpoints/community/community.type";
-import { fetchPresence } from "@/lib/api/endpoints/community/community.service";
+import type { Message as ApiMessage } from "@/features/community/types/community.type";
+import { fetchPresence } from "@/features/community/services/community.service";
 import { useTranslation } from "@/lib/i18n";
 import { useSession, signOut } from "next-auth/react";
 import { fetchUserMe } from "@/lib/api/endpoints/user/user.service";
@@ -196,6 +196,20 @@ export function useCommunityPageController() {
         setSidebarNotice,
         setSelectedId,
     });
+
+    // Initial load: invites + community users
+    useEffect(() => {
+        void loadInvites();
+        void loadCommunityUsers();
+    }, [loadInvites, loadCommunityUsers]);
+
+    // Poll invites every 15s for real-time invite visibility
+    useEffect(() => {
+        const intervalId = window.setInterval(() => {
+            void loadInvites();
+        }, 15_000);
+        return () => window.clearInterval(intervalId);
+    }, [loadInvites]);
 
     // DM Conversations
     const {

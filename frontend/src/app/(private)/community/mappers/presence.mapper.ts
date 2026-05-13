@@ -1,7 +1,7 @@
 import {
     UserPresenceStatus,
     type UserPresence,
-} from "@/lib/api/endpoints/community/community.type";
+} from "@/features/community/types/community.type";
 
 import type { OnlineStatus } from "../types/user.types";
 

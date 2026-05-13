@@ -1,4 +1,4 @@
-import type { Message } from "@/lib/api/endpoints/community/community.type";
+import type { Message } from "@/features/community/types/community.type";
 import type { CommunityMember } from "../types";
 import { getInitials } from "./utils.mapper";
 

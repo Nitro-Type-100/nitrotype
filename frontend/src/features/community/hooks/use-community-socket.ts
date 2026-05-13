@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { io, type Socket } from "socket.io-client";
-import { API_URL } from "@/lib/api/config";
 import { getSocketConfig } from "@/features/config";
 import type {
   DMConversation,
   Message,
-} from "@/lib/api/endpoints/community/community.type";
+} from "@/features/community/types/community.type";
 
 export interface SocketChannelMessagePayload {
   channelId: string;
@@ -74,8 +73,6 @@ interface UseCommunitySocketOptions {
   enabled?: boolean;
   handlers?: CommunitySocketHandlers;
 }
-
-
 
 function resolveSocketErrorMessage(payload: unknown): string | null {
   if (payload instanceof Error) return payload.message;

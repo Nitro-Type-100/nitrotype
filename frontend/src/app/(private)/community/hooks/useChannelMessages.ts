@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
 import type { CommunityUser, CommunityMember, OnlineStatus } from "../types";
 import type { UiMessage } from "../types/controller.types";
-import type { Message as ApiMessage } from "@/lib/api/endpoints/community/community.type";
+import type { Message as ApiMessage } from "@/features/community/types/community.type";
 import {
     fetchChannel,
     fetchChannelMessages,
@@ -12,8 +12,8 @@ import {
     fetchDeleteMessage,
     fetchAddReaction,
     fetchRemoveReaction,
-} from "@/lib/api/endpoints/community/community.service";
-import { ChannelType } from "@/lib/api/endpoints/community/community.type";
+} from "@/features/community/services/community.service";
+import { ChannelType } from "@/features/community/types/community.type";
 import {
     mapApiChannelToCommunityChannel,
     mapApiMessageToCommunityMember,
@@ -281,11 +281,13 @@ export function useChannelMessages({
 
     const messages = selectedChannel ? (channelMessagesById[selectedChannel.id] ?? []) : [];
 
-    const mentionCandidates = selectedChannelMembers.map((member) => ({
-        id: member.id,
-        name: member.name,
-        username: member.username,
-    }));
+    const mentionCandidates = selectedChannelMembers
+        .filter((member) => member.id !== resolvedCurrentUserId)
+        .map((member) => ({
+            id: member.id,
+            name: member.name,
+            username: member.username,
+        }));
 
     // Channel message action handlers
     async function handleSendChannelMessage(payload: MessagePayload) {

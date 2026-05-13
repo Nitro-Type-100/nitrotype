@@ -117,19 +117,31 @@ export function ChannelMessageBubble({
   async function handleReaction(emoji: string) {
     const reaction = reactions.find((item) => item.emoji === emoji);
     const hasReacted = Boolean(reaction?.reacted);
+    // Find any existing reaction by the current user
+    const existingReacted = reactions.find((item) => item.reacted);
 
     if (!onAddReaction && !onRemoveReaction) {
+      // Local-only: if user already reacted with a different emoji, remove old first
+      if (existingReacted && existingReacted.emoji !== emoji) {
+        toggleReactionLocally(existingReacted.emoji);
+      }
       toggleReactionLocally(emoji);
       return;
     }
 
     try {
       if (hasReacted) {
+        // Clicking the same emoji = remove it (toggle off)
         await onRemoveReaction?.(msg.id, emoji);
         if (!onRemoveReaction) {
           toggleReactionLocally(emoji);
         }
         return;
+      }
+
+      // If user already reacted with a different emoji, remove old reaction first
+      if (existingReacted && existingReacted.emoji !== emoji) {
+        await onRemoveReaction?.(msg.id, existingReacted.emoji);
       }
 
       await onAddReaction?.(msg.id, emoji);

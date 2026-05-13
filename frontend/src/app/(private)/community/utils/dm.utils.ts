@@ -3,7 +3,7 @@ import type { DMMessageEnvelope } from "../types/controller.types";
 import type {
     DMConversation as ApiDMConversation,
     Message as ApiMessage,
-} from "@/lib/api/endpoints/community/community.type";
+} from "@/features/community/types/community.type";
 import type {
     SocketDMMessagePayload,
 } from "@/features/community/hooks/use-community-socket";

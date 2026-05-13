@@ -1,5 +1,5 @@
 import type { OnlineStatus } from "../types";
-import { UserPresenceStatus } from "@/lib/api/endpoints/community/community.type";
+import { UserPresenceStatus } from "@/features/community/types/community.type";
 import { mapPresenceToOnlineStatus } from "../mappers/index.mappers";
 
 export const PRESENCE_HEARTBEAT_MS = 15000;

@@ -1,4 +1,4 @@
-import type { DMConversation } from "@/lib/api/endpoints/community/community.type";
+import type { DMConversation } from "@/features/community/types/community.type";
 import type { DirectMessage, CommunityUser } from "../types";
 import { getInitials } from "./utils.mapper";
 

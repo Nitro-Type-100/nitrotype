@@ -8,8 +8,8 @@ import {
     fetchUpdateMemberRole,
     fetchRemoveMember,
     fetchBanMember,
-} from "@/lib/api/endpoints/community/community.service";
-import { MemberRole as ApiMemberRole } from "@/lib/api/endpoints/community/community.type";
+} from "@/features/community/services/community.service";
+import { MemberRole as ApiMemberRole } from "@/features/community/types/community.type";
 import { isUuid } from "../mappers/index.mappers";
 import { ApiRequestError } from "@/lib/api/errors";
 

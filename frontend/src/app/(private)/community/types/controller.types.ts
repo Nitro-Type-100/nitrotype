@@ -1,5 +1,5 @@
 import type { CommunityMessage } from "./message.types";
-import type { Message as ApiMessage, DMConversation as ApiDMConversation } from "@/lib/api/endpoints/community/community.type";
+import type { Message as ApiMessage, DMConversation as ApiDMConversation } from "@/features/community/types/community.type";
 
 export type UiMessage = CommunityMessage;
 

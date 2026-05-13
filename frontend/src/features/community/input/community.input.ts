@@ -3,7 +3,7 @@ import {
   MemberRole,
   MessageType,
   UserPresenceStatus,
-} from "./community.type";
+} from "../types/community.type";
 
 export interface CreateChannelInput {
   name: string;

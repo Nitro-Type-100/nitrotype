@@ -6,7 +6,7 @@ import {
   ChannelInvite,
   DMConversation,
   UserPresence,
-} from "./community.type";
+} from "../types/community.type";
 
 type DMMessagesData = {
   conversation: {

@@ -99,15 +99,25 @@ export function ChannelView({
 
   const prevLengthRef = useRef(localMessages.length);
   const lastChannelIdRef = useRef(channelId);
+  const feedContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const isNewChannel = channelId !== lastChannelIdRef.current;
     const isNewMessage = localMessages.length > prevLengthRef.current;
 
     if (isNewChannel) {
-      bottomRef.current?.scrollIntoView({ behavior: "instant" });
+      // Don't auto-scroll to bottom on channel entry — let user start
+      // reading from the top (oldest messages first).
     } else if (isNewMessage) {
-      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+      // Only auto-scroll if user is already near the bottom
+      const container = feedContainerRef.current ?? bottomRef.current?.parentElement;
+      if (container) {
+        const distanceFromBottom =
+          container.scrollHeight - container.scrollTop - container.clientHeight;
+        if (distanceFromBottom < 200) {
+          bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+        }
+      }
     }
 
     lastChannelIdRef.current = channelId;

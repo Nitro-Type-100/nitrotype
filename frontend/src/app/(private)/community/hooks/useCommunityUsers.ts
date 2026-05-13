@@ -12,7 +12,7 @@ import {
     fetchChannels,
     fetchChannelMessages,
     fetchDMConversations,
-} from "@/lib/api/endpoints/community/community.service";
+} from "@/features/community/services/community.service";
 import { ApiRequestError } from "@/lib/api/errors";
 import { getInitials, mapApiUserToCommunityUser } from "../mappers/index.mappers";
 import { normalizeParticipantUsername } from "../utils/dm.utils";

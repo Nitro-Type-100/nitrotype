@@ -6,7 +6,7 @@ import {
     fetchMyInvites,
     fetchAcceptInvite,
     fetchRejectInvite,
-} from "@/lib/api/endpoints/community/community.service";
+} from "@/features/community/services/community.service";
 import { ApiRequestError } from "@/lib/api/errors";
 import { toast } from "sonner";
 
