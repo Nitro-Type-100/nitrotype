@@ -55,7 +55,6 @@ async function bootstrap() {
   }
 
   app.enableCors(config.get("app.cors"));
-  await app.listen(port);
   console.log(`\n🚀 ${name}: http://localhost:${port}`);
   console.log(` CORS:`, config.get("app.cors"));
   if (!isProd) console.log(`📚 Swagger:  http://localhost:${port}/swagger`);
