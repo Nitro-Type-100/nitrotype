@@ -2,7 +2,7 @@
 
 import {
   useCommunitySocket,
-} from "@/features/community/hooks/use-community-socket";
+} from "@/features/community/hooks/socket/community-socket";
 
 import {
   createCommunitySocketHandlers,
