@@ -309,7 +309,7 @@ export function useCommunityPageController() {
         loadDMConversations,
         upsertDMPreview,
         selectedDMMembers:
-            getSelectedDMMembers,
+        getSelectedDMMembers,
         handleAddDirectFriends,
     } = useDMConversations({
         resolvedCurrentUserId,
@@ -464,7 +464,8 @@ export function useCommunityPageController() {
                 `${fallbackUsername}@local`;
 
             const fallbackAvatarUrl =
-                message.author?.avatarUrl ||
+                (message.author as any)?.avatarUrl ||
+                (message.author as any)?.profile?.avatarUrl ||
                 (
                     isCurrentUser &&
                         session?.user &&
@@ -481,7 +482,8 @@ export function useCommunityPageController() {
                         ? session?.user?.image
                         : undefined
                 ) ||
-                knownAuthor?.avatarUrl;
+                knownAuthor?.avatarUrl ||
+                undefined;
 
             return {
                 ...message,
