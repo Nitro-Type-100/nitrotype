@@ -57,32 +57,16 @@ export function useCommunityPageController() {
         return "";
     });
 
-    const [removedMemberIdsByChannel, setRemovedMemberIdsByChannel] = useState<Record<string, string[]>>(() => {
-        if (typeof window !== "undefined") {
-            try {
-                const saved = localStorage.getItem("community_removed_members");
-                return saved ? JSON.parse(saved) : {};
-            } catch {
-                return {};
-            }
-        }
-        return {};
-    });
+    const [removedMemberIdsByChannel, setRemovedMemberIdsByChannel] = useState<Record<string, string[]>>({});
 
     const registerRemovedMember = useCallback((channelId: string, memberId: string) => {
         setRemovedMemberIdsByChannel((prev) => {
             const current = prev[channelId] ?? [];
             if (current.includes(memberId)) return prev;
-            const next = {
+            return {
                 ...prev,
                 [channelId]: [...current, memberId],
             };
-            if (typeof window !== "undefined") {
-                try {
-                    localStorage.setItem("community_removed_members", JSON.stringify(next));
-                } catch { }
-            }
-            return next;
         });
     }, []);
 
@@ -266,7 +250,13 @@ export function useCommunityPageController() {
                 (isCurrentUser ? session?.user?.email?.trim() : undefined) ||
                 `${fallbackUsername}@local`;
 
-            if (message.author && message.author.name?.trim() && message.author.username) {
+            const fallbackAvatarUrl =
+                message.author?.avatarUrl ||
+                (isCurrentUser && session?.user && 'avatarUrl' in session.user ? (session.user.avatarUrl as string) : undefined) ||
+                (isCurrentUser ? session?.user?.image : undefined) ||
+                knownAuthor?.avatarUrl;
+
+            if (message.author && message.author.name?.trim() && message.author.username && ("avatarUrl" in message.author ? message.author.avatarUrl : false)) {
                 return message;
             }
 
@@ -277,13 +267,22 @@ export function useCommunityPageController() {
                     name: fallbackName,
                     username: fallbackUsername,
                     email: fallbackEmail,
+                    avatarUrl: fallbackAvatarUrl,
                 },
             };
         },
-        [resolvedCurrentUserId, session?.user?.email, session?.user?.name, usersById],
+        [resolvedCurrentUserId, session?.user, usersById],
     );
 
     // Socket Setup
+    const getDMCounterpartId = useCallback(
+        (conversationId: string) => {
+            const match = dms.find((d: any) => d.id === conversationId);
+            return match?.userId;
+        },
+        [dms]
+    );
+
     const {
         communitySocketConnected,
         emitCommunityEvent,
@@ -301,6 +300,7 @@ export function useCommunityPageController() {
         setPlatformChannels,
         setPrivateGroups,
         setSelectedId,
+        getDMCounterpartId,
     });
 
     // Channel Messages

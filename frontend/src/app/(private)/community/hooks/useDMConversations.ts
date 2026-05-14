@@ -211,9 +211,10 @@ export function useDMConversations({
         }
 
         let createFailed = false;
+        let createdConversations: ApiDMConversation[] = [];
 
         try {
-            await Promise.all(
+            createdConversations = await Promise.all(
                 targetUsers.map((user) => fetchCreateOrOpenDM(user.id)),
             );
         } catch {
@@ -222,9 +223,16 @@ export function useDMConversations({
 
         const refreshedConversations = await loadDMConversations();
 
-        const existingConversation = refreshedConversations.find((dm) =>
+        let existingConversation = refreshedConversations.find((dm) =>
             targetUsers.some((user) => user.id === dm.userId),
         );
+
+        if (!existingConversation && createdConversations.length > 0) {
+            const apiConv = createdConversations[0];
+            const mapped = mapConversationToDM(apiConv, selfId, usersById, locale as "pt" | "en" | "fr");
+            setExtraDMs((prev) => upsertDMCollection(prev, mapped));
+            existingConversation = mapped;
+        }
 
         if (existingConversation) {
             setSelectedId(existingConversation.id);

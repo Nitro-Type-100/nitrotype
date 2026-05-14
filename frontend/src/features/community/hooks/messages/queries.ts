@@ -17,7 +17,6 @@ export function useChannelMessages(
       fetchChannelMessages(channelId, limit),
 
     enabled: !!channelId,
-
-    refetchInterval: 5000,
+    // refetchInterval: 5000,
   });
 }
