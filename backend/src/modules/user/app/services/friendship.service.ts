@@ -5,6 +5,7 @@ import { RejectFriendRequestUseCase } from "../use-case/reject-friend-request.us
 import { RemoveFriendUseCase } from "../use-case/remove-friend.use-case";
 import { ListFriendsUseCase } from "../use-case/list-friends.use-case";
 import { ListFriendRequestsUseCase } from "../use-case/list-friend-requests.use-case";
+import { CancelFriendRequestUseCase } from "../use-case/cancel-friend-request.use-case";
 
 @Injectable()
 export class FriendshipService {
@@ -17,6 +18,7 @@ export class FriendshipService {
     private readonly removeFriend: RemoveFriendUseCase,
     private readonly listFriendsUseCase: ListFriendsUseCase,
     private readonly listRequestsUseCase: ListFriendRequestsUseCase,
+    private readonly cancelRequest: CancelFriendRequestUseCase,
   ) {}
 
   async sendFriendRequest(senderId: string, receiverId: string) {
@@ -29,6 +31,10 @@ export class FriendshipService {
 
   async reject(friendshipId: string, currentUserId: string) {
     return this.rejectRequest.execute(friendshipId, currentUserId);
+  }
+
+  async cancel(friendshipId: string, currentUserId: string) {
+    return this.cancelRequest.execute(friendshipId, currentUserId);
   }
 
   async remove(friendshipId: string, currentUserId: string) {

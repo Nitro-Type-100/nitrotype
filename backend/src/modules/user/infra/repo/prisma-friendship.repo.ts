@@ -1,6 +1,6 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { PrismaService } from "@shared/database/prisma.service";
-import { FriendshipRepository } from "@modules/user/domain/repository/friendship.repo";
+import { FriendshipRepository, FriendshipWithUserData } from "@modules/user/domain/repository/friendship.repo";
 import { FriendshipEntity } from "@modules/user/domain/entities/friendship.entity";
 import { FriendshipStatus } from "@modules/user/domain/entities/enums/friendship-status.enum";
 
@@ -60,6 +60,51 @@ export class PrismaFriendshipRepository extends FriendshipRepository {
     return raws.map((r) => this.toDomain(r));
   }
 
+  async findFriendsWithUsers(userId: string): Promise<FriendshipWithUserData[]> {
+    const raws = await this.prisma.friendship.findMany({
+      where: {
+        status: FriendshipStatus.ACCEPTED,
+        OR: [{ senderId: userId }, { receiverId: userId }],
+      },
+      include: {
+        sender: { select: { id: true, name: true, email: true, avatarUrl: true } },
+        receiver: { select: { id: true, name: true, email: true, avatarUrl: true } },
+      },
+      orderBy: { updatedAt: "desc" },
+    });
+    return raws.map(this.toWithUserData);
+  }
+
+  async findPendingRequestsWithUsers(userId: string): Promise<FriendshipWithUserData[]> {
+    const raws = await this.prisma.friendship.findMany({
+      where: {
+        receiverId: userId,
+        status: FriendshipStatus.PENDING,
+      },
+      include: {
+        sender: { select: { id: true, name: true, email: true, avatarUrl: true } },
+        receiver: { select: { id: true, name: true, email: true, avatarUrl: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return raws.map(this.toWithUserData);
+  }
+
+  async findSentRequestsWithUsers(userId: string): Promise<FriendshipWithUserData[]> {
+    const raws = await this.prisma.friendship.findMany({
+      where: {
+        senderId: userId,
+        status: FriendshipStatus.PENDING,
+      },
+      include: {
+        sender: { select: { id: true, name: true, email: true, avatarUrl: true } },
+        receiver: { select: { id: true, name: true, email: true, avatarUrl: true } },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return raws.map(this.toWithUserData);
+  }
+
   async save(friendship: FriendshipEntity): Promise<void> {
     await this.prisma.friendship.upsert({
       where: { id: friendship.id },
@@ -93,5 +138,28 @@ export class PrismaFriendshipRepository extends FriendshipRepository {
       createdAt: raw.createdAt,
       updatedAt: raw.updatedAt,
     });
+  }
+
+  private toWithUserData(raw: any): FriendshipWithUserData {
+    return {
+      id: raw.id,
+      senderId: raw.senderId,
+      receiverId: raw.receiverId,
+      status: raw.status as string,
+      createdAt: raw.createdAt,
+      updatedAt: raw.updatedAt,
+      sender: {
+        id: raw.sender.id,
+        name: raw.sender.name,
+        email: raw.sender.email,
+        avatarUrl: raw.sender.avatarUrl,
+      },
+      receiver: {
+        id: raw.receiver.id,
+        name: raw.receiver.name,
+        email: raw.receiver.email,
+        avatarUrl: raw.receiver.avatarUrl,
+      },
+    };
   }
 }

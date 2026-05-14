@@ -7,13 +7,13 @@ export class ListFriendRequestsUseCase {
 
   async execute(userId: string) {
     const [received, sent] = await Promise.all([
-      this.friendshipRepo.findPendingRequests(userId),
-      this.friendshipRepo.findSentRequests(userId),
+      this.friendshipRepo.findPendingRequestsWithUsers(userId),
+      this.friendshipRepo.findSentRequestsWithUsers(userId),
     ]);
 
     return {
-      received: received.map((f) => f.publicData()),
-      sent: sent.map((f) => f.publicData()),
+      received: received,
+      sent: sent,
     };
   }
 }

@@ -77,9 +77,6 @@ import { AddMemberPublicChannelUseCase } from "./app/use-cases/add-member-public
     },
     { provide: UserPresenceRepository, useClass: PrismaUserPresenceRepository },
 
-    // Event Bus
-    { provide: EventBusPort, useClass: EventBusAdapter },
-
     // Use Cases - Channels
     CreateChannelUseCase,
     GetChannelsUseCase,
@@ -130,6 +127,5 @@ import { AddMemberPublicChannelUseCase } from "./app/use-cases/add-member-public
     OnCommunityListener,
   ],
   exports: [CommunityService],
-  imports: [UserModule.register()],
 })
 export class CommunityModule {}

@@ -76,6 +76,18 @@ export class FriendshipController {
     return { message: "Pedido de amizade rejeitado" };
   }
 
+  @Post(":id/cancel")
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: "Cancelar pedido de amizade" })
+  @ApiResponse({ status: 200, description: "Pedido cancelado" })
+  async cancel(
+    @CurrentUser() user: AuthUser,
+    @Param("id") friendshipId: string,
+  ) {
+    await this.friendshipService.cancel(friendshipId, user.sub);
+    return { message: "Pedido de amizade cancelado" };
+  }
+
   @Delete(":id")
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: "Remover amigo" })

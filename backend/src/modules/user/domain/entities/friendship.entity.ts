@@ -75,6 +75,12 @@ export class FriendshipEntity extends BaseEntity {
     this.touch();
   }
 
+  cancel(): void {
+    if (this.props.status !== FriendshipStatus.PENDING) {
+      throw new BadRequestException("Só podes cancelar pedidos pendentes");
+    }
+  }
+
   block(): void {
     this.props.status = FriendshipStatus.BLOCKED;
     this.touch();

@@ -6,7 +6,15 @@ export class ListFriendsUseCase {
   constructor(private readonly friendshipRepo: FriendshipRepository) {}
 
   async execute(userId: string) {
-    const friendships = await this.friendshipRepo.findFriends(userId);
-    return friendships.map((f) => f.publicData());
+    const friendships = await this.friendshipRepo.findFriendsWithUsers(userId);
+    return friendships.map((f) => {
+      const isSender = f.senderId === userId;
+      const friend = isSender ? f.receiver : f.sender;
+      return {
+        friendshipId: f.id,
+        friendshipCreatedAt: f.createdAt,
+        ...friend,
+      };
+    });
   }
 }

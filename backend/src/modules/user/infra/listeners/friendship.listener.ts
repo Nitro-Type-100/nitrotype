@@ -4,6 +4,7 @@ import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
 import { FriendRequestSentEvent } from "@modules/user/domain/events/friend-request-sent.event";
 import { FriendRequestAcceptedEvent } from "@modules/user/domain/events/friend-request-accepted.event";
 import { FriendRequestRejectedEvent } from "@modules/user/domain/events/friend-request-rejected.event";
+import { FriendRequestCancelledEvent } from "@modules/user/domain/events/friend-request-cancelled.event";
 import { FriendRemovedEvent } from "@modules/user/domain/events/friend-removed.event";
 import { FriendNotificationEvent } from "@modules/notification/domain/events/friend-notification.event";
 import { UserNotificationGateway } from "@modules/user/presentation/gateways/user-notification.gateway";
@@ -108,6 +109,20 @@ export class FriendshipListener {
       action: "FRIEND_REMOVED",
       senderId: event.userId,
       senderName: event.userName,
+    });
+  }
+
+  @OnEvent("friend.request.cancelled")
+  async handleFriendRequestCancelled(event: FriendRequestCancelledEvent): Promise<void> {
+    this.logger.log(
+      `[friend.request.cancelled] ${event.senderId} cancelou pedido para ${event.receiverId}`,
+    );
+
+    // Optionally emit a notification or just a websocket event to update UI
+    this.gateway.notifyFriendRequest(event.receiverId, {
+      action: "FRIEND_CANCELLED",
+      senderId: event.senderId,
+      senderName: event.senderName,
     });
   }
 }

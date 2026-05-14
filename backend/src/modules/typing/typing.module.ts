@@ -5,8 +5,6 @@ import { TypingSessionResultRepository } from "./domain/repo/typing-session-resu
 import { PrismaTypingSessionResultRepository } from "./infra/repo/typing-session-result.repository";
 import { TextPoolModule } from "@shared/modules/text-pool/text-pool.module";
 import { TypingController } from "./presentation/controllers/typing.controller";
-import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
-import { EventBusAdapter } from "@shared/adapters/event-bus/event-bus.adapter";
 import { TypingLearningRepository } from "./domain/repo/typing-learning.repository";
 import { PrismaTypingLearningRepository } from "./infra/repo/prisma-typing-learning.repository";
 import { UserModule } from "@modules/user/user.module";
@@ -35,10 +33,6 @@ import { Module } from "@nestjs/common";
       provide: TypingLearningRepository,
       useClass: PrismaTypingLearningRepository,
     },
-    {
-      provide: EventBusPort,
-      useClass: EventBusAdapter,
-    },
     OnSessionListener,
     CreateSessionUseCase,
     SubmitResultUseCase,
@@ -51,7 +45,7 @@ import { Module } from "@nestjs/common";
     SubmitLearningResultUseCase,
   ],
   controllers: [TypingController],
-  imports: [TextPoolModule, UserModule.register()],
+  imports: [TextPoolModule],
   exports: [
     TypingSessionRepository,
     TypingSessionResultRepository,
