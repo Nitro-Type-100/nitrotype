@@ -194,6 +194,7 @@ export function useCommunityUsers({
                                 ? normalizeParticipantUsername(participantName)
                                 : undefined) || counterpartId.slice(0, 10),
                         initials: getInitials(participantName || counterpartId),
+                        avatarUrl: undefined,
                         status: "offline",
                     },
                 );

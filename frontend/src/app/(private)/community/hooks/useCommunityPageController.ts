@@ -70,7 +70,12 @@ export function useCommunityPageController() {
         });
     }, []);
 
-    const [memberPanelOpen, setMemberPanelOpen] = useState(true);
+    const [memberPanelOpen, setMemberPanelOpen] = useState(() => {
+        if (typeof window !== "undefined") {
+            return window.innerWidth >= 1024;
+        }
+        return true;
+    });
     const [createGroupOpen, setCreateGroupOpen] = useState(false);
     const [editGroupOpen, setEditGroupOpen] = useState(false);
     const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
@@ -112,6 +117,28 @@ export function useCommunityPageController() {
         const timeoutId = window.setTimeout(() => setSidebarNotice(null), 5000);
         return () => window.clearTimeout(timeoutId);
     }, [sidebarNotice]);
+
+    // Handle responsive member panel visibility
+    useEffect(() => {
+        if (typeof window === "undefined") return;
+
+        const handleResize = () => {
+            const isLargeScreen = window.innerWidth >= 1024;
+            setMemberPanelOpen((prev) => {
+                // Only auto-close when transitioning from large to small screen
+                // and only if a channel/DM is selected
+                if (!isLargeScreen && prev && (selectedChannel || selectedDM)) {
+                    return false;
+                }
+                return prev;
+            });
+        };
+
+        const mediaQuery = window.matchMedia("(min-width: 1024px)");
+        mediaQuery.addEventListener("change", handleResize);
+
+        return () => mediaQuery.removeEventListener("change", handleResize);
+    }, [selectedChannel, selectedDM]);
 
     // Presence heartbeat
     usePresenceHeartbeat();
@@ -181,11 +208,12 @@ export function useCommunityPageController() {
         setSelectedId,
     });
 
-    // Initial load: invites + community users
+    // Initial load: invites + community users + DM conversations
     useEffect(() => {
         void loadInvites();
         void loadCommunityUsers();
-    }, [loadInvites, loadCommunityUsers]);
+        void loadDMConversations();
+    }, [loadInvites, loadCommunityUsers, loadDMConversations]);
 
     // Poll invites every 15s for real-time invite visibility
     useEffect(() => {

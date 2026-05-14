@@ -103,8 +103,7 @@ export function CommunitySidebar({
           : localUsers.filter(
             (user) =>
               user.name.toLowerCase().includes(normalizedQuery) ||
-              user.username.toLowerCase().includes(normalizedQuery) ||
-              user.avatarUrl.toLowerCase().includes(normalizedQuery)
+              user.username.toLowerCase().includes(normalizedQuery)
           ),
       );
       return;
@@ -160,8 +159,7 @@ export function CommunitySidebar({
 
     return (
       user.name.toLowerCase().includes(normalizedQuery) ||
-      user.username.toLowerCase().includes(normalizedQuery) ||
-      user.avatarUrl.toLowerCase().includes(normalizedQuery)
+      user.username.toLowerCase().includes(normalizedQuery)
     );
   });
 
