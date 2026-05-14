@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { fetchUpdateChannel } from "../api/community.service";
-import { UpdateChannelInput } from "../model/community.input";
-import { communityKeys } from "@/hooks/use-community";
+import { fetchUpdateChannel } from "../services/channel.service";
+import { UpdateChannelInput } from "../input/community.input";
+import { communityKeys } from "@/features/community/hooks/use-community";
 
 export function useUpdateChannel() {
   const queryClient = useQueryClient();

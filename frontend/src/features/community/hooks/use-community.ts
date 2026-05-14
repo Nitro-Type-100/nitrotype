@@ -237,7 +237,8 @@ export function useDeleteChannel() {
   return useMutation({
     mutationFn: (channelId: string) => fetchDeleteChannel(channelId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: communityKeys.channelList() });
+      queryClient.invalidateQueries({ 
+        queryKey: communityKeys.channelList() });
     },
   });
 }
