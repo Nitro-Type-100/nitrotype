@@ -214,7 +214,7 @@ export function useChannelMessages({
                         fallbackName.toLowerCase().replace(/\s+/g, "_") ||
                         message.authorId.slice(0, 10),
                     avatarInitials: knownUser?.initials || message.authorInitials,
-                    avatarUrl: knownUser?.avatarUrl ?? undefined,
+                    avatarUrl: (message.authorAvatarUrl ?? knownUser?.avatarUrl) ?? undefined,
                     role: "GROUP_MEMBER" as const,
                     status: knownUser?.status ?? "offline",
                 };

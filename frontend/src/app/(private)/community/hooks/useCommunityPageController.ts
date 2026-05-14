@@ -284,10 +284,7 @@ export function useCommunityPageController() {
                 (isCurrentUser ? session?.user?.image : undefined) ||
                 knownAuthor?.avatarUrl;
 
-            if (message.author && message.author.name?.trim() && message.author.username && ("avatarUrl" in message.author ? message.author.avatarUrl : false)) {
-                return message;
-            }
-
+            // Always return enriched author with fallback values
             return {
                 ...message,
                 author: {

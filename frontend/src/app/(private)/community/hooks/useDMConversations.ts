@@ -186,7 +186,7 @@ export function useDMConversations({
                     username:
                         selectedDM.username || knownCounterpart?.username || selectedDM.userId,
                     avatarInitials: selectedDM.initials || knownCounterpart?.initials || getInitials(selectedDM.name || knownCounterpart?.name || "User"),
-                    avatarUrl: selectedDM.avatarUrl || knownCounterpart?.avatarUrl ?? undefined,
+                    avatarUrl: selectedDM.avatarUrl ?? knownCounterpart?.avatarUrl ?? undefined,
                     role: "GROUP_MEMBER",
                     status: counterpartStatus,
                 },
