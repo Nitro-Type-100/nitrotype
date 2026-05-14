@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import type { CommunityUser, DirectMessage, CommunityMember, OnlineStatus } from "../types";
 import type { SidebarNotice } from "../types/controller.types";
 import type { Message as ApiMessage, DMConversation as ApiDMConversation } from "@/features/community/types/community.type";
@@ -63,11 +63,17 @@ export function useDMConversations({
         }));
     }, [apiDMs, extraDMs, presenceByUserId]);
 
+    const usersByIdRef = useRef(usersById);
+
+    useEffect(() => {
+        usersByIdRef.current = usersById;
+    }, [usersById]);
+
     const loadDMConversations = useCallback(async () => {
         try {
             const conversations = await fetchDMConversations();
             const mappedConversations = conversations.map((conversation) =>
-                mapConversationToDM(conversation, resolvedCurrentUserId, usersById, locale),
+                mapConversationToDM(conversation, resolvedCurrentUserId, usersByIdRef.current, locale),
             );
             setApiDMs(mappedConversations);
 
@@ -94,7 +100,7 @@ export function useDMConversations({
             console.error("Failed to load DM conversations:", error);
             return [];
         }
-    }, [locale, resolvedCurrentUserId, usersById, setCommunityUsers]);
+    }, [locale, resolvedCurrentUserId, setCommunityUsers]);
 
     const upsertDMPreview = useCallback(
         ({

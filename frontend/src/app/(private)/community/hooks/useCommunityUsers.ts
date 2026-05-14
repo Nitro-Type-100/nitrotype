@@ -215,10 +215,14 @@ export function useCommunityUsers({
 
         setCommunityUsers((prev) => {
             const merged = new Map(prev.map((user) => [user.id, user]));
+            let changed = false;
             discovered.forEach((user, id) => {
-                if (!merged.has(id)) merged.set(id, user);
+                if (!merged.has(id)) {
+                    merged.set(id, user);
+                    changed = true;
+                }
             });
-            return Array.from(merged.values());
+            return changed ? Array.from(merged.values()) : prev;
         });
 
         if (discovered.size === 0 && userDirectoryRestricted) {
