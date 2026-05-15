@@ -96,11 +96,11 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
       {requests.map((request: FriendRequest) => (
         <div
           key={request.id}
-          className="flex items-center justify-between gap-4 rounded-lg border border-border/50 bg-card/40 p-4 transition-all hover:bg-card/60 hover:border-border/80"
+          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 rounded-lg border border-border/50 bg-card/40 p-3 sm:p-4 transition-all hover:bg-card/60 hover:border-border/80"
         >
           {/* User Info */}
-          <div className="flex items-center gap-4 flex-1 min-w-0">
-            <div className="h-10 w-10 rounded-full bg-primary/20 border border-primary/30 flex-shrink-0 overflow-hidden">
+          <div className="flex items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <div className="h-10 w-10 rounded-full bg-primary/20 border border-primary/30 shrink-0 overflow-hidden">
               {request.sender.avatarUrl ? (
                 <img
                   src={request.sender.avatarUrl}
@@ -117,7 +117,7 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
             </div>
 
             <div className="flex-1 min-w-0">
-              <p className="font-mono text-sm font-medium text-foreground truncate">
+              <p className="font-mono text-xs sm:text-sm font-medium text-foreground truncate">
                 {request.sender.name}
               </p>
               <p className="font-mono text-xs text-muted-foreground truncate">
@@ -127,12 +127,12 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
           </div>
 
           {/* Actions */}
-          <div className="flex gap-2 flex-shrink-0">
+          <div className="flex gap-2 shrink-0 w-full sm:w-auto">
             <button
               onClick={() => handleAccept(request.id, request)}
               disabled={acceptMutation.isPending || rejectMutation.isPending}
               className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200",
+                "flex-1 sm:flex-none flex h-9 sm:w-9 items-center justify-center gap-1 sm:gap-0 rounded-lg transition-all duration-200 font-mono text-xs sm:text-base",
                 acceptMutation.isPending
                   ? "bg-primary/20 text-primary"
                   : "bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20"
@@ -142,7 +142,10 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
               {acceptMutation.isPending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Check className="h-4 w-4" />
+                <>
+                  <Check className="h-4 w-4" />
+                  <span className="sm:hidden">Aceitar</span>
+                </>
               )}
             </button>
 
@@ -150,7 +153,7 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
               onClick={() => handleReject(request.id)}
               disabled={acceptMutation.isPending || rejectMutation.isPending}
               className={cn(
-                "flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200",
+                "flex-1 sm:flex-none flex h-9 sm:w-9 items-center justify-center gap-1 sm:gap-0 rounded-lg transition-all duration-200 font-mono text-xs sm:text-base",
                 rejectMutation.isPending
                   ? "bg-red-500/20 text-red-500"
                   : "bg-red-500/10 text-red-500 hover:bg-red-500/20 border border-red-500/20"
@@ -160,7 +163,10 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
               {rejectMutation.isPending ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <X className="h-4 w-4" />
+                <>
+                  <X className="h-4 w-4" />
+                  <span className="sm:hidden">Rejeitar</span>
+                </>
               )}
             </button>
           </div>

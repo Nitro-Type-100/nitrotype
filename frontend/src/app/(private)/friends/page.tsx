@@ -23,10 +23,10 @@ export default function FriendsPage() {
 	return (
 		<main className="min-h-screen pt-24 pb-12">
 			<Header />
-			<div className="mx-auto max-w-7xl px-4 sm:px-6">
+			<div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 				{/* Header */}
 				<div className="mb-8">
-					<h1 className="font-mono text-3xl font-bold tracking-widest mb-2">
+					<h1 className="font-mono text-2xl sm:text-3xl font-bold tracking-widest mb-2">
 						{t("nav.friends")}
 					</h1>
 					<p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
@@ -34,33 +34,35 @@ export default function FriendsPage() {
 					</p>
 				</div>
 
-				{/* Tabs */}
-				<div className="w-full flex justify-between">
-					<div className="flex gap-2 mb-8 border-b border-border/50">
-						<button
-							onClick={() => setActiveTab("requests")}
-							className={cn(
-								"px-4 py-3 font-mono text-sm uppercase tracking-widest transition-all duration-200 border-b-2",
-								activeTab === "requests"
-									? "border-b-primary text-primary"
-									: "border-b-transparent text-muted-foreground hover:text-foreground"
-							)}
-						>
-							Pedidos
-						</button>
-						<button
-							onClick={() => setActiveTab("friends")}
-							className={cn(
-								"px-4 py-3 font-mono text-sm uppercase tracking-widest transition-all duration-200 border-b-2",
-								activeTab === "friends"
-									? "border-b-primary text-primary"
-									: "border-b-transparent text-muted-foreground hover:text-foreground"
-							)}
-						>
-							Amigos
-						</button>
-					</div>
+				{/* Search Section - Full Width */}
+				<div className="mb-8">
 					<SearchFriend users={users} />
+				</div>
+
+				{/* Tabs */}
+				<div className="flex gap-2 mb-8 border-b border-border/50 overflow-x-auto">
+					<button
+						onClick={() => setActiveTab("requests")}
+						className={cn(
+							"px-3 sm:px-4 py-3 font-mono text-xs sm:text-sm uppercase tracking-widest transition-all duration-200 border-b-2 whitespace-nowrap",
+							activeTab === "requests"
+								? "border-b-primary text-primary"
+								: "border-b-transparent text-muted-foreground hover:text-foreground"
+						)}
+					>
+						Pedidos
+					</button>
+					<button
+						onClick={() => setActiveTab("friends")}
+						className={cn(
+							"px-3 sm:px-4 py-3 font-mono text-xs sm:text-sm uppercase tracking-widest transition-all duration-200 border-b-2 whitespace-nowrap",
+							activeTab === "friends"
+								? "border-b-primary text-primary"
+								: "border-b-transparent text-muted-foreground hover:text-foreground"
+						)}
+					>
+						Amigos
+					</button>
 				</div>
 
 				{/* Content */}
