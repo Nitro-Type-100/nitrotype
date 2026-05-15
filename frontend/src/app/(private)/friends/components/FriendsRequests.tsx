@@ -42,17 +42,17 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
   console.log("Requests data:", requests);
 
 
-  const handleAccept = async (requestId: string) => {
+  const handleAccept = async (id: string, request: FriendRequest) => {
     try {
-      await acceptMutation.mutateAsync(requestId);
+      await acceptMutation.mutateAsync(id);
     } catch (err) {
       console.error("Erro ao aceitar pedido:", err);
     }
   };
 
-  const handleReject = async (requestId: string) => {
+  const handleReject = async (id: string) => {
     try {
-      await rejectMutation.mutateAsync(requestId);
+      await rejectMutation.mutateAsync(id);
     } catch (err) {
       console.error("Erro ao rejeitar pedido:", err);
     }
@@ -129,7 +129,7 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
           {/* Actions */}
           <div className="flex gap-2 flex-shrink-0">
             <button
-              onClick={() => handleAccept(request.id)}
+              onClick={() => handleAccept(request.id, request)}
               disabled={acceptMutation.isPending || rejectMutation.isPending}
               className={cn(
                 "flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200",

@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { acceptFriendship } from "../queries/friend-accept-friendship.query";
+import { acceptFriendship } from "../actions/friend-accept-friendship.action";
 
 export const friendAcceptFriendshipHook = () => {
   const queryClient = useQueryClient();
