@@ -31,6 +31,8 @@ services:
     image: backend
     env_file:
       - .env.backend
+    environment:
+      - CHOKIDAR_USEPOLLING=true
     expose:
       - 5000
     depends_on:
@@ -93,6 +95,8 @@ services:
     image: postgres:16-alpine
     env_file:
       - .env.backend
+    ports:
+      - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:

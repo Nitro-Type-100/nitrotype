@@ -32,11 +32,7 @@ import { CloseRoundUseCase } from "./app/use-case/close-round.use-case";
 import { CloseRoundProcessor } from "./infra/jobs/close-round.processor";
 
 @Module({
-  imports: [
-    UserModule.register(),
-    TextPoolModule,
-    BullModule.registerQueue({ name: "events" }),
-  ],
+  imports: [TextPoolModule, BullModule.registerQueue({ name: "events" })],
   controllers: [EventController],
   providers: [
     EventService,
@@ -67,10 +63,6 @@ import { CloseRoundProcessor } from "./infra/jobs/close-round.processor";
     {
       provide: EventRoundResultRepository,
       useClass: EventRoundResultRepositoryImpl,
-    },
-    {
-      provide: EventBusPort,
-      useClass: EventBusAdapter,
     },
   ],
   exports: [EventRepository],

@@ -45,6 +45,7 @@ import { Roles } from "@common/decorators/roles.decorator";
 import { Role } from "@modules/user/domain/entities/enums/role.enum";
 import { XpTransactionResponse } from "../responses/xp-transaction.dto";
 import { XpTransactionsInput } from "../inputs/xp-transactions.input";
+import { GetUserInput } from "../inputs/get-user.input";
 
 @ApiTags("Users")
 @ApiBearerAuth()
@@ -63,6 +64,17 @@ export class UserController {
   })
   async allUser(@CurrentUser() user: AuthUser) {
     return this.service.getAll();
+  }
+
+  @Get("/id")
+  @ApiOperation({ summary: "Obter usuário pelo id" })
+  @ApiResponse({
+    status: 200,
+    type: SuccessResponse(UserWithRankResponse),
+    description: "Dados do utilizador",
+  })
+  async getUser(@Query() input: GetUserInput) {
+    return this.service.getUserById(input.id);
   }
 
   @Get("rankingGlobal")

@@ -85,6 +85,8 @@ model User {
   channelMembers        ChannelMember[]
   userPresence          UserPresence?
   communityReadReceipts CommunityReadReceipt[]
+  friendshipsSent       Friendship[]           @relation("friendshipsSent")
+  friendshipsReceived   Friendship[]           @relation("friendshipsReceived")
   eventParticipants     EventParticipant[]
 
   @@index([status])
@@ -290,6 +292,7 @@ enum NotificationType {
   COMMUNITY
   EVENT
   DIRECT_MESSAGE
+  FRIEND_REQUEST
 }
 
 model Notification {
@@ -307,6 +310,33 @@ model Notification {
 
   @@index([recipientId, isRead])
   @@index([recipientId, createdAt])
+}
+
+// ── Friendship ────────────────────────────────────────────────────────────────
+
+enum FriendshipStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  BLOCKED
+}
+
+model Friendship {
+  id         String           @id @default(uuid())
+  senderId   String
+  receiverId String
+  status     FriendshipStatus @default(PENDING)
+  createdAt  DateTime         @default(now())
+  updatedAt  DateTime         @updatedAt
+
+  sender   User @relation("friendshipsSent", fields: [senderId], references: [id], onDelete: Cascade)
+  receiver User @relation("friendshipsReceived", fields: [receiverId], references: [id], onDelete: Cascade)
+
+  @@unique([senderId, receiverId])
+  @@index([senderId])
+  @@index([receiverId])
+  @@index([status])
+  @@map("friendship")
 }
 
 // Enums

@@ -26,6 +26,7 @@ import { CommunityModule } from "@modules/community/community.module";
 import { AppController } from "./app/app.controller";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { throttlerConfig } from "@config/throttler.config";
+import { EventBusModule } from "@shared/modules/events/event-bus.module";
 
 @Module({
   imports: [
@@ -63,8 +64,9 @@ import { throttlerConfig } from "@config/throttler.config";
     EventEmitterModule.forRoot({ wildcard: true }),
     PrismaModule,
     TokenModule,
-    AuthModule.register(),
-    UserModule.register(),
+    EventBusModule,
+    AuthModule,
+    UserModule,
     TypingModule,
     EventModule,
     CommunityModule,
