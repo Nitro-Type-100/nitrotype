@@ -132,22 +132,20 @@ export function ChannelMessageBubble({
     try {
       if (hasReacted) {
         // Clicking the same emoji = remove it (toggle off)
+        toggleReactionLocally(emoji);
         await onRemoveReaction?.(msg.id, emoji);
-        if (!onRemoveReaction) {
-          toggleReactionLocally(emoji);
-        }
         return;
       }
 
-      // If user already reacted with a different emoji, remove old reaction first
-      if (existingReacted && existingReacted.emoji !== emoji) {
-        await onRemoveReaction?.(msg.id, existingReacted.emoji);
+      // If user already reacted with different emojis, remove them first
+      const existingReactions = reactions.filter((item) => item.reacted && item.emoji !== emoji);
+      for (const r of existingReactions) {
+        toggleReactionLocally(r.emoji);
+        await onRemoveReaction?.(msg.id, r.emoji);
       }
 
+      toggleReactionLocally(emoji);
       await onAddReaction?.(msg.id, emoji);
-      if (!onAddReaction) {
-        toggleReactionLocally(emoji);
-      }
     } catch (error) {
       console.error("Failed to toggle reaction:", error);
     }

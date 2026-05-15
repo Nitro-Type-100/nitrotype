@@ -17,6 +17,7 @@ import {
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useReadNotification } from "../hooks/use-notifications";
 
 interface NotificationItemProps {
@@ -29,6 +30,8 @@ export function NotificationItem({
   onClose,
 }: NotificationItemProps) {
   const readMutation = useReadNotification();
+
+  const router = useRouter();
 
   const getIcon = () => {
     switch (notification.type) {
@@ -50,6 +53,23 @@ export function NotificationItem({
       readMutation.mutate(notification.id);
     }
     onClose?.();
+
+    // Redirect logic for community and DM notifications
+    if (
+      notification.type === NotificationType.COMMUNITY ||
+      notification.type === NotificationType.DIRECT_MESSAGE
+    ) {
+      if (notification.metadata?.channelId) {
+        // Pre-select the channel if the user has access to it
+        try {
+          localStorage.setItem(
+            "community_selected_id",
+            notification.metadata.channelId
+          );
+        } catch (e) { }
+      }
+      router.push("/community");
+    }
   };
 
   const isInvite = notification.metadata?.action === "EVENT_INVITE";
@@ -58,7 +78,7 @@ export function NotificationItem({
   return (
     <div
       className={cn(
-        "group p-4 border-b border-border last:border-0 hover:bg-secondary/30 transition-colors relative font-mono",
+        "group p-4 border-b border-border last:border-0 hover:bg-secondary/30 transition-colors relative font-mono cursor-pointer",
         !notification.isRead && "bg-primary/5",
       )}
       onClick={handleRead}

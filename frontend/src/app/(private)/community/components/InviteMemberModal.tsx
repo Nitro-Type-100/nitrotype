@@ -288,7 +288,7 @@ export function InviteMemberModal({
                   </div>
                 </div>
 
-                {/* Selected preview */}
+                {/* Selected preview
                 {selected.length > 0 && (
                   <div className="flex items-center gap-2 flex-wrap p-2 rounded-sm bg-muted/20 border border-border/50">
                     <Users className="h-3 w-3 text-muted-foreground shrink-0" />
@@ -307,7 +307,7 @@ export function InviteMemberModal({
                       </span>
                     ))}
                   </div>
-                )}
+                )} */}
 
                 {/* Actions */}
                 <div className="flex items-center gap-2 pt-1">
