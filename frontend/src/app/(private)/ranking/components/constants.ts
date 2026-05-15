@@ -40,7 +40,7 @@ export const PROFILE_LABELS = {
       hallOfFame: "Hall of Fame",
       title: "Ranking Global",
       ranking: "Ranking",
-      description: "A elite do 42 NHC. Os programadores que dominam o ecossistema e lideram o progresso técnico.",
+      description: "A elite do NT. Os programadores que dominam o ecossistema e lideram o progresso técnico.",
     },
     PodiumCard: {
       level: "Nivel",
@@ -67,7 +67,7 @@ export const PROFILE_LABELS = {
       hallOfFame: "Hall of Fame",
       title: "Global Ranking",
       ranking: "Ranking",
-      description: "The elite of 42 NHC. Programmers who master the ecosystem and lead technical progress.",
+      description: "The elite of NT. Programmers who master the ecosystem and lead technical progress.",
     },
     PodiumCard: {
       level: "Level",
@@ -94,7 +94,7 @@ export const PROFILE_LABELS = {
       hallOfFame: "Hall of Fame",
       title: "Classement Global",
       ranking: "Classement",
-      description: "L'élite de 42 NHC. Les programmeurs qui maîtrisent l'écosystème et dirigent le progrès technique.",
+      description: "L'élite de NT. Les programmeurs qui maîtrisent l'écosystème et dirigent le progrès technique.",
     },
     PodiumCard: {
       level: "Niveau",

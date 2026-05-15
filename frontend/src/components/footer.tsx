@@ -9,7 +9,7 @@ export function Footer() {
 			<div className="mx-auto max-w-7xl">
 				<div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:justify-between">
 					<p className="font-mono text-xs text-muted-foreground text-center sm:text-left">
-						© {new Date().getFullYear()} 42 NHC — {t("home.footer.rights_reserved")}
+						© {new Date().getFullYear()} NT — {t("home.footer.rights_reserved")}
 					</p>
 					<Link
 						href="/privacy-policy"

@@ -99,7 +99,7 @@ export default function ForgotPasswordPage() {
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <input
                       type="email"
-                      placeholder="coder@nhc.io"
+                      placeholder="coder@nt.io"
                       {...register("email")}
                       className="w-full bg-card/40 border border-border rounded-xl py-4 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
                     />

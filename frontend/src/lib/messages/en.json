@@ -4,7 +4,7 @@
     "subtitle": "Book your services easily",
     "cta": "Start now",
     "hero": {
-      "tagline": "42 NHC — Where Code Becomes Human",
+      "tagline": "NT — Where Code Becomes Human",
       "mastering": "Mastering",
       "description": "An integrated programming learning platform for technical development, competitive practice, and community collaboration. Learn, practice, compete, and collaborate in a single ecosystem.",
       "start_learning": "start learning",
@@ -34,7 +34,7 @@
   "auth": {
     "login": "Login",
     "login_title": "Sign In",
-    "login_subtitle": "Access your 42 NHC environment",
+    "login_subtitle": "Access your NT environment",
     "register": "Create account",
     "logout": "Logout",
     "email": "Email",
@@ -47,7 +47,7 @@
     "activate_now": "Activate now",
     "back_to_dashboard": "BACK TO DASHBOARD",
     "register2": {
-      "start_your_journey": "Start your journey at 42 NHC",
+      "start_your_journey": "Start your journey at NT",
       "already_have_account": "Already have an account?",
       "login_here": "Login here",
       "name": "Name",
@@ -58,8 +58,14 @@
       "registerAndVlidate": "Register and Validate",
       "processing": "Processing...",
       "or_register_with": "or register with",
-      "message": "After registering, we'll send an OTP code to validate your identity."
-    }
+      "message": "After registering, we'll send an OTP code to validate your identity.",
+      "account_created": "Account created. Check your email to activate the account.",
+      "connection_failed": "Connection failed. Please try again."
+    },
+    "invalid_credentials": "Invalid credentials.",
+    "login_failed": "Failed to sign in. Try again.",
+    "logo_title": "NT",
+    "logo_subtitle": "Online Management System"
   },
   "nav": {
     "dashboard": "Dashboard",
@@ -184,7 +190,7 @@
     "title": "Privacy Policy and Terms of Use",
     "last_updated": "Last updated:",
     "section1_title": "1. Introduction",
-    "section1_welcome": "Welcome to 42 NHC platform",
+    "section1_welcome": "Welcome to NT platform",
     "section1_description": "We value your privacy and want to be transparent about how we collect, use, and protect your personal data.",
     "section1_description2": "This Privacy Policy explains our data handling practices and your rights. By using the platform, you agree with the practices described in this document.",
     "section2_title": "2. Data We Collect",

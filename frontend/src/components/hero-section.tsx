@@ -125,7 +125,7 @@ export function HeroSection() {
 │ ██║     ██║   ██║██║  ██║██╔══╝     │
 │ ╚██████╗╚██████╔╝██████╔╝███████╗   │
 │  ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝   │
-│          42 NHC                     │
+│          NT                     │
 │                                     │
 │   > experiments loaded: 12          │
 │   > status: forging                 │

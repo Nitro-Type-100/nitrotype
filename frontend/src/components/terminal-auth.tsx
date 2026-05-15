@@ -22,7 +22,7 @@ type TerminalState =
 
 export function TerminalAuth({ mode, onSwitchMode }: TerminalAuthProps) {
   const [history, setHistory] = useState<string[]>([
-    `42 NHC Secure Terminal v1.1.0`,
+    `NT Secure Terminal v1.1.0`,
     `Authorization system initialized...`,
     `Type 'help' for commands.`,
     ``,

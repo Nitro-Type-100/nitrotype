@@ -4,7 +4,7 @@
     "subtitle": "Reserva os teus serviços facilmente",
     "cta": "Começar agora",
     "hero": {
-      "tagline": "42 NHC — Onde o Código se Torna Humano",
+      "tagline": "NT — Onde o Código se Torna Humano",
       "mastering": "Dominando",
       "description": "Uma plataforma integrada de aprendizagem de programação para desenvolvimento técnico, prática competitiva e colaboração comunitária. Aprenda, pratique, compita e colabore num único ecossistema.",
       "start_learning": "começar a aprender",
@@ -34,7 +34,7 @@
   "auth": {
     "login": "Entrar",
     "login_title": "Iniciar Sessão",
-    "login_subtitle": "Aceda ao seu ambiente 42 NHC",
+    "login_subtitle": "Aceda ao seu ambiente NT",
     "register": "Criar conta",
     "logout": "Sair",
     "email": "Email",
@@ -47,7 +47,7 @@
     "activate_now": "Ativar agora",
     "back_to_dashboard": "VOLTAR AO DASHBOARD",
     "register2": {
-      "start_your_journey": "Inicia a tua jornada no 42 NHC",
+      "start_your_journey": "Inicia a tua jornada no NT",
       "already_have_account": "Já tens uma conta?",
       "login_here": "Entrar aqui",
       "name": "Nome",
@@ -58,8 +58,14 @@
       "registerAndVlidate": "Registrar e Validar",
       "processing": "A Processar...",
       "or_register_with": "ou registar com",
-      "message": "Após o registo, enviaremos um código OTP para validar a tua identidade."
-    }
+      "message": "Após o registo, enviaremos um código OTP para validar a tua identidade.",
+      "account_created": "Conta criada. Verifica o teu email para activar a conta.",
+      "connection_failed": "Falha na conexão. Tenta novamente."
+    },
+    "invalid_credentials": "Credenciais inválidas.",
+    "login_failed": "Falha ao iniciar sessão. Tenta novamente.",
+    "logo_title": "NT",
+    "logo_subtitle": "Sistema de Gestão Online"
   },
   "nav": {
     "dashboard": "Painel",
@@ -184,7 +190,7 @@
     "title": "Política de Privacidade e Termos de Uso",
     "last_updated": "Última atualização:",
     "section1_title": "1. Introdução",
-    "section1_welcome": "Bem-vindo à plataforma 42 NHC",
+    "section1_welcome": "Bem-vindo à plataforma NT",
     "section1_description": "Valorizamos a sua privacidade e queremos ser transparentes sobre como coletamos, usamos e protegemos os seus dados pessoais.",
     "section1_description2": "Esta Política de Privacidade explica as nossas práticas de tratamento de dados e os seus direitos. Ao utilizar a plataforma, concorda com as práticas descritas neste documento.",
     "section2_title": "2. Dados que Coletamos",

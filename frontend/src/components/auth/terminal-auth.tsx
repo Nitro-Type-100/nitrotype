@@ -182,7 +182,7 @@ export function TerminalAuth2() {
   useEffect(() => {
     const bootSequence = [
       { text: labels.init, type: "system" as const },
-      { text: "Kernel: 6.12.0-nhc-2026-x86_64", type: "system" as const },
+      { text: "Kernel: 6.12.0-nt-2026-x86_64", type: "system" as const },
       {
         text: labels.security,
         type: "system" as const,

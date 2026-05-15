@@ -67,7 +67,7 @@ export default function ActivateAccountPage() {
             </div>
             <h1 className="text-3xl font-bold tracking-tight">Ativação</h1>
             <p className="text-sm text-muted-foreground font-mono italic text-center">
-              Revalida a tua conta no 42 NHC
+              Revalida a tua conta no NT
             </p>
           </div>
 
@@ -111,7 +111,7 @@ export default function ActivateAccountPage() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="coder@nhc.io"
+                        placeholder="coder@nt.io"
                         disabled={isLoading}
                         className="w-full bg-card/40 border border-border rounded-xl py-4 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm disabled:opacity-50"
                       />
