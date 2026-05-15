@@ -20,7 +20,17 @@
     "ranking_system_subtitle": "10 RANKS · 100 LEVELS · INFINITE POSSIBILITIES",
     "ready_to_compete": "READY TO",
     "ready_to_compete_2": "COMPETE?",
-    "create_account": "CREATE ACCOUNT"
+    "create_account": "CREATE ACCOUNT",
+    "rank_1": "Novice",
+    "rank_2": "Explorer",
+    "rank_3": "Learner",
+    "rank_4": "Programmer",
+    "rank_5": "Challenger",
+    "rank_6": "Strategist",
+    "rank_7": "Competitor",
+    "rank_8": "Specialist",
+    "rank_9": "Master",
+    "rank_10": "Supreme Architect"
   },
     "title": "Welcome to Bulir",
     "subtitle": "Book your services easily",

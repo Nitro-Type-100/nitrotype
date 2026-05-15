@@ -19,24 +19,24 @@ import {
 } from "@/lib/structured-data";
 import { HeaderPublic } from "@/components/header-public";
 
-
-  "Novato",
-  "Explorador",
-  "Aprendiz",
-  "Programador",
-  "Desafiador",
-  "Estrategista",
-  "Competidor",
-  "Especialista",
-  "Mestre",
-  "Arquiteto Supremo",
-];
-
 export default function Home() {
   const { t } = useTranslation();
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://eindev.ir";
   const websiteStructuredData = generateWebsiteStructuredData(baseUrl);
   const personStructuredData = generatePersonStructuredData();
+
+  const ranks = [
+    t("home_page.rank_1"),
+    t("home_page.rank_2"),
+    t("home_page.rank_3"),
+    t("home_page.rank_4"),
+    t("home_page.rank_5"),
+    t("home_page.rank_6"),
+    t("home_page.rank_7"),
+    t("home_page.rank_8"),
+    t("home_page.rank_9"),
+    t("home_page.rank_10"),
+  ];
 
   const features = [
     {
