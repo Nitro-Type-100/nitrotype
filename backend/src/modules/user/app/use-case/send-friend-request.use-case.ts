@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { FriendshipRepository } from "@modules/user/domain/repository/friendship.repo";
 import { UserRepository } from "@modules/user/domain/repository/user.repo";
 import { FriendshipEntity } from "@modules/user/domain/entities/friendship.entity";
@@ -15,7 +19,9 @@ export class SendFriendRequestUseCase {
 
   async execute(senderId: string, receiverId: string): Promise<void> {
     if (senderId === receiverId) {
-      throw new BadRequestException("Não podes enviar pedido de amizade a ti próprio");
+      throw new BadRequestException(
+        "Não podes enviar pedido de amizade a ti próprio",
+      );
     }
 
     const receiver = await this.userRepo.findById(receiverId);
@@ -25,15 +31,23 @@ export class SendFriendRequestUseCase {
 
     // Verifica se já existe relação em qualquer direcção
     const existing =
-      (await this.friendshipRepo.findBySenderAndReceiver(senderId, receiverId)) ??
+      (await this.friendshipRepo.findBySenderAndReceiver(
+        senderId,
+        receiverId,
+      )) ??
       (await this.friendshipRepo.findBySenderAndReceiver(receiverId, senderId));
 
     if (existing) {
       if (existing.isPending()) {
-        throw new BadRequestException("Já existe um pedido de amizade pendente");
+        throw new BadRequestException(
+          "Já existe um pedido de amizade pendente",
+        );
       }
       if (existing.isAccepted()) {
         throw new BadRequestException("Já são amigos");
+      }
+      if (existing.isRejected()) {
+        throw new BadRequestException("Pedido de amizade já rejeitado");
       }
     }
 
