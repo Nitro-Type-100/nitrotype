@@ -75,7 +75,8 @@
     "notifications": "Notifications",
     "community": "Community",
     "events": "Events",
-    "ranking": "Ranking"
+    "ranking": "Ranking",
+    "friends": "Friends"
   },
   "common": {
     "loading": "Loading...",

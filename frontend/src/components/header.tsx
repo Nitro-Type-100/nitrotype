@@ -4,14 +4,10 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { User, LogOut, ChevronDown, Menu, X } from "lucide-react";
-import { ThemeToggle } from "./theme-toggle";
-import { ThemeChanger } from "./theme-changer";
 import { LanguageSelector } from "./language-selector";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useTranslation } from "@/lib/i18n";
-import { NotificationBell } from "@/features/notifications/components/NotificationBell";
-import { useUser } from "@/hooks/use-user";
 import { userGetMeHook } from "@/features/users/hooks/user-get-me.hook";
 
 export function Header() {
@@ -24,7 +20,7 @@ export function Header() {
     { label: t("nav.community"), href: "/community" },
     { label: t("nav.events"), href: "/events" },
     { label: t("nav.ranking"), href: "/ranking" },
-    // { label: t("nav.notifications"), href: "/notifications" },
+    { label: t("nav.friends"), href: "/friends" },
   ];
 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);

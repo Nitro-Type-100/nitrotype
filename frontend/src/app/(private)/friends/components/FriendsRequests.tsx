@@ -1,0 +1,171 @@
+"use client";
+
+import { Check, X, Loader2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useFriendPendentsFriendsHook } from "@/features/friends/hooks/friend-pendents-friends.hook";
+import { friendAcceptFriendshipHook } from "@/features/friends/hooks/friend-accept-friendship.hook";
+import { friendRejectFriendshipHook } from "@/features/friends/hooks/friend-reject-friendship.hook";
+import { ApiUser } from "@/features/users/type";
+import { UserResponse } from "@/features/users/response/user.response";
+
+type FriendRequest = {
+  id: string;
+  senderId: string;
+  receiverId: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  sender: {
+    id: string;
+    name: string;
+    email: string;
+    avatarUrl: string | null;
+  };
+  receiver: {
+    id: string;
+    name: string;
+    email: string;
+    avatarUrl: string | null;
+  };
+};
+
+interface FriendsRequestsProps {
+  users: ApiUser[];
+}
+
+export function FriendsRequests({ users }: FriendsRequestsProps) {
+  const { data, isLoading, error } = useFriendPendentsFriendsHook();
+  const acceptMutation = friendAcceptFriendshipHook();
+  const rejectMutation = friendRejectFriendshipHook();
+
+  const requests = data?.data?.received || [];
+  console.log("Requests data:", requests);
+
+
+  const handleAccept = async (requestId: string) => {
+    try {
+      await acceptMutation.mutateAsync(requestId);
+    } catch (err) {
+      console.error("Erro ao aceitar pedido:", err);
+    }
+  };
+
+  const handleReject = async (requestId: string) => {
+    try {
+      await rejectMutation.mutateAsync(requestId);
+    } catch (err) {
+      console.error("Erro ao rejeitar pedido:", err);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-12">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+          <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
+            Carregando pedidos...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="rounded-lg border border-red-500/20 bg-red-500/5 p-6 text-center">
+        <p className="font-mono text-sm text-red-500">
+          Erro ao carregar pedidos de amizade
+        </p>
+      </div>
+    );
+  }
+
+  if (requests.length === 0) {
+    return (
+      <div className="rounded-lg border border-border/30 bg-card/20 p-12 text-center">
+        <p className="font-mono text-sm text-muted-foreground uppercase tracking-widest">
+          Nenhum pedido de amizade pendente
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="space-y-3">
+      {requests.map((request: FriendRequest) => (
+        <div
+          key={request.id}
+          className="flex items-center justify-between gap-4 rounded-lg border border-border/50 bg-card/40 p-4 transition-all hover:bg-card/60 hover:border-border/80"
+        >
+          {/* User Info */}
+          <div className="flex items-center gap-4 flex-1 min-w-0">
+            <div className="h-10 w-10 rounded-full bg-primary/20 border border-primary/30 flex-shrink-0 overflow-hidden">
+              {request.sender.avatarUrl ? (
+                <img
+                  src={request.sender.avatarUrl}
+                  alt={request.sender.name}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                <div className="h-full w-full flex items-center justify-center">
+                  <span className="font-mono text-xs font-bold text-primary">
+                    {request.sender.name.charAt(0).toUpperCase()}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <div className="flex-1 min-w-0">
+              <p className="font-mono text-sm font-medium text-foreground truncate">
+                {request.sender.name}
+              </p>
+              <p className="font-mono text-xs text-muted-foreground truncate">
+                {request.sender.email}
+              </p>
+            </div>
+          </div>
+
+          {/* Actions */}
+          <div className="flex gap-2 flex-shrink-0">
+            <button
+              onClick={() => handleAccept(request.id)}
+              disabled={acceptMutation.isPending || rejectMutation.isPending}
+              className={cn(
+                "flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200",
+                acceptMutation.isPending
+                  ? "bg-primary/20 text-primary"
+                  : "bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20"
+              )}
+              title="Aceitar"
+            >
+              {acceptMutation.isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <Check className="h-4 w-4" />
+              )}
+            </button>
+
+            <button
+              onClick={() => handleReject(request.id)}
+              disabled={acceptMutation.isPending || rejectMutation.isPending}
+              className={cn(
+                "flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-200",
+                rejectMutation.isPending
+                  ? "bg-red-500/20 text-red-500"
+                  : "bg-red-500/10 text-red-500 hover:bg-red-500/20 border border-red-500/20"
+              )}
+              title="Rejeitar"
+            >
+              {rejectMutation.isPending ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <X className="h-4 w-4" />
+              )}
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

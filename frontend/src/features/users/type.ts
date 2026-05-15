@@ -54,6 +54,12 @@ export type ApiUser = {
   updatedAt: string;
 };
 
+export type ApiGetUsersResponse = {
+  data: {
+    users: ApiUser[];
+  };
+}
+
 export type seeRecentTransationsXP = {
   id: string;
   amount: number;
