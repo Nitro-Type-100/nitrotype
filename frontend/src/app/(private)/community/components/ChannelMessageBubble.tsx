@@ -211,25 +211,17 @@ export function ChannelMessageBubble({
               : "bg-card border-border text-foreground",
         )}
       >
-        {msg.authorAvatarUrl ? (
-          <img
-            src={msg.authorAvatarUrl}
-            alt={msg.authorName}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          msg.authorInitials
-        )}
+        {msg.authorInitials}
       </div>
 
-      <div className={cn("flex flex-col max-w-[75%]", isOwn && "items-end")}>
+      <div className={cn("flex flex-col max-w-[75%]", isOwn && "items-end", "relative")}>
         {isOwn && !isEditing && (onEdit || onDelete) && (
-          <div className="mb-1 flex items-center justify-end gap-1 opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-hover:pointer-events-auto">
+          <div className="absolute right-0 top-0 -mt-6 flex items-center justify-end gap-1 opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-hover:pointer-events-auto z-10 bg-background/90 backdrop-blur-sm border border-border/50 rounded-sm p-0.5 shadow-sm">
             {onEdit && (
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="px-1.5 py-0.5 text-[9px] font-mono rounded-sm border border-border/60 text-muted-foreground hover:text-foreground hover:border-border"
+                className="px-1.5 py-0.5 text-[9px] font-mono rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
               >
                 {labels.editMessage}
               </button>
@@ -238,7 +230,7 @@ export function ChannelMessageBubble({
               <button
                 type="button"
                 onClick={handleDeleteMessage}
-                className="px-1.5 py-0.5 text-[9px] font-mono rounded-sm border border-red-500/30 text-red-400 hover:bg-red-500/10"
+                className="px-1.5 py-0.5 text-[9px] font-mono rounded-sm text-red-400 hover:bg-red-500/10 transition-colors"
               >
                 {labels.deleteMessage}
               </button>

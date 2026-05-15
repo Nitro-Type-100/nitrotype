@@ -399,12 +399,12 @@ export function useCommunityPageController() {
         loadDMConversations,
     ]);
 
-    // Poll invites every 15s
+    // Poll invites every 10s
     useEffect(() => {
         const intervalId =
             window.setInterval(() => {
                 void loadInvites();
-            }, 15_000);
+            }, 10000);
 
         return () =>
             window.clearInterval(intervalId);

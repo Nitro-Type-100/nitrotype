@@ -41,11 +41,7 @@ export function MemberPanelRow({
             roleBorder,
           )}
         >
-          {member.avatarUrl ? (
-            <img src={member.avatarUrl} alt={member.name} className="w-full h-full object-cover" />
-          ) : (
-            member.avatarInitials
-          )}
+          {member.avatarInitials}
         </div>
         <span
           className={cn(

@@ -262,7 +262,7 @@ export function InviteMemberModal({
                             )}
                           >
                             <div className="w-7 h-7 rounded-full bg-card border border-border flex items-center justify-center text-[10px] font-mono font-bold text-foreground shrink-0 overflow-hidden">
-                              {u.avatarUrl ? <img src={u.avatarUrl} alt={u.name} className="w-full h-full object-cover" /> : u.initials}
+                              {u.initials}
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="font-mono text-xs text-foreground">
