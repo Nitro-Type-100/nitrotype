@@ -49,6 +49,11 @@ export class SendFriendRequestUseCase {
       if (existing.isRejected()) {
         throw new BadRequestException("Pedido de amizade já rejeitado");
       }
+      if (existing.isBlocked()) {
+        throw new BadRequestException(
+          "Não podes enviar pedido de amizade, foste bloqueado por este utilizador",
+        );
+      }
     }
 
     const sender = await this.userRepo.findById(senderId);
