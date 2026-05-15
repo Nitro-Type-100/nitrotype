@@ -65,7 +65,6 @@ export function HeaderPublic() {
               <span className="glitch">{"⚡"}</span>
             </div>
             <span className="font-mono text-sm tracking-tight">
-              42
               <span className="bg-linear-to-l from-primary/50 to-accent bg-clip-text text-transparent font-semibold">
                 NT
               </span>

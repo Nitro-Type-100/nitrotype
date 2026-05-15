@@ -206,7 +206,7 @@ export default function Home() {
                           {rank.toUpperCase()}
                         </div>
                         <div className="text-xs text-muted-foreground mt-1">
-                          LVL {(10 - i - 1) * 10 + 1}-{(10 - i) * 10}
+                          LVL 1-10
                         </div>
                       </motion.div>
                     ))}
