@@ -22,19 +22,33 @@ const typeIcons: Record<NotificationType, string> = {
 };
 
 const typeNames: Record<NotificationType, Record<string, string>> = {
-  [NotificationType.SYSTEM]: { pt: "Sistema", en: "System" },
-  [NotificationType.COMMUNITY]: { pt: "Comunidade", en: "Community" },
-  [NotificationType.EVENT]: { pt: "Evento", en: "Event" },
-  [NotificationType.DIRECT_MESSAGE]: { pt: "Mensagem", en: "Message" },
+  [NotificationType.SYSTEM]: { pt: "Sistema", en: "System", fr: "Système" },
+  [NotificationType.COMMUNITY]: { pt: "Comunidade", en: "Community", fr: "Communauté" },
+  [NotificationType.EVENT]: { pt: "Evento", en: "Event", fr: "Événement" },
+  [NotificationType.DIRECT_MESSAGE]: { pt: "Mensagem", en: "Message", fr: "Message" },
 };
+
+import { useRouter } from "next/navigation";
 
 export function NotificationItem({ notification }: NotificationItemProps) {
   const { locale } = useTranslation();
   const { mutate: readNotification } = useReadNotification();
+  const router = useRouter();
 
   const handleRead = () => {
     if (!notification.isRead) {
       readNotification(notification.id);
+    }
+
+    // Redirect logic for community and DM notifications
+    if (notification.type === NotificationType.COMMUNITY || notification.type === NotificationType.DIRECT_MESSAGE) {
+      if (notification.metadata?.channelId) {
+        // Pre-select the channel if the user has access to it
+        try {
+          localStorage.setItem("community_selected_id", notification.metadata.channelId);
+        } catch (e) { }
+      }
+      router.push("/community");
     }
   };
 
@@ -45,11 +59,10 @@ export function NotificationItem({ notification }: NotificationItemProps) {
       layout
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
-      className={`relative flex items-start gap-4 p-4 transition-colors cursor-pointer hover:bg-muted/30 ${
-        !notification.isRead
-          ? "bg-muted/10 border-l-2 border-primary"
-          : "opacity-80"
-      }`}
+      className={`relative flex items-start gap-4 p-4 transition-colors cursor-pointer hover:bg-muted/30 ${!notification.isRead
+        ? "bg-muted/10 border-l-2 border-primary"
+        : "opacity-80"
+        }`}
       onClick={handleRead}
     >
       <div className="flex-shrink-0 w-8 h-8 rounded-full bg-background border border-border flex items-center justify-center text-lg">

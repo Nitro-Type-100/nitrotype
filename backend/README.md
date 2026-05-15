@@ -1,6 +1,6 @@
-# 🚀 42 Next Human Code — Backend API
+# 🚀 Nitro Type — Backend API
 
-**42 NHC** é uma plataforma integrada de aprendizagem de programação, focada em treino técnico, prática competitiva e colaboração comunitária.
+**NT** é uma plataforma integrada de aprendizagem de programação, focada em treino técnico, prática competitiva e colaboração comunitária.
 
 > **Stack**: NestJS 11 · TypeScript · PostgreSQL · Prisma · Redis · BullMQ · Socket.io · Nginx
 
@@ -512,4 +512,4 @@ https://localhost:5000/backend/swagger
 
 ---
 
-_Built with ❤️ by 42 Next Human Code_
+_Built with ❤️ by Nitro Type_

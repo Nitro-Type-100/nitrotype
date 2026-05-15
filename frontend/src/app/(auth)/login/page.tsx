@@ -63,18 +63,18 @@ export default function LoginPage() {
         }
 
         if (result.code === AUTH_ERROR_CODES.INVALID_CREDENTIALS) {
-          setAuthError("Credenciais inválidas.");
+          setAuthError(t("auth.invalid_credentials"));
           return;
         }
 
-        setAuthError("Falha ao iniciar sessão. Tenta novamente.");
+        setAuthError(t("auth.login_failed"));
         return;
       }
 
       router.push(result?.url ?? "/dashboard");
       router.refresh();
     } catch {
-      setAuthError("Falha ao iniciar sessão. Tenta novamente.");
+      setAuthError(t("auth.login_failed"));
     }
   };
   return (
@@ -185,7 +185,7 @@ export default function LoginPage() {
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <input
                       type="email"
-                      placeholder="coder@nhc.io"
+                      placeholder="coder@nt.io"
                       {...register("email")}
                       className="w-full bg-card/40 border border-border rounded-xl py-3 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
                     />
@@ -295,9 +295,9 @@ export default function LoginPage() {
               <div className="absolute inset-0 bg-[url('/og-image.png')] bg-cover bg-center opacity-10" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center">
-                  <h1 className="text-4xl font-bold text-primary">42NHC</h1>
+                  <h1 className="text-4xl font-bold text-primary">{t("auth.logo_title")}</h1>
                   <p className="text-muted-foreground">
-                    Sistema de Gestão Online
+                    {t("auth.logo_subtitle")}
                   </p>
                 </div>
               </div>

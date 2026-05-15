@@ -123,7 +123,7 @@ export function HeroBanner({
             </span>
             <span className="flex items-center gap-1">
               <Mail className="h-3 w-3" />
-              {user?.email || "user@42nhc.dev"}
+              {user?.email || "user@NT.dev"}
             </span>
             <span className="flex items-center gap-1">
               <Calendar className="h-3 w-3" />

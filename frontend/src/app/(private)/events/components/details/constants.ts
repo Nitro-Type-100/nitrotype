@@ -22,7 +22,7 @@ export const labelsByLocale = {
     joinEvent: "Juntar-se ao evento",
     enterArena: "Entrar no Arena",
     joinNotice:
-      "Ao entrares, concordas com as regras do evento e o código de conduta do 42 NHC.",
+      "Ao entrares, concordas com as regras do evento e o código de conduta do NT.",
     ready: "Pronto!",
     getReady: "Preparar (Ready)",
     autoStart: "Inicia automaticamente em breve",
@@ -84,7 +84,7 @@ export const labelsByLocale = {
     joinEvent: "Join event",
     enterArena: "Enter Arena",
     joinNotice:
-      "By joining, you agree to the event rules and the 42 NHC code of conduct.",
+      "By joining, you agree to the event rules and the NT code of conduct.",
     ready: "Ready!",
     getReady: "Get Ready",
     autoStart: "Starts automatically soon",
@@ -148,7 +148,7 @@ export const labelsByLocale = {
     joinEvent: "Rejoindre l'événement",
     enterArena: "Entrer dans l'arène",
     joinNotice:
-      "En rejoignant, vous acceptez les règles de l'événement et le code de conduite de 42 NHC.",
+      "En rejoignant, vous acceptez les règles de l'événement et le code de conduite de NT.",
     ready: "Prêt !",
     getReady: "Se preparar",
     autoStart: "Démarre automatiquement bientôt",

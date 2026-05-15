@@ -26,6 +26,6 @@ export function mapApiMessageToUiMessage(
         edited: Boolean(message.edited),
         reactions: message.reactions ?? [],
         mentions: message.mentions ?? [],
-        authorAvatarUrl: message.author?.avatarUrl ?? undefined,
+        authorAvatarUrl: (message.author as any)?.avatarUrl || (message.author as any)?.profile?.avatarUrl || (message.author as any)?.image || undefined,
     };
 }

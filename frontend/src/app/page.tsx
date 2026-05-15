@@ -12,52 +12,54 @@ import Link from "next/link";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { CursorGlow } from "@/components/cursor-glow";
+import { useTranslation } from "@/lib/i18n";
 import {
   generateWebsiteStructuredData,
   generatePersonStructuredData,
 } from "@/lib/structured-data";
 import { HeaderPublic } from "@/components/header-public";
 
-const features = [
-  {
-    icon: Keyboard,
-    title: "TYPING PRACTICE",
-    desc: "Master your coding speed with real code snippets in multiple languages.",
-  },
-  {
-    icon: Users,
-    title: "COMMUNITY",
-    desc: "Join groups, create private channels, and challenge your friends.",
-  },
-  {
-    icon: Trophy,
-    title: "EVENTS & RANKS",
-    desc: "Compete in events, earn XP, medals, and climb the global ranking.",
-  },
-  {
-    icon: Zap,
-    title: "REAL-TIME STATS",
-    desc: "Track every keystroke. Analyze your accuracy roadmap per key.",
-  },
-];
-
-const ranks = [
-  "Novato",
-  "Explorador",
-  "Aprendiz",
-  "Programador",
-  "Desafiador",
-  "Estrategista",
-  "Competidor",
-  "Especialista",
-  "Mestre",
-  "Arquiteto Supremo",
-];
-
 export default function Home() {
+  const { t } = useTranslation();
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://eindev.ir";
   const websiteStructuredData = generateWebsiteStructuredData(baseUrl);
   const personStructuredData = generatePersonStructuredData();
+
+  const ranks = [
+    t("home_page.rank_1"),
+    t("home_page.rank_2"),
+    t("home_page.rank_3"),
+    t("home_page.rank_4"),
+    t("home_page.rank_5"),
+    t("home_page.rank_6"),
+    t("home_page.rank_7"),
+    t("home_page.rank_8"),
+    t("home_page.rank_9"),
+    t("home_page.rank_10"),
+  ];
+
+  const features = [
+    {
+      icon: Keyboard,
+      title: t("home_page.feature_typing_practice_title"),
+      desc: t("home_page.feature_typing_practice_desc"),
+    },
+    {
+      icon: Users,
+      title: t("home_page.feature_community_title"),
+      desc: t("home_page.feature_community_desc"),
+    },
+    {
+      icon: Trophy,
+      title: t("home_page.feature_events_title"),
+      desc: t("home_page.feature_events_desc"),
+    },
+    {
+      icon: Zap,
+      title: t("home_page.feature_stats_title"),
+      desc: t("home_page.feature_stats_desc"),
+    },
+  ];
 
   return (
     <>
@@ -90,23 +92,22 @@ export default function Home() {
                 >
                   <div className="flex items-center gap-3 mb-6">
                     <span className="text-xs tracking-[0.3em] text-muted-foreground">
-                      TYPING PLATFORM FOR DEVELOPERS
+                      {t("home_page.tagline")}
                     </span>
                   </div>
 
                   <h1 className="text-6xl md:text-8xl font-bold mb-6 tracking-widest">
-                    TYPE
+                    {t("home_page.hero_title_1")}
                     <br />
-                    <span className="text-primary">FASTER.</span>
+                    <span className="text-primary">{t("home_page.hero_title_2")}</span>
                     <br />
-                    CODE
+                    {t("home_page.hero_title_3")}
                     <br />
-                    <span className="text-primary">BETTER.</span>
+                    <span className="text-primary">{t("home_page.hero_title_4")}</span>
                   </h1>
 
                   <p className="text-muted-foreground text-lg max-w-xl mb-10 leading-relaxed">
-                    A competitive typing platform built for programmers. Real
-                    code. Real speed. Real rankings.
+                    {t("home_page.hero_description")}
                   </p>
 
                   <div className="flex flex-wrap gap-4">
@@ -114,14 +115,14 @@ export default function Home() {
                       href="/typing"
                       className="rounded-lg group flex items-center gap-3 border-2 border-primary bg-primary text-primary-foreground px-8 py-4 font-display text-sm tracking-wider transition-all hover:bg-transparent hover:text-primary"
                     >
-                      START TYPING
+                      {t("home_page.start_typing")}
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                     <Link
                       href="/login"
                       className="rounded-lg flex items-center gap-3 border border-border px-8 py-4 font-display text-sm tracking-wider transition-colors hover:border-primary hover:text-primary"
                     >
-                      LOGIN
+                      {t("home_page.login")}
                     </Link>
                   </div>
                 </motion.div>
@@ -181,10 +182,10 @@ export default function Home() {
                   viewport={{ once: true }}
                 >
                   <h2 className="font-display text-4xl font-bold mb-2">
-                    RANKING SYSTEM
+                    {t("home_page.ranking_system_title")}
                   </h2>
                   <p className="text-muted-foreground mb-12 text-sm tracking-wider">
-                    10 RANKS · 100 LEVELS · INFINITE POSSIBILITIES
+                    {t("home_page.ranking_system_subtitle")}
                   </p>
 
                   <div className="grid grid-cols-2 md:grid-cols-5 gap-px bg-border">
@@ -205,7 +206,7 @@ export default function Home() {
                           {rank.toUpperCase()}
                         </div>
                         <div className="text-xs text-muted-foreground mt-1">
-                          LVL {(10 - i - 1) * 10 + 1}-{(10 - i) * 10}
+                          LVL 1-10
                         </div>
                       </motion.div>
                     ))}
@@ -224,15 +225,15 @@ export default function Home() {
                   className=""
                 >
                   <h2 className="font-display text-5xl font-bold mb-6">
-                    READY TO
+                    {t("home_page.ready_to_compete")}
                     <br />
-                    COMPETE?
+                    {t("home_page.ready_to_compete_2")}
                   </h2>
                   <Link
                     href="/login"
                     className="rounded-lg inline-flex items-center gap-3 border-2 border-primary bg-primary text-primary-foreground px-10 py-5 font-display text-sm tracking-wider transition-all hover:bg-transparent hover:text-primary"
                   >
-                    CREATE ACCOUNT
+                    {t("home_page.create_account")}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </motion.div>

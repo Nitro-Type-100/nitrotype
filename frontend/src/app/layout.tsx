@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://eindev.ir",
   ),
   title: {
-    default: "42 Next Human Code — 42 NHC",
-    template: "%s | 42 NHC",
+    default: "Nitro Type — NT",
+    template: "%s | NT",
   },
   description:
     "Integrated programming learning platform focused on technical development, competitive practice, and community collaboration.",
@@ -38,34 +38,34 @@ export const metadata: Metadata = {
     "Typing Code",
     "Algorithmic Thinking",
     "Collaborative Learning",
-    "42 NHC",
+    "NT",
   ],
-  authors: [{ name: "42 NHC" }],
-  creator: "42 NHC",
-  publisher: "42 NHC",
+  authors: [{ name: "NT" }],
+  creator: "NT",
+  publisher: "NT",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "42 NHC — 42 Next Human Code",
+    title: "NT — Nitro Type",
     description:
       "Integrated programming learning platform focused on technical development, competitive practice, and community collaboration.",
-    siteName: "42 NHC",
+    siteName: "NT",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "42 NHC",
+        alt: "NT",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "42 NHC — 42 Next Human Code",
+    title: "NT — Nitro Type",
     description:
       "A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts.",
-    creator: "@42nhc",
+    creator: "@NT",
     images: ["/og-image.png"],
   },
   robots: {

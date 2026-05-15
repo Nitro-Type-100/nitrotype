@@ -6,7 +6,7 @@ import type {
 } from "@/features/community/types/community.type";
 import type {
     SocketDMMessagePayload,
-} from "@/features/community/hooks/use-community-socket";
+} from "@/features/community/hooks/socket/community-socket";
 
 export function normalizeSocketDMMessage(
     payload: SocketDMMessagePayload["message"],

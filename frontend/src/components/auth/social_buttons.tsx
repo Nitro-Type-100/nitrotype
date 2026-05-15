@@ -4,7 +4,7 @@ import { FcGoogle } from "react-icons/fc"
 
 export const SocialButtons = () => {
 	return (
-		<div className="grid grid-cols-3 gap-3">
+		<div className="grid grid-cols-2 gap-3">
 			<button
 				onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
 				className="cursor-pointer flex items-center justify-center h-12 rounded-xl border border-border bg-card/40 hover:bg-secondary/50 transition-all group"

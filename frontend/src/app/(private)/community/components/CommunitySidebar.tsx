@@ -103,8 +103,7 @@ export function CommunitySidebar({
           : localUsers.filter(
             (user) =>
               user.name.toLowerCase().includes(normalizedQuery) ||
-              user.username.toLowerCase().includes(normalizedQuery) ||
-              user.avatarUrl.toLowerCase().includes(normalizedQuery)
+              user.username.toLowerCase().includes(normalizedQuery)
           ),
       );
       return;
@@ -160,8 +159,7 @@ export function CommunitySidebar({
 
     return (
       user.name.toLowerCase().includes(normalizedQuery) ||
-      user.username.toLowerCase().includes(normalizedQuery) ||
-      user.avatarUrl.toLowerCase().includes(normalizedQuery)
+      user.username.toLowerCase().includes(normalizedQuery)
     );
   });
 
@@ -250,8 +248,8 @@ export function CommunitySidebar({
                       className="w-full flex items-center gap-2 px-2 py-1.5 rounded-sm text-left transition-colors text-muted-foreground hover:text-foreground hover:bg-muted/50"
                       title={labels.openDm}
                     >
-                      <div className="w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] font-mono font-bold text-foreground shrink-0">
-                        {user.initials}
+                      <div className="w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] font-mono font-bold text-foreground shrink-0 overflow-hidden">
+                        {user.avatarUrl ? <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" /> : user.initials}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-mono text-xs text-foreground truncate">

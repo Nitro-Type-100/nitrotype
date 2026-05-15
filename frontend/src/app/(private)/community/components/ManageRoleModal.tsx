@@ -195,11 +195,7 @@ export function ManageRoleModal({
                       avatarColor(member.role),
                     )}
                   >
-                    {member.avatarUrl ? (
-                      <img src={member.avatarUrl} alt={member.name} className="w-full h-full object-cover" />
-                    ) : (
-                      member.avatarInitials
-                    )}
+                    {member.avatarInitials}
                   </div>
                   <div>
                     <p className="font-mono text-xs font-bold text-foreground">

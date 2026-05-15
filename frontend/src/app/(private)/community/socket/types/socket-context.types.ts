@@ -62,6 +62,8 @@ export interface SocketContext {
     conversation?: any;
   }) => void;
 
+  getDMCounterpartId: (conversationId: string) => string | undefined;
+
   setPlatformChannels: React.Dispatch<
     React.SetStateAction<any[]>
   >;
