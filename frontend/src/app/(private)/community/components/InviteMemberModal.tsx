@@ -37,7 +37,7 @@ export function InviteMemberModal({
   const inviteBaseUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/invite`
-      : "https://42nhc.dev/invite";
+      : "https://NT.dev/invite";
 
   const normalizedQuery = query.trim().toLowerCase();
   const shouldQueryApi = Boolean(onSearchUsers) && normalizedQuery.length >= 3;

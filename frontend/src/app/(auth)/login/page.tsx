@@ -295,7 +295,7 @@ export default function LoginPage() {
               <div className="absolute inset-0 bg-[url('/og-image.png')] bg-cover bg-center opacity-10" />
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center">
-                  <h1 className="text-4xl font-bold text-primary">42NHC</h1>
+                  <h1 className="text-4xl font-bold text-primary">NT</h1>
                   <p className="text-muted-foreground">
                     Sistema de Gestão Online
                   </p>

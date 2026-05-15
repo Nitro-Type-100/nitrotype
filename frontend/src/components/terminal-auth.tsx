@@ -224,7 +224,7 @@ export function TerminalAuth({ mode, onSwitchMode }: TerminalAuthProps) {
         <div className="flex-1 text-center">
           <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground flex items-center justify-center gap-2">
             <Terminal className="h-3 w-3" />
-            secure-auth-terminal@42nhc
+            secure-auth-terminal@NT
           </span>
         </div>
       </div>

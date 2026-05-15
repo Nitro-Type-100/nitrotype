@@ -14,7 +14,7 @@ export const appConfig = () => ({
     },
     seed: {
       adminName: process.env.ADMIN_NAME ?? "Hunter Keymura",
-      adminEmail: process.env.ADMIN_EMAIL ?? "x@42nhc.com",
+      adminEmail: process.env.ADMIN_EMAIL ?? "x@NT.com",
       adminPassword: process.env.ADMIN_PASSWORD ?? "Pass@1234",
       adminUsername: process.env.ADMIN_USERNAME ?? "keymura",
     },

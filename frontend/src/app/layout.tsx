@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://eindev.ir",
   ),
   title: {
-    default: "42 Next Human Code — 42 NHC",
+    default: "Nitro Type — NT",
     template: "%s | 42 NHC",
   },
   description:
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    title: "42 NHC — 42 Next Human Code",
+    title: "42 NHC — Nitro Type",
     description:
       "Integrated programming learning platform focused on technical development, competitive practice, and community collaboration.",
     siteName: "42 NHC",
@@ -62,10 +62,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "42 NHC — 42 Next Human Code",
+    title: "42 NHC — Nitro Type",
     description:
       "A digital workshop where code meets curiosity. Experiments, prototypes, and open-source artifacts.",
-    creator: "@42nhc",
+    creator: "@NT",
     images: ["/og-image.png"],
   },
   robots: {
