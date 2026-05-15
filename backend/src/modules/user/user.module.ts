@@ -25,13 +25,13 @@ import { FriendshipListener } from "./infra/listeners/friendship.listener";
 import { UserNotificationGateway } from "./presentation/gateways/user-notification.gateway";
 import { GetRecentXpUseCase } from "./app/use-case/get-recent-xp.use-case";
 import { GetRankingGlobalUseCase } from "./app/use-case/get-rankingGlobal.use-case";
-import { SendFriendRequestUseCase } from "./app/use-case/send-friend-request.use-case";
-import { CancelFriendRequestUseCase } from "./app/use-case/cancel-friend-request.use-case";
-import { AcceptFriendRequestUseCase } from "./app/use-case/accept-friend-request.use-case";
-import { RejectFriendRequestUseCase } from "./app/use-case/reject-friend-request.use-case";
-import { RemoveFriendUseCase } from "./app/use-case/remove-friend.use-case";
-import { ListFriendsUseCase } from "./app/use-case/list-friends.use-case";
-import { ListFriendRequestsUseCase } from "./app/use-case/list-friend-requests.use-case";
+import { SendFriendRequestUseCase } from "./app/use-case/friendship/send-friend-request.use-case";
+import { CancelFriendRequestUseCase } from "./app/use-case/friendship/cancel-friend-request.use-case";
+import { AcceptFriendRequestUseCase } from "./app/use-case/friendship/accept-friend-request.use-case";
+import { RejectFriendRequestUseCase } from "./app/use-case/friendship/reject-friend-request.use-case";
+import { RemoveFriendUseCase } from "./app/use-case/friendship/remove-friend.use-case";
+import { ListFriendsUseCase } from "./app/use-case/friendship/list-friends.use-case";
+import { ListFriendRequestsUseCase } from "./app/use-case/friendship/list-friend-requests.use-case";
 
 const USE_CASES = [
   UserEmailRegisterUseCase,

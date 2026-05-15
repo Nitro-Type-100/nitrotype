@@ -65,9 +65,13 @@ export class FriendshipEntity extends BaseEntity {
     return this.props.status === FriendshipStatus.REJECTED;
   }
 
+  isBlocked(): boolean {
+    return this.props.status === FriendshipStatus.BLOCKED;
+  }
+
   accept(): void {
-    if (this.props.status !== FriendshipStatus.PENDING) {
-      throw new BadRequestException("Só podes aceitar pedidos pendentes");
+    if (this.props.status == FriendshipStatus.BLOCKED) {
+      throw new BadRequestException("Não podes aceitar um pedido bloqueado");
     }
     this.props.status = FriendshipStatus.ACCEPTED;
     this.touch();

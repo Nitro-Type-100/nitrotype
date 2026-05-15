@@ -1,6 +1,9 @@
 import { Injectable, Logger } from "@nestjs/common";
 import { PrismaService } from "@shared/database/prisma.service";
-import { FriendshipRepository, FriendshipWithUserData } from "@modules/user/domain/repository/friendship.repo";
+import {
+  FriendshipRepository,
+  FriendshipWithUserData,
+} from "@modules/user/domain/repository/friendship.repo";
 import { FriendshipEntity } from "@modules/user/domain/entities/friendship.entity";
 import { FriendshipStatus } from "@modules/user/domain/entities/enums/friendship-status.enum";
 
@@ -60,45 +63,105 @@ export class PrismaFriendshipRepository extends FriendshipRepository {
     return raws.map((r) => this.toDomain(r));
   }
 
-  async findFriendsWithUsers(userId: string): Promise<FriendshipWithUserData[]> {
+  async findFriendsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]> {
     const raws = await this.prisma.friendship.findMany({
       where: {
         status: FriendshipStatus.ACCEPTED,
         OR: [{ senderId: userId }, { receiverId: userId }],
       },
       include: {
-        sender: { select: { id: true, name: true, email: true, avatarUrl: true } },
-        receiver: { select: { id: true, name: true, email: true, avatarUrl: true } },
+        sender: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
+        receiver: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
       },
       orderBy: { updatedAt: "desc" },
     });
     return raws.map(this.toWithUserData);
   }
 
-  async findPendingRequestsWithUsers(userId: string): Promise<FriendshipWithUserData[]> {
+  async findPendingRequestsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]> {
     const raws = await this.prisma.friendship.findMany({
       where: {
         receiverId: userId,
         status: FriendshipStatus.PENDING,
       },
       include: {
-        sender: { select: { id: true, name: true, email: true, avatarUrl: true } },
-        receiver: { select: { id: true, name: true, email: true, avatarUrl: true } },
+        sender: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
+        receiver: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
       },
       orderBy: { createdAt: "desc" },
     });
     return raws.map(this.toWithUserData);
   }
 
-  async findSentRequestsWithUsers(userId: string): Promise<FriendshipWithUserData[]> {
+  async findRejectedRequestsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]> {
+    const raws = await this.prisma.friendship.findMany({
+      where: {
+        receiverId: userId,
+        status: FriendshipStatus.REJECTED,
+      },
+      include: {
+        sender: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
+        receiver: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return raws.map(this.toWithUserData);
+  }
+
+  async findBlockedRequestsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]> {
+    const raws = await this.prisma.friendship.findMany({
+      where: {
+        receiverId: userId,
+        status: FriendshipStatus.BLOCKED,
+      },
+      include: {
+        sender: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
+        receiver: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
+      },
+      orderBy: { createdAt: "desc" },
+    });
+    return raws.map(this.toWithUserData);
+  }
+
+  async findSentRequestsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]> {
     const raws = await this.prisma.friendship.findMany({
       where: {
         senderId: userId,
         status: FriendshipStatus.PENDING,
       },
       include: {
-        sender: { select: { id: true, name: true, email: true, avatarUrl: true } },
-        receiver: { select: { id: true, name: true, email: true, avatarUrl: true } },
+        sender: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
+        receiver: {
+          select: { id: true, name: true, email: true, avatarUrl: true },
+        },
       },
       orderBy: { createdAt: "desc" },
     });

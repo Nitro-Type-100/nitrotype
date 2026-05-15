@@ -27,10 +27,22 @@ export abstract class FriendshipRepository {
   abstract findFriends(userId: string): Promise<FriendshipEntity[]>;
   abstract findPendingRequests(userId: string): Promise<FriendshipEntity[]>;
   abstract findSentRequests(userId: string): Promise<FriendshipEntity[]>;
-  
-  abstract findFriendsWithUsers(userId: string): Promise<FriendshipWithUserData[]>;
-  abstract findPendingRequestsWithUsers(userId: string): Promise<FriendshipWithUserData[]>;
-  abstract findSentRequestsWithUsers(userId: string): Promise<FriendshipWithUserData[]>;
+
+  abstract findFriendsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]>;
+  abstract findPendingRequestsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]>;
+  abstract findRejectedRequestsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]>;
+  abstract findBlockedRequestsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]>;
+  abstract findSentRequestsWithUsers(
+    userId: string,
+  ): Promise<FriendshipWithUserData[]>;
 
   abstract save(friendship: FriendshipEntity): Promise<void>;
   abstract delete(id: string): Promise<void>;

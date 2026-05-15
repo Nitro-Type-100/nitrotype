@@ -27,10 +27,6 @@ export class RejectFriendRequestUseCase {
       throw new ForbiddenException("Só o destinatário pode rejeitar o pedido");
     }
 
-    if (friendship.isRejected()) {
-      throw new BadRequestException("Pedido de amizade já rejeitado");
-    }
-
     friendship.reject();
     await this.friendshipRepo.save(friendship);
 

@@ -1,11 +1,11 @@
 import { Injectable, Logger } from "@nestjs/common";
-import { SendFriendRequestUseCase } from "../use-case/send-friend-request.use-case";
-import { AcceptFriendRequestUseCase } from "../use-case/accept-friend-request.use-case";
-import { RejectFriendRequestUseCase } from "../use-case/reject-friend-request.use-case";
-import { RemoveFriendUseCase } from "../use-case/remove-friend.use-case";
-import { ListFriendsUseCase } from "../use-case/list-friends.use-case";
-import { ListFriendRequestsUseCase } from "../use-case/list-friend-requests.use-case";
-import { CancelFriendRequestUseCase } from "../use-case/cancel-friend-request.use-case";
+import { SendFriendRequestUseCase } from "../use-case/friendship/send-friend-request.use-case";
+import { AcceptFriendRequestUseCase } from "../use-case/friendship/accept-friend-request.use-case";
+import { RejectFriendRequestUseCase } from "../use-case/friendship/reject-friend-request.use-case";
+import { RemoveFriendUseCase } from "../use-case/friendship/remove-friend.use-case";
+import { ListFriendsUseCase } from "../use-case/friendship/list-friends.use-case";
+import { ListFriendRequestsUseCase } from "../use-case/friendship/list-friend-requests.use-case";
+import { CancelFriendRequestUseCase } from "../use-case/friendship/cancel-friend-request.use-case";
 
 @Injectable()
 export class FriendshipService {
