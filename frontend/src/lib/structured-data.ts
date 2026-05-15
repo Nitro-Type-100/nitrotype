@@ -11,12 +11,12 @@ export function generateBlogPostStructuredData(post: BlogPost, url: string) {
     dateModified: new Date(post.date).toISOString(),
     author: {
       '@type': 'Organization',
-      name: '42 NHC',
+      name: 'NT',
       url: url,
     },
     publisher: {
       '@type': 'Organization',
-      name: '42 NHC',
+      name: 'NT',
       url: url,
     },
     mainEntityOfPage: {
@@ -33,12 +33,12 @@ export function generateWebsiteStructuredData(url: string) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: '42 NHC',
+    name: 'NT',
     description: "Integrated programming learning platform focused on technical development, competitive practice, and community collaboration.",
     url: url,
     author: {
       '@type': 'Organization',
-      name: '42 NHC',
+      name: 'NT',
       url: url,
     },
     potentialAction: {
@@ -56,7 +56,7 @@ export function generatePersonStructuredData() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: '42 NHC',
+    name: 'NT',
     url: process.env.NEXT_PUBLIC_SITE_URL || 'https://eindev.ir',
   }
 }

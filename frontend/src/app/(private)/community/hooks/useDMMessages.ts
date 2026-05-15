@@ -133,7 +133,7 @@ export function useDMMessages({
         if (isUuid(dmId)) {
             const mapped = mapApiMessageToUiMessage(hydrateLiveMessage(created));
             setDmMessagesById((prev) => ({
-                ...prev,
+                    ...prev,
                 [dmId]: [...(prev[dmId] ?? []), mapped],
             }));
             updateDMPreview(dmId, payload.content);

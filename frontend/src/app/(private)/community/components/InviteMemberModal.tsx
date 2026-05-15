@@ -37,7 +37,7 @@ export function InviteMemberModal({
   const inviteBaseUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}/invite`
-      : "https://42nhc.dev/invite";
+      : "https://NT.dev/invite";
 
   const normalizedQuery = query.trim().toLowerCase();
   const shouldQueryApi = Boolean(onSearchUsers) && normalizedQuery.length >= 3;
@@ -261,8 +261,8 @@ export function InviteMemberModal({
                                 : "border-transparent hover:bg-muted/30",
                             )}
                           >
-                            <div className="w-7 h-7 rounded-full bg-card border border-border flex items-center justify-center text-[10px] font-mono font-bold text-foreground shrink-0">
-                              {u.avatarUrl}
+                            <div className="w-7 h-7 rounded-full bg-card border border-border flex items-center justify-center text-[10px] font-mono font-bold text-foreground shrink-0 overflow-hidden">
+                              {u.initials}
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className="font-mono text-xs text-foreground">
@@ -288,7 +288,7 @@ export function InviteMemberModal({
                   </div>
                 </div>
 
-                {/* Selected preview */}
+                {/* Selected preview
                 {selected.length > 0 && (
                   <div className="flex items-center gap-2 flex-wrap p-2 rounded-sm bg-muted/20 border border-border/50">
                     <Users className="h-3 w-3 text-muted-foreground shrink-0" />
@@ -307,7 +307,7 @@ export function InviteMemberModal({
                       </span>
                     ))}
                   </div>
-                )}
+                )} */}
 
                 {/* Actions */}
                 <div className="flex items-center gap-2 pt-1">

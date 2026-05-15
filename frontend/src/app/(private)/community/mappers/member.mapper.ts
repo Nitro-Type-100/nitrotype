@@ -19,7 +19,7 @@ export function mapApiMessageToCommunityMember(message: Message): CommunityMembe
     name: authorName,
     username: usernameFallback,
     avatarInitials: getInitials(authorName),
-    avatarUrl: message.author?.avatarUrl ?? undefined,
+    avatarUrl: (message.author as any)?.avatarUrl || (message.author as any)?.profile?.avatarUrl || (message.author as any)?.image || undefined,
     role: "GROUP_MEMBER",
     status: "offline",
   };

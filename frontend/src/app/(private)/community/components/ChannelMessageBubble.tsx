@@ -56,7 +56,6 @@ export function ChannelMessageBubble({
 }: ChannelMessageBubbleProps) {
   const { locale } = useTranslation();
   const labels = channelViewLabelsByLocale[locale];
-  const [reactions, setReactions] = useState(msg.reactions ?? []);
   const [reactionPickerOpen, setReactionPickerOpen] = useState(false);
   const reactionButtonRef = useRef<HTMLButtonElement>(null);
   const reactionPickerRef = useRef<HTMLDivElement>(null);
@@ -64,10 +63,6 @@ export function ChannelMessageBubble({
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState(msg.content);
   const [isSubmittingEdit, setIsSubmittingEdit] = useState(false);
-
-  useEffect(() => {
-    setReactions(msg.reactions ?? []);
-  }, [msg.reactions]);
 
   useEffect(() => {
     if (!isEditing) {
@@ -91,65 +86,88 @@ export function ChannelMessageBubble({
     };
   }, [reactionPickerOpen]);
 
-  function toggleReactionLocally(emoji: string) {
-    setReactions((prev) => {
-      const currentIndex = prev.findIndex((reaction) => reaction.emoji === emoji);
+  // 1. Maintain what we KNOW is visually correct 100% of the time.
+  const [activeEmoji, setActiveEmoji] = useState<string | null>(
+    () => (msg.reactions || []).find((r) => r.reacted)?.emoji || null
+  );
 
-      if (currentIndex === -1) {
-        return [...prev, { emoji, count: 1, reacted: true }];
-      }
+  // 2. Fallback to accept page refreshes/loads explicitly setting an emoji
+  useEffect(() => {
+    const explicitlyReacted = msg.reactions?.find((r) => r.reacted)?.emoji;
+    if (explicitlyReacted && explicitlyReacted !== activeEmoji) {
+      setActiveEmoji(explicitlyReacted);
+    }
+  }, [msg.reactions]);
 
-      return prev
-        .map((reaction, index) => {
-          if (index !== currentIndex) return reaction;
-          const reacted = !reaction.reacted;
-          const nextCount = reaction.count + (reacted ? 1 : -1);
-          return {
-            ...reaction,
-            reacted,
-            count: Math.max(nextCount, 0),
-          };
-        })
-        .filter((reaction) => reaction.count > 0);
+  // 3. We maintain an optimistic diff registry (expires automatically)
+  // This lets us "fake" counts locally while the backend catches up.
+  const optimisticDiffs = useRef<Record<string, number>>({});
+
+  const [reactions, setReactions] = useState(msg.reactions || []);
+
+  useEffect(() => {
+    let newReactions = [...(msg.reactions || [])];
+
+    // Apply active emoji enforcement strictly
+    newReactions = newReactions.map(r => ({
+      ...r,
+      reacted: r.emoji === activeEmoji
+    }));
+
+    // If active doesn't exist at all yet from server, inject it
+    if (activeEmoji && !newReactions.find(r => r.emoji === activeEmoji)) {
+      newReactions.push({ emoji: activeEmoji, count: 0, reacted: true });
+    }
+
+    // Apply our local diffs
+    newReactions = newReactions.map(r => {
+      let diff = optimisticDiffs.current[r.emoji] || 0;
+      let c = Math.max(0, r.count + diff);
+      return { ...r, count: r.reacted ? Math.max(1, c) : c };
     });
-  }
+
+    setReactions(newReactions.filter(r => r.count > 0));
+  }, [msg.reactions, activeEmoji]);
 
   async function handleReaction(emoji: string) {
-    const reaction = reactions.find((item) => item.emoji === emoji);
-    const hasReacted = Boolean(reaction?.reacted);
-    // Find any existing reaction by the current user
-    const existingReacted = reactions.find((item) => item.reacted);
-
     if (!onAddReaction && !onRemoveReaction) {
-      // Local-only: if user already reacted with a different emoji, remove old first
-      if (existingReacted && existingReacted.emoji !== emoji) {
-        toggleReactionLocally(existingReacted.emoji);
-      }
-      toggleReactionLocally(emoji);
+      setActiveEmoji(activeEmoji === emoji ? null : emoji);
       return;
     }
 
     try {
-      if (hasReacted) {
-        // Clicking the same emoji = remove it (toggle off)
+      if (activeEmoji === emoji) {
+        // Toggle OFF
+        setActiveEmoji(null);
+        optimisticDiffs.current[emoji] = (optimisticDiffs.current[emoji] || 0) - 1;
+        setReactions(r => [...r]); // force recompute
+
         await onRemoveReaction?.(msg.id, emoji);
-        if (!onRemoveReaction) {
-          toggleReactionLocally(emoji);
-        }
+        setTimeout(() => { if (optimisticDiffs.current[emoji]) optimisticDiffs.current[emoji]++; setReactions(r => [...r]) }, 1000);
         return;
       }
 
-      // If user already reacted with a different emoji, remove old reaction first
-      if (existingReacted && existingReacted.emoji !== emoji) {
-        await onRemoveReaction?.(msg.id, existingReacted.emoji);
+      const prev = activeEmoji;
+      setActiveEmoji(emoji);
+      optimisticDiffs.current[emoji] = (optimisticDiffs.current[emoji] || 0) + 1;
+
+      if (prev) {
+        optimisticDiffs.current[prev] = (optimisticDiffs.current[prev] || 0) - 1;
+        try {
+          const res = onRemoveReaction?.(msg.id, prev);
+          if (res instanceof Promise) res.catch(console.error);
+        } catch (e) {
+          console.error(e);
+        }
+        setTimeout(() => { if (optimisticDiffs.current[prev]) optimisticDiffs.current[prev]++; setReactions(r => [...r]) }, 1000);
       }
 
+      setReactions(r => [...r]); // force recompute
       await onAddReaction?.(msg.id, emoji);
-      if (!onAddReaction) {
-        toggleReactionLocally(emoji);
-      }
-    } catch (error) {
-      console.error("Failed to toggle reaction:", error);
+      setTimeout(() => { if (optimisticDiffs.current[emoji]) optimisticDiffs.current[emoji]--; setReactions(r => [...r]) }, 1000);
+
+    } catch (e) {
+      console.error(e);
     }
   }
 
@@ -211,25 +229,17 @@ export function ChannelMessageBubble({
               : "bg-card border-border text-foreground",
         )}
       >
-        {msg.authorAvatarUrl ? (
-          <img
-            src={msg.authorAvatarUrl}
-            alt={msg.authorName}
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          msg.authorInitials
-        )}
+        {msg.authorInitials}
       </div>
 
-      <div className={cn("flex flex-col max-w-[75%]", isOwn && "items-end")}>
+      <div className={cn("flex flex-col max-w-[75%]", isOwn && "items-end", "relative")}>
         {isOwn && !isEditing && (onEdit || onDelete) && (
-          <div className="mb-1 flex items-center justify-end gap-1 opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-hover:pointer-events-auto">
+          <div className="absolute right-0 top-0 -mt-6 flex items-center justify-end gap-1 opacity-0 pointer-events-none transition-opacity group-hover:opacity-100 group-hover:pointer-events-auto z-10 bg-background/90 backdrop-blur-sm border border-border/50 rounded-sm p-0.5 shadow-sm">
             {onEdit && (
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="px-1.5 py-0.5 text-[9px] font-mono rounded-sm border border-border/60 text-muted-foreground hover:text-foreground hover:border-border"
+                className="px-1.5 py-0.5 text-[9px] font-mono rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
               >
                 {labels.editMessage}
               </button>
@@ -238,7 +248,7 @@ export function ChannelMessageBubble({
               <button
                 type="button"
                 onClick={handleDeleteMessage}
-                className="px-1.5 py-0.5 text-[9px] font-mono rounded-sm border border-red-500/30 text-red-400 hover:bg-red-500/10"
+                className="px-1.5 py-0.5 text-[9px] font-mono rounded-sm text-red-400 hover:bg-red-500/10 transition-colors"
               >
                 {labels.deleteMessage}
               </button>

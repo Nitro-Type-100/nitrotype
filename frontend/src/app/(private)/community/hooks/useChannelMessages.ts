@@ -214,6 +214,7 @@ export function useChannelMessages({
                         fallbackName.toLowerCase().replace(/\s+/g, "_") ||
                         message.authorId.slice(0, 10),
                     avatarInitials: knownUser?.initials || message.authorInitials,
+                    avatarUrl: (message.authorAvatarUrl ?? knownUser?.avatarUrl) ?? undefined,
                     role: "GROUP_MEMBER" as const,
                     status: knownUser?.status ?? "offline",
                 };
@@ -230,6 +231,7 @@ export function useChannelMessages({
                         name: session?.user?.name?.trim() || "You",
                         username: session?.user?.email?.split("@")[0]?.trim() || "you",
                         avatarInitials: getInitials(session?.user?.name?.trim() || "You"),
+                        avatarUrl: (session?.user && 'avatarUrl' in session.user ? (session.user.avatarUrl as string) : undefined) || (session?.user?.image as string),
                         role: "GROUP_MEMBER",
                         status: "online",
                     },

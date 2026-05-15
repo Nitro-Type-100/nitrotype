@@ -22,10 +22,12 @@ import {
   CheckCircle2,
   ChevronLeft,
 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
 function VerifyOtpPageContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const { t } = useTranslation();
   const emailParam = searchParams.get("email") ?? "";
   const intent =
     searchParams.get("intent") === "reset-password"
@@ -60,7 +62,7 @@ function VerifyOtpPageContent() {
   // Redirecionar para login se verificação bem-sucedida
   useEffect(() => {
     if (verifySuccess && !isResetFlow) {
-      setSuccessMessage("Email verificado com sucesso.");
+      setSuccessMessage(t("auth.verify_otp.email_verified"));
       const timer = setTimeout(() => {
         sessionStorage.removeItem("activationEmail");
         router.push("/login");
@@ -78,22 +80,22 @@ function VerifyOtpPageContent() {
 
   const code = otp.join("");
   const backHref = isResetFlow ? "/forgot-password" : "/login";
-  const pageTitle = isResetFlow ? "Redefinir Password" : "Verificar Código";
+  const pageTitle = isResetFlow ? t("auth.verify_otp.title_reset") : t("auth.verify_otp.title_verify");
   const pageDescription = isResetFlow
     ? email
-      ? `Insere o código de 6 dígitos enviado para ${email} e define uma nova password.`
-      : "Precisamos do email para concluir a redefinição da password."
+      ? t("auth.verify_otp.desc_reset_email").replace("{email}", email)
+      : t("auth.verify_otp.desc_reset_no_email")
     : email
-      ? `Insere o código de 6 dígitos enviado para ${email} para activar a conta.`
-      : "Precisamos do email para concluir a verificação da conta.";
-  const submitLabel = isResetFlow ? "ATUALIZAR PASSWORD" : "VALIDAR CÓDIGO";
+      ? t("auth.verify_otp.desc_verify_email").replace("{email}", email)
+      : t("auth.verify_otp.desc_verify_no_email");
+  const submitLabel = isResetFlow ? t("auth.verify_otp.submit_reset") : t("auth.verify_otp.submit_verify");
   const resendLabel = isResetFlow
-    ? "Reenviar código de reset"
-    : "Reenviar código de verificação";
-  const successTitle = isResetFlow ? "Password actualizada" : "Conta verificada";
+    ? t("auth.verify_otp.resend_reset")
+    : t("auth.verify_otp.resend_verify");
+  const successTitle = isResetFlow ? t("auth.verify_otp.success_title_reset") : t("auth.verify_otp.success_title_verify");
   const successDescription = isResetFlow
-    ? "Já podes iniciar sessão com a nova password."
-    : "O teu email foi verificado. Já podes iniciar sessão.";
+    ? t("auth.verify_otp.success_desc_reset")
+    : t("auth.verify_otp.success_desc_verify");
 
   useEffect(() => {
     if (timer > 0) {
@@ -182,11 +184,11 @@ function VerifyOtpPageContent() {
   const validateResetPassword = () => {
     const passwordResult = passwordSchema.safeParse(newPassword);
     if (!passwordResult.success) {
-      return passwordResult.error.issues[0]?.message || "Password inválida.";
+      return passwordResult.error.issues[0]?.message || t("auth.verify_otp.error_invalid_password");
     }
 
     if (confirmPassword !== newPassword) {
-      return "As passwords não coincidem.";
+      return t("auth.verify_otp.error_passwords_mismatch");
     }
 
     return null;
@@ -198,12 +200,12 @@ function VerifyOtpPageContent() {
     setInfo(null);
 
     if (!email) {
-      setError("Email em falta. Volta ao passo anterior e tenta novamente.");
+      setError(t("auth.verify_otp.error_missing_email"));
       return;
     }
 
     if (code.length !== 6) {
-      setError("Introduz o código completo de 6 dígitos.");
+      setError(t("auth.verify_otp.error_incomplete_code"));
       return;
     }
 
@@ -226,7 +228,7 @@ function VerifyOtpPageContent() {
         });
 
         setSuccessMessage(
-          response.data.message || "Password actualizada com sucesso.",
+          response.data.message || t("auth.verify_otp.success_password_updated"),
         );
       } else {
         await verify(email, code);
@@ -235,7 +237,7 @@ function VerifyOtpPageContent() {
       if (apiError instanceof ApiRequestError) {
         setError(apiError.message);
       } else {
-        setError("Não foi possível concluir esta operação. Tenta novamente.");
+        setError(t("auth.verify_otp.error_operation_failed"));
       }
     } finally {
       setIsSubmitting(false);
@@ -244,7 +246,7 @@ function VerifyOtpPageContent() {
 
   const handleResend = async () => {
     if (!email) {
-      setError("Email em falta. Volta ao passo anterior e tenta novamente.");
+      setError(t("auth.verify_otp.error_missing_email"));
       return;
     }
 
@@ -260,13 +262,13 @@ function VerifyOtpPageContent() {
       setTimer(60);
       setInfo(
         response.data.message ||
-          "Se o email existir, receberás um novo código em breve.",
+          t("auth.verify_otp.info_resend_success"),
       );
     } catch (apiError) {
       if (apiError instanceof ApiRequestError) {
         setError(apiError.message);
       } else {
-        setError("Não foi possível reenviar o código. Tenta novamente.");
+        setError(t("auth.verify_otp.error_resend_failed"));
       }
     } finally {
       setIsResending(false);
@@ -284,7 +286,7 @@ function VerifyOtpPageContent() {
             className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
           >
             <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-            VOLTAR AO LOGIN
+            {t("auth.verify_otp.back_to_login")}
           </Link>
         </div>
 
@@ -309,7 +311,7 @@ function VerifyOtpPageContent() {
               href="/login"
               className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3"
             >
-              IR PARA O LOGIN <ArrowRight className="h-4 w-4" />
+              {t("auth.verify_otp.go_to_login")} <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -327,7 +329,7 @@ function VerifyOtpPageContent() {
           className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
         >
           <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          VOLTAR
+          {t("auth.verify_otp.back")}
         </Link>
       </div>
 
@@ -379,7 +381,7 @@ function VerifyOtpPageContent() {
                 ))}
               </div>
               <p className="text-[10px] text-center font-mono text-muted-foreground">
-                Cola o código completo ou preenche os 6 dígitos manualmente.
+                {t("auth.verify_otp.paste_instruction")}
               </p>
             </div>
 
@@ -387,7 +389,7 @@ function VerifyOtpPageContent() {
               <div className="space-y-4">
                 <div className="space-y-2">
                   <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
-                    Nova Password
+                    {t("auth.verify_otp.new_password")}
                   </label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -414,7 +416,7 @@ function VerifyOtpPageContent() {
 
                 <div className="space-y-2">
                   <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
-                    Confirmar Password
+                    {t("auth.verify_otp.confirm_password")}
                   </label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -429,8 +431,7 @@ function VerifyOtpPageContent() {
                 </div>
 
                 <p className="text-[10px] font-mono text-muted-foreground">
-                  A password deve ter pelo menos 8 caracteres, 1 maiúscula, 1
-                  número e 1 caracter especial.
+                  {t("auth.verify_otp.password_requirements")}
                 </p>
               </div>
             )}
@@ -441,14 +442,14 @@ function VerifyOtpPageContent() {
                 disabled={isSubmitting || !email}
                 className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3 disabled:opacity-60"
               >
-                {isSubmitting ? "A VALIDAR..." : submitLabel}{" "}
+                {isSubmitting ? t("auth.verify_otp.validating") : submitLabel}{" "}
                 <ArrowRight className="h-4 w-4" />
               </button>
 
               <div className="text-center space-y-2">
                 {timer > 0 ? (
                   <p className="text-[10px] font-mono text-muted-foreground">
-                    Reenviar em <span className="text-primary">{timer}s</span>
+                    {t("auth.verify_otp.resend_in")} <span className="text-primary">{timer}s</span>
                   </p>
                 ) : (
                   <button
@@ -458,7 +459,7 @@ function VerifyOtpPageContent() {
                     className="text-[10px] font-mono text-primary hover:underline flex items-center gap-2 mx-auto disabled:opacity-60"
                   >
                     <RefreshCw className="h-3 w-3" />
-                    {isResending ? "A reenviar..." : resendLabel}
+                    {isResending ? t("auth.verify_otp.resending") : resendLabel}
                   </button>
                 )}
               </div>
@@ -471,6 +472,7 @@ function VerifyOtpPageContent() {
 }
 
 function VerifyOtpLoading() {
+  const { t } = useTranslation();
   return (
     <main className="relative min-h-screen overflow-hidden scanlines flex flex-col bg-background">
       <CursorGlow />
@@ -481,7 +483,7 @@ function VerifyOtpLoading() {
           className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
         >
           <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          VOLTAR AO LOGIN
+          {t("auth.verify_otp.back_to_login")}
         </Link>
       </div>
 
@@ -491,10 +493,10 @@ function VerifyOtpLoading() {
             <ShieldCheck className="h-6 w-6 text-primary" />
           </div>
           <h1 className="text-3xl font-bold tracking-tight ">
-            Verificar Codigo
+            {t("auth.verify_otp.loading_title")}
           </h1>
           <p className="text-xs text-muted-foreground font-mono">
-            Carregando verificacao...
+            {t("auth.verify_otp.loading_desc")}
           </p>
         </div>
       </div>

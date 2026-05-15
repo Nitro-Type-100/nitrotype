@@ -245,6 +245,11 @@ export function ChannelView({
     setActiveMentionIndex(0);
     setEmojiPickerOpen(false);
     inputRef.current?.focus();
+
+    // Auto-scroll to the bottom when the user sends a new message explicitly.
+    requestAnimationFrame(() => {
+      bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    });
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {

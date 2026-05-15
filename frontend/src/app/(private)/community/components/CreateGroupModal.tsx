@@ -31,6 +31,8 @@ export function CreateGroupModal({ open, onClose, onCreate }: Props) {
 
       setName("");
       setDescription("");
+    } catch {
+      // Error already handled and toasted by useGroupManagement
     } finally {
       setCreating(false);
     }

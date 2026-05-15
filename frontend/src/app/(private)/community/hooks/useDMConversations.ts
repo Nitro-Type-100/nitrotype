@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useRef, useEffect } from "react";
 import type { CommunityUser, DirectMessage, CommunityMember, OnlineStatus } from "../types";
 import type { SidebarNotice } from "../types/controller.types";
 import type { Message as ApiMessage, DMConversation as ApiDMConversation } from "@/features/community/types/community.type";
@@ -63,11 +63,17 @@ export function useDMConversations({
         }));
     }, [apiDMs, extraDMs, presenceByUserId]);
 
+    const usersByIdRef = useRef(usersById);
+
+    useEffect(() => {
+        usersByIdRef.current = usersById;
+    }, [usersById]);
+
     const loadDMConversations = useCallback(async () => {
         try {
             const conversations = await fetchDMConversations();
             const mappedConversations = conversations.map((conversation) =>
-                mapConversationToDM(conversation, resolvedCurrentUserId, usersById, locale),
+                mapConversationToDM(conversation, resolvedCurrentUserId, usersByIdRef.current, locale),
             );
             setApiDMs(mappedConversations);
 
@@ -94,7 +100,7 @@ export function useDMConversations({
             console.error("Failed to load DM conversations:", error);
             return [];
         }
-    }, [locale, resolvedCurrentUserId, usersById, setCommunityUsers]);
+    }, [locale, resolvedCurrentUserId, setCommunityUsers]);
 
     const upsertDMPreview = useCallback(
         ({
@@ -176,6 +182,7 @@ export function useDMConversations({
                     name: currentUserName,
                     username: currentUserUsername,
                     avatarInitials: getInitials(currentUserName),
+                    avatarUrl: undefined,
                     role: "GROUP_MEMBER",
                     status: currentUserStatus,
                 },
@@ -185,6 +192,7 @@ export function useDMConversations({
                     username:
                         selectedDM.username || knownCounterpart?.username || selectedDM.userId,
                     avatarInitials: selectedDM.initials || knownCounterpart?.initials || getInitials(selectedDM.name || knownCounterpart?.name || "User"),
+                    avatarUrl: selectedDM.avatarUrl ?? knownCounterpart?.avatarUrl ?? undefined,
                     role: "GROUP_MEMBER",
                     status: counterpartStatus,
                 },
@@ -211,9 +219,10 @@ export function useDMConversations({
         }
 
         let createFailed = false;
+        let createdConversations: ApiDMConversation[] = [];
 
         try {
-            await Promise.all(
+            createdConversations = await Promise.all(
                 targetUsers.map((user) => fetchCreateOrOpenDM(user.id)),
             );
         } catch {
@@ -222,9 +231,16 @@ export function useDMConversations({
 
         const refreshedConversations = await loadDMConversations();
 
-        const existingConversation = refreshedConversations.find((dm) =>
+        let existingConversation = refreshedConversations.find((dm) =>
             targetUsers.some((user) => user.id === dm.userId),
         );
+
+        if (!existingConversation && createdConversations.length > 0) {
+            const apiConv = createdConversations[0];
+            const mapped = mapConversationToDM(apiConv, selfId, usersById, locale as "pt" | "en" | "fr");
+            setExtraDMs((prev) => upsertDMCollection(prev, mapped));
+            existingConversation = mapped;
+        }
 
         if (existingConversation) {
             setSelectedId(existingConversation.id);

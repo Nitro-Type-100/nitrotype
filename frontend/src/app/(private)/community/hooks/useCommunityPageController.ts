@@ -1,25 +1,53 @@
 "use client";
 
-import React, { useMemo, useState, useEffect, useCallback } from "react";
-import type { DirectMessage, CommunityMember } from "../types";
-import type { SidebarNotice, UiMessage } from "../types/controller.types";
-import type { Message as ApiMessage } from "@/features/community/types/community.type";
+import React, {
+    useMemo,
+    useState,
+    useEffect,
+    useCallback,
+} from "react";
+
+import type {
+    DirectMessage,
+    CommunityMember,
+} from "../types";
+
+import type {
+    SidebarNotice,
+    UiMessage,
+} from "../types/controller.types";
+
+import type {
+    Message as ApiMessage,
+} from "@/features/community/types/community.type";
+
 import { fetchPresence } from "@/features/community/services/community.service";
+
 import { useTranslation } from "@/lib/i18n";
-import { useSession, signOut } from "next-auth/react";
+
+import {
+    useSession,
+    signOut,
+} from "next-auth/react";
+
 import { fetchUserMe } from "@/lib/api/endpoints/user/user.service";
+
 import { ApiRequestError } from "@/lib/api/errors";
+
 import {
     communityPageLabelsByLocale,
     communityPageNoticesByLocale,
 } from "../locates/community-page.labels";
+
 import { isUuid } from "../mappers/index.mappers";
+
 import { resolvePresenceStatus } from "../utils/presence.utils";
 
 import { usePresenceHeartbeat } from "./usePresenceHeartbeat";
 import { useCommunityUsers } from "./useCommunityUsers";
 import { useInvites } from "./useInvites";
 import { useDMConversations } from "./useDMConversations";
+
 import { useSocketEvents } from "../socket/index";
 
 import { useGroupManagement } from "./useGroupManagement";
@@ -29,104 +57,174 @@ import { useDMMessages } from "./useDMMessages";
 
 export function useCommunityPageController() {
     const { locale } = useTranslation();
+
     const { data: session } = useSession();
+
     const currentUserId = session?.user?.id;
-    const [fallbackCurrentUserId, setFallbackCurrentUserId] = useState<
-        string | undefined
-    >();
-    const resolvedCurrentUserId = currentUserId ?? fallbackCurrentUserId;
 
-    const labels = communityPageLabelsByLocale[locale];
-    const notices = communityPageNoticesByLocale[locale];
+    const [
+        fallbackCurrentUserId,
+        setFallbackCurrentUserId,
+    ] = useState<string | undefined>();
 
-    const [sidebarNotice, setSidebarNotice] = useState<SidebarNotice | null>(null);
+    const resolvedCurrentUserId =
+        currentUserId ?? fallbackCurrentUserId;
 
-    // Explicitly defining the shared state here, for cyclic dependency breaking
-    const [channelMessagesById, setChannelMessagesById] = useState<Record<string, UiMessage[]>>({});
-    const [channelMembersById, setChannelMembersById] = useState<Record<string, CommunityMember[]>>({});
-    const [dmMessagesById, setDmMessagesById] = useState<Record<string, UiMessage[]>>({});
+    const labels =
+        communityPageLabelsByLocale[locale];
 
-    const [selectedId, setSelectedId] = useState<string>(() => {
-        if (typeof window !== "undefined") {
-            try {
-                return localStorage.getItem("community_selected_id") || "";
-            } catch {
-                return "";
-            }
-        }
-        return "";
-    });
+    const notices =
+        communityPageNoticesByLocale[locale];
 
-    const [removedMemberIdsByChannel, setRemovedMemberIdsByChannel] = useState<Record<string, string[]>>(() => {
-        if (typeof window !== "undefined") {
-            try {
-                const saved = localStorage.getItem("community_removed_members");
-                return saved ? JSON.parse(saved) : {};
-            } catch {
-                return {};
-            }
-        }
-        return {};
-    });
+    const [sidebarNotice, setSidebarNotice] =
+        useState<SidebarNotice | null>(null);
 
-    const registerRemovedMember = useCallback((channelId: string, memberId: string) => {
-        setRemovedMemberIdsByChannel((prev) => {
-            const current = prev[channelId] ?? [];
-            if (current.includes(memberId)) return prev;
-            const next = {
-                ...prev,
-                [channelId]: [...current, memberId],
-            };
+    const [
+        channelMessagesById,
+        setChannelMessagesById,
+    ] = useState<Record<string, UiMessage[]>>({});
+
+    const [
+        channelMembersById,
+        setChannelMembersById,
+    ] = useState<Record<string, CommunityMember[]>>({});
+
+    const [
+        dmMessagesById,
+        setDmMessagesById,
+    ] = useState<Record<string, UiMessage[]>>({});
+
+    const [selectedId, setSelectedId] =
+        useState<string>(() => {
             if (typeof window !== "undefined") {
                 try {
-                    localStorage.setItem("community_removed_members", JSON.stringify(next));
-                } catch { }
+                    return (
+                        localStorage.getItem(
+                            "community_selected_id",
+                        ) || ""
+                    );
+                } catch {
+                    return "";
+                }
             }
-            return next;
-        });
-    }, []);
 
-    const [memberPanelOpen, setMemberPanelOpen] = useState(true);
-    const [createGroupOpen, setCreateGroupOpen] = useState(false);
-    const [editGroupOpen, setEditGroupOpen] = useState(false);
-    const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+            return "";
+        });
+
+    const [
+        removedMemberIdsByChannel,
+        setRemovedMemberIdsByChannel,
+    ] = useState<Record<string, string[]>>({});
+
+    const registerRemovedMember = useCallback(
+        (
+            channelId: string,
+            memberId: string,
+        ) => {
+            setRemovedMemberIdsByChannel((prev) => {
+                const current =
+                    prev[channelId] ?? [];
+
+                if (current.includes(memberId)) {
+                    return prev;
+                }
+
+                return {
+                    ...prev,
+                    [channelId]: [
+                        ...current,
+                        memberId,
+                    ],
+                };
+            });
+        },
+        [],
+    );
+
+    const [memberPanelOpen, setMemberPanelOpen] =
+        useState(() => {
+            if (typeof window !== "undefined") {
+                return window.innerWidth >= 1024;
+            }
+
+            return true;
+        });
+
+    const [
+        createGroupOpen,
+        setCreateGroupOpen,
+    ] = useState(false);
+
+    const [
+        editGroupOpen,
+        setEditGroupOpen,
+    ] = useState(false);
+
+    const [
+        mobileSidebarOpen,
+        setMobileSidebarOpen,
+    ] = useState(false);
 
     // Fetch fallback user ID
     useEffect(() => {
         if (currentUserId) return;
+
         let cancelled = false;
 
         void fetchUserMe()
             .then((me) => {
-                if (!cancelled) setFallbackCurrentUserId((prev) => prev ?? me.id);
+                if (!cancelled) {
+                    setFallbackCurrentUserId(
+                        (prev) => prev ?? me.id,
+                    );
+                }
             })
             .catch((error) => {
                 if (
                     error instanceof ApiRequestError &&
-                    (error.status === 401 || error.status === 403 || error.status === 404 || error.status === 500)
+                    (
+                        error.status === 401 ||
+                        error.status === 403 ||
+                        error.status === 404 ||
+                        error.status === 500
+                    )
                 ) {
-                    signOut({ callbackUrl: "/login" });
+                    signOut({
+                        callbackUrl: "/login",
+                    });
                 }
+
                 return undefined;
             });
 
-        return () => { cancelled = true; };
+        return () => {
+            cancelled = true;
+        };
     }, [currentUserId]);
 
     // Persist selected ID
     useEffect(() => {
-        if (selectedId) {
-            try {
-                localStorage.setItem("community_selected_id", selectedId);
-            } catch { }
-        }
+        if (!selectedId) return;
+
+        try {
+            localStorage.setItem(
+                "community_selected_id",
+                selectedId,
+            );
+        } catch { }
     }, [selectedId]);
 
     // Sidebar notice auto-dismiss
     useEffect(() => {
         if (!sidebarNotice) return;
-        const timeoutId = window.setTimeout(() => setSidebarNotice(null), 5000);
-        return () => window.clearTimeout(timeoutId);
+
+        const timeoutId =
+            window.setTimeout(() => {
+                setSidebarNotice(null);
+            }, 5000);
+
+        return () =>
+            window.clearTimeout(timeoutId);
     }, [sidebarNotice]);
 
     // Presence heartbeat
@@ -149,15 +247,21 @@ export function useCommunityPageController() {
         setSidebarNotice,
     });
 
-    const resolveCurrentUserFn = useCallback(async () => {
-        if (resolvedCurrentUserId) return resolvedCurrentUserId;
-        try {
-            const me = await fetchUserMe();
-            return me.id;
-        } catch {
-            return undefined;
-        }
-    }, [resolvedCurrentUserId]);
+    const resolveCurrentUserFn =
+        useCallback(async () => {
+            if (resolvedCurrentUserId) {
+                return resolvedCurrentUserId;
+            }
+
+            try {
+                const me =
+                    await fetchUserMe();
+
+                return me.id;
+            } catch {
+                return undefined;
+            }
+        }, [resolvedCurrentUserId]);
 
     // Group Management
     const {
@@ -197,20 +301,6 @@ export function useCommunityPageController() {
         setSelectedId,
     });
 
-    // Initial load: invites + community users
-    useEffect(() => {
-        void loadInvites();
-        void loadCommunityUsers();
-    }, [loadInvites, loadCommunityUsers]);
-
-    // Poll invites every 15s for real-time invite visibility
-    useEffect(() => {
-        const intervalId = window.setInterval(() => {
-            void loadInvites();
-        }, 15_000);
-        return () => window.clearInterval(intervalId);
-    }, [loadInvites]);
-
     // DM Conversations
     const {
         setApiDMs,
@@ -218,7 +308,8 @@ export function useCommunityPageController() {
         dms,
         loadDMConversations,
         upsertDMPreview,
-        selectedDMMembers: getSelectedDMMembers,
+        selectedDMMembers:
+        getSelectedDMMembers,
         handleAddDirectFriends,
     } = useDMConversations({
         resolvedCurrentUserId,
@@ -231,59 +322,204 @@ export function useCommunityPageController() {
         setSidebarNotice,
         setSelectedId,
         setMobileSidebarOpen,
-        resolveCurrentUserId: resolveCurrentUserFn,
+        resolveCurrentUserId:
+            resolveCurrentUserFn,
     });
 
     const selectedDM = useMemo(
-        () => dms.find((dm) => dm.id === selectedId),
-        [dms, selectedId]
+        () =>
+            dms.find(
+                (dm) => dm.id === selectedId,
+            ),
+        [dms, selectedId],
     );
 
     const selectedDMMembers = useMemo(
-        () => getSelectedDMMembers(selectedDM),
-        [getSelectedDMMembers, selectedDM],
+        () =>
+            getSelectedDMMembers(
+                selectedDM,
+            ),
+        [
+            getSelectedDMMembers,
+            selectedDM,
+        ],
     );
+
+    // Handle responsive member panel visibility
+    useEffect(() => {
+        if (typeof window === "undefined") {
+            return;
+        }
+
+        const handleResize = () => {
+            const isLargeScreen =
+                window.innerWidth >= 1024;
+
+            setMemberPanelOpen((prev) => {
+                if (
+                    !isLargeScreen &&
+                    prev &&
+                    (
+                        selectedChannel ||
+                        selectedDM
+                    )
+                ) {
+                    return false;
+                }
+
+                return prev;
+            });
+        };
+
+        const mediaQuery =
+            window.matchMedia(
+                "(min-width: 1024px)",
+            );
+
+        mediaQuery.addEventListener(
+            "change",
+            handleResize,
+        );
+
+        return () =>
+            mediaQuery.removeEventListener(
+                "change",
+                handleResize,
+            );
+    }, [selectedChannel, selectedDM]);
+
+    // Initial load
+    useEffect(() => {
+        void loadInvites();
+        void loadCommunityUsers();
+        void loadDMConversations();
+    }, [
+        loadInvites,
+        loadCommunityUsers,
+        loadDMConversations,
+    ]);
+
+    // Poll invites every 10s
+    useEffect(() => {
+        const intervalId =
+            window.setInterval(() => {
+                void loadInvites();
+            }, 10000);
+
+        return () =>
+            window.clearInterval(intervalId);
+    }, [loadInvites]);
 
     // Hydrate live message
     const hydrateLiveMessage = useCallback(
-        (message: ApiMessage): ApiMessage => {
-            const knownAuthor = usersById.get(message.authorId);
-            const isCurrentUser = message.authorId === resolvedCurrentUserId;
+        (
+            message: ApiMessage,
+        ): ApiMessage => {
+            const knownAuthor =
+                usersById.get(
+                    message.authorId,
+                );
+
+            const isCurrentUser =
+                message.authorId ===
+                resolvedCurrentUserId;
+
             const fallbackUsername =
                 message.author?.username ||
-                (isCurrentUser ? session?.user?.email?.split("@")[0]?.trim() : undefined) ||
+                (
+                    isCurrentUser
+                        ? session?.user?.email
+                            ?.split("@")[0]
+                            ?.trim()
+                        : undefined
+                ) ||
                 knownAuthor?.username ||
-                (message.authorId ? `user_${message.authorId.slice(0, 8)}` : "user");
+                (
+                    message.authorId
+                        ? `user_${message.authorId.slice(0, 8)}`
+                        : "user"
+                );
 
             const fallbackName =
                 message.author?.name?.trim() ||
-                (isCurrentUser ? session?.user?.name?.trim() : undefined) ||
+                (
+                    isCurrentUser
+                        ? session?.user?.name?.trim()
+                        : undefined
+                ) ||
                 knownAuthor?.name ||
-                (message.authorId ? `User ${message.authorId.slice(0, 6)}` : "User");
+                (
+                    message.authorId
+                        ? `User ${message.authorId.slice(0, 6)}`
+                        : "User"
+                );
 
             const fallbackEmail =
                 message.author?.email?.trim() ||
-                (isCurrentUser ? session?.user?.email?.trim() : undefined) ||
+                (
+                    isCurrentUser
+                        ? session?.user?.email?.trim()
+                        : undefined
+                ) ||
                 `${fallbackUsername}@local`;
 
-            if (message.author && message.author.name?.trim() && message.author.username) {
-                return message;
-            }
+            const fallbackAvatarUrl =
+                (message.author as any)?.avatarUrl ||
+                (message.author as any)?.profile?.avatarUrl ||
+                (
+                    isCurrentUser &&
+                        session?.user &&
+                        "avatarUrl" in
+                        session.user
+                        ? (
+                            session.user
+                                .avatarUrl as string
+                        )
+                        : undefined
+                ) ||
+                (
+                    isCurrentUser
+                        ? session?.user?.image
+                        : undefined
+                ) ||
+                knownAuthor?.avatarUrl ||
+                undefined;
 
             return {
                 ...message,
                 author: {
                     id: message.authorId,
                     name: fallbackName,
-                    username: fallbackUsername,
+                    username:
+                        fallbackUsername,
                     email: fallbackEmail,
+                    avatarUrl:
+                        fallbackAvatarUrl,
                 },
             };
         },
-        [resolvedCurrentUserId, session?.user?.email, session?.user?.name, usersById],
+        [
+            resolvedCurrentUserId,
+            session?.user,
+            usersById,
+        ],
     );
 
     // Socket Setup
+    const getDMCounterpartId =
+        useCallback(
+            (conversationId: string) => {
+                const match = dms.find(
+                    (d: any) =>
+                        d.id ===
+                        conversationId,
+                );
+
+                return match?.userId;
+            },
+            [dms],
+        );
+
     const {
         communitySocketConnected,
         emitCommunityEvent,
@@ -301,6 +537,7 @@ export function useCommunityPageController() {
         setPlatformChannels,
         setPrivateGroups,
         setSelectedId,
+        getDMCounterpartId,
     });
 
     // Channel Messages
@@ -364,108 +601,146 @@ export function useCommunityPageController() {
         selectedChannel,
         channelMembersById,
         setChannelMembersById,
-        resolveCurrentUserId: resolveCurrentUserFn,
+        resolveCurrentUserId:
+            resolveCurrentUserFn,
         notices,
         setSidebarNotice,
         registerRemovedMember,
         bumpChannelMemberCount,
     });
 
-    // Auto-select channel/DM when selection becomes invalid
+    // Auto-select channel/DM
     useEffect(() => {
         if (channelsLoading) return;
 
         const selectedStillExists =
-            allChannels.some((channel) => channel.id === selectedId) ||
-            dms.some((dm) => dm.id === selectedId);
+            allChannels.some(
+                (channel) =>
+                    channel.id === selectedId,
+            ) ||
+            dms.some(
+                (dm) => dm.id === selectedId,
+            );
 
-        if (selectedStillExists) return;
+        if (selectedStillExists) {
+            return;
+        }
 
-        const isDmId = selectedId && !selectedId.startsWith("ch-");
-        if (isDmId && dms.length === 0) return;
+        const isDmId =
+            selectedId &&
+            !selectedId.startsWith("ch-");
+
+        if (isDmId && dms.length === 0) {
+            return;
+        }
 
         queueMicrotask(() => {
-            setSelectedId((currentSelectedId) => {
-                const currentStillExists =
-                    allChannels.some((channel) => channel.id === currentSelectedId) ||
-                    dms.some((dm) => dm.id === currentSelectedId);
+            setSelectedId(
+                (currentSelectedId) => {
+                    const currentStillExists =
+                        allChannels.some(
+                            (channel) =>
+                                channel.id ===
+                                currentSelectedId,
+                        ) ||
+                        dms.some(
+                            (dm) =>
+                                dm.id ===
+                                currentSelectedId,
+                        );
 
-                if (currentStillExists) return currentSelectedId;
-                if (allChannels.length > 0) return allChannels[0].id;
-                if (dms.length > 0) return dms[0].id;
-                return currentSelectedId;
-            });
+                    if (
+                        currentStillExists
+                    ) {
+                        return currentSelectedId;
+                    }
+
+                    if (
+                        allChannels.length > 0
+                    ) {
+                        return allChannels[0]
+                            .id;
+                    }
+
+                    if (dms.length > 0) {
+                        return dms[0].id;
+                    }
+
+                    return currentSelectedId;
+                },
+            );
         });
-    }, [allChannels, dms, channelsLoading, selectedId]);
+    }, [
+        allChannels,
+        dms,
+        channelsLoading,
+        selectedId,
+    ]);
 
     // Refresh presence for selected DM user
     useEffect(() => {
-        const userId = selectedDM?.userId;
-        if (!userId || !isUuid(userId)) return;
+        const userId =
+            selectedDM?.userId;
+
+        if (
+            !userId ||
+            !isUuid(userId)
+        ) {
+            return;
+        }
+
         let cancelled = false;
 
-        async function refreshPresence(targetUserId: string) {
+        async function refreshPresence(
+            targetUserId: string,
+        ) {
             try {
-                const presence = await fetchPresence(targetUserId);
-                if (cancelled || !presence) return;
-
-                setPresenceByUserId((prev) => {
-                    const nextStatus = resolvePresenceStatus(
-                        presence.status,
-                        presence.lastSeenAt,
+                const presence =
+                    await fetchPresence(
+                        targetUserId,
                     );
-                    if (prev[targetUserId] === nextStatus) return prev;
-                    return { ...prev, [targetUserId]: nextStatus };
-                });
+
+                if (
+                    cancelled ||
+                    !presence
+                ) {
+                    return;
+                }
+
+                setPresenceByUserId(
+                    (prev) => {
+                        const nextStatus =
+                            resolvePresenceStatus(
+                                presence.status,
+                                presence.lastSeenAt,
+                            );
+
+                        if (
+                            prev[targetUserId] ===
+                            nextStatus
+                        ) {
+                            return prev;
+                        }
+
+                        return {
+                            ...prev,
+                            [targetUserId]:
+                                nextStatus,
+                        };
+                    },
+                );
             } catch { }
         }
 
         void refreshPresence(userId);
-        return () => { cancelled = true; };
-    }, [selectedDM?.userId, setPresenceByUserId]);
 
-    // Load missing presence for channel members
-    useEffect(() => {
-        const missingPresenceUserIds = Array.from(
-            new Set(
-                selectedChannelMembers
-                    .map((member) => member.id)
-                    .filter(
-                        (userId) =>
-                            isUuid(userId) &&
-                            userId !== resolvedCurrentUserId &&
-                            !(userId in presenceByUserId),
-                    ),
-            ),
-        );
-
-        if (missingPresenceUserIds.length === 0) return;
-        let cancelled = false;
-
-        async function loadMissingPresence() {
-            const results = await Promise.allSettled(
-                missingPresenceUserIds.map((userId) => fetchPresence(userId)),
-            );
-            if (cancelled) return;
-
-            setPresenceByUserId((prev) => {
-                let changed = false;
-                const next = { ...prev };
-                missingPresenceUserIds.forEach((userId, index) => {
-                    const result = results[index];
-                    if (result.status !== "fulfilled") return;
-                    const mappedStatus = resolvePresenceStatus(result.value.status, result.value.lastSeenAt);
-                    if (next[userId] === mappedStatus) return;
-                    next[userId] = mappedStatus;
-                    changed = true;
-                });
-                return changed ? next : prev;
-            });
-        }
-
-        void loadMissingPresence();
-        return () => { cancelled = true; };
-    }, [presenceByUserId, resolvedCurrentUserId, selectedChannelMembers, setPresenceByUserId]);
+        return () => {
+            cancelled = true;
+        };
+    }, [
+        selectedDM?.userId,
+        setPresenceByUserId,
+    ]);
 
     function handleSelect(id: string) {
         setSelectedId(id);
@@ -474,7 +749,8 @@ export function useCommunityPageController() {
 
     return {
         labels,
-        currentUserId: resolvedCurrentUserId,
+        currentUserId:
+            resolvedCurrentUserId,
         channelsLoading,
         channelsError,
         platformChannels,

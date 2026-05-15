@@ -6,7 +6,9 @@ export function upsertUiMessage(messages: UiMessage[], nextMessage: UiMessage): 
     );
 
     if (existingIndex === -1) {
-        return [...messages, nextMessage];
+        // Filter out any optimistic message that has the exact same content
+        const filtered = messages.filter((m) => !(m.id.startsWith("temp-") && m.content === nextMessage.content));
+        return [...filtered, nextMessage];
     }
 
     return messages.map((message, index) =>

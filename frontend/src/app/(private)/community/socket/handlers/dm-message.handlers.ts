@@ -63,7 +63,7 @@ export function createDMMessageHandlers(
         ),
       );
 
-      const counterpartId =
+      let counterpartId =
         resolveDMCounterpartId(
           normalized.conversation,
           resolvedCurrentUserId,
@@ -71,16 +71,20 @@ export function createDMMessageHandlers(
           payload.participantId,
         );
 
+      if (!counterpartId && conversationId) {
+        counterpartId = context.getDMCounterpartId(conversationId);
+      }
+
       if (
         message.author &&
         message.authorId !==
-          resolvedCurrentUserId
+        resolvedCurrentUserId
       ) {
         upsertCommunityUser(
           buildSocketCommunityUser(
             message.author,
             presenceByUserId[
-              message.author.id
+            message.author.id
             ] ?? "offline",
           ),
         );

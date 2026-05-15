@@ -134,8 +134,11 @@ export function useGroupManagement({
             await loadChannels();
             setSelectedId(created.id);
             setCreateGroupOpen(false);
-        } catch (error) {
-            console.error("Failed to create group:", error);
+        } catch (error: any) {
+            const msg = error?.message || "Falha ao criar grupo";
+            // console.error("Failed to create group:", msg);
+            toast.error(msg);
+            // throw error;
         }
     }
 

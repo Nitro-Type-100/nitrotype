@@ -53,8 +53,7 @@ export default function RegisterPage() {
     try {
       const response = await registerMutation.mutateAsync(data);
       setApiMessage(
-        response?.data?.message ||
-          "Conta criada. Verifica o teu email para activar a conta.",
+        response?.data?.message || t("auth.register2.account_created")
       );
       router.push(
         `/verify-otp?intent=verify-email&email=${encodeURIComponent(data.email)}`,
@@ -65,7 +64,7 @@ export default function RegisterPage() {
         setApiError(error.getMessage());
         return;
       }
-      setApiError("Falha na conexao. Tenta novamente.");
+      setApiError(t("auth.register2.connection_failed"));
     }
   };
 
@@ -150,7 +149,7 @@ export default function RegisterPage() {
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <input
                       type="email"
-                      placeholder="coder@nhc.io"
+                      placeholder="coder@nt.io"
                       {...register("email")}
                       className="w-full bg-card/40 border border-border rounded-xl py-3 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
                     />
@@ -197,7 +196,7 @@ export default function RegisterPage() {
                   className="cursor-pointer w-full rounded-xl bg-primary py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all shadow-lg shadow-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSubmitting || registerMutation.isPending
-                    ? "A processar..."
+                    ? t("auth.register2.processing")
                     : t("auth.register2.registerAndVlidate")}
                 </button>
                 {apiError && (

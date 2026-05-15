@@ -131,11 +131,11 @@ export const mockPlatformChannels: CommunityChannel[] = [
     id: "ch-general",
     name: "general",
     slug: "general",
-    description: "Discussões gerais da plataforma 42 NHC",
+    description: "Discussões gerais da plataforma NT",
     isPlatformManaged: true,
      isPrivate: false,
     unreadCount: 12,
-    lastMessage: "Bem-vindos ao 42 NHC! 🚀",
+    lastMessage: "Bem-vindos ao NT! 🚀",
   },
   {
     id: "ch-announcements",
@@ -244,8 +244,8 @@ export const mockDMs: DirectMessage[] = [
 export const mockChannelMembers: CommunityMember[] = [
   {
     id: "u-admin",
-    name: "Admin NHC",
-    username: "admin_nhc",
+    name: "Admin NT",
+    username: "admin_nt",
     avatarInitials: "AN",
     role: "MASTER_ADMIN",
     status: "online",
@@ -308,11 +308,11 @@ export const mockMessages: Record<string, CommunityMessage[]> = {
     {
       id: "msg-1",
       authorId: "u-admin",
-      authorName: "Admin NHC",
+      authorName: "Admin NT",
       authorInitials: "AN",
       authorRole: "MASTER_ADMIN",
       content:
-        "Bem-vindos ao canal #general do 42 NHC! 🚀 Este é o espaço para discussão geral. Respeitem as regras da comunidade.",
+        "Bem-vindos ao canal #general do NT! 🚀 Este é o espaço para discussão geral. Respeitem as regras da comunidade.",
       createdAt: "2026-03-19T08:00:00Z",
     },
     {
@@ -386,7 +386,7 @@ export const mockMessages: Record<string, CommunityMessage[]> = {
     {
       id: "ann-1",
       authorId: "u-admin",
-      authorName: "Admin NHC",
+      authorName: "Admin NT",
       authorInitials: "AN",
       authorRole: "MASTER_ADMIN",
       content:
@@ -400,7 +400,7 @@ export const mockMessages: Record<string, CommunityMessage[]> = {
     {
       id: "ann-2",
       authorId: "u-admin",
-      authorName: "Admin NHC",
+      authorName: "Admin NT",
       authorInitials: "AN",
       authorRole: "MASTER_ADMIN",
       content:
@@ -416,8 +416,8 @@ const channelTranslations: Partial<
   pt: {
     "ch-general": {
       name: "geral",
-      description: "Discussoes gerais da plataforma 42 NHC",
-      lastMessage: "Bem-vindos ao 42 NHC! 🚀",
+      description: "Discussoes gerais da plataforma NT",
+      lastMessage: "Bem-vindos ao NT! 🚀",
     },
     "ch-announcements": {
       name: "anuncios",
@@ -452,8 +452,8 @@ const channelTranslations: Partial<
   en: {
     "ch-general": {
       name: "general",
-      description: "General discussions about the 42 NHC platform",
-      lastMessage: "Welcome to 42 NHC! 🚀",
+      description: "General discussions about the NT platform",
+      lastMessage: "Welcome to NT! 🚀",
     },
     "ch-announcements": {
       name: "announcements",
@@ -488,8 +488,8 @@ const channelTranslations: Partial<
   fr: {
     "ch-general": {
       name: "general",
-      description: "Discussions generales sur la plateforme 42 NHC",
-      lastMessage: "Bienvenue sur 42 NHC ! 🚀",
+      description: "Discussions generales sur la plateforme NT",
+      lastMessage: "Bienvenue sur NT ! 🚀",
     },
     "ch-announcements": {
       name: "annonces",
@@ -539,7 +539,7 @@ const dmTranslations: Partial<Record<Locale, Record<string, Partial<DirectMessag
 const messageTranslations: Partial<Record<Locale, Record<string, string>>> = {
   en: {
     "msg-1":
-      "Welcome to the #general channel on 42 NHC! 🚀 This is the space for general discussion. Please respect the community rules.",
+      "Welcome to the #general channel on NT! 🚀 This is the space for general discussion. Please respect the community rules.",
     "msg-2": "Hi everyone! Is anyone here doing the Typing module?",
     "msg-3":
       "Yes! I've already reached level 27 in typing. The secret is to practice with real code, not normal text.",
@@ -558,7 +558,7 @@ const messageTranslations: Partial<Record<Locale, Record<string, string>>> = {
   },
   fr: {
     "msg-1":
-      "Bienvenue sur le canal #general de 42 NHC ! 🚀 Cet espace est dedie aux discussions generales. Merci de respecter les regles de la communaute.",
+      "Bienvenue sur le canal #general de NT ! 🚀 Cet espace est dedie aux discussions generales. Merci de respecter les regles de la communaute.",
     "msg-2":
       "Salut tout le monde ! Quelqu'un ici suit le module de Typing ?",
     "msg-3":
