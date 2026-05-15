@@ -52,11 +52,7 @@ export function SearchFriend({ users }: SearchFriendProps) {
 	};
 
 	return (
-		<div className="rounded-lg border border-border/50 bg-card/40 p-6 mb-8">
-			<h2 className="font-mono text-lg font-bold tracking-widest mb-4">
-				Encontrar Novo Amigo
-			</h2>
-
+		<div className=" bg-card/40 ">
 			{/* Search Input */}
 			<div className="relative">
 				<Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -71,7 +67,7 @@ export function SearchFriend({ users }: SearchFriendProps) {
 
 			{/* Search Results Dropdown */}
 			{searchQuery && filteredUsers.length > 0 && !selectedUser && (
-				<div className="absolute mt-2 w-full max-w-2xl rounded-lg border border-border/50 bg-card/95 backdrop-blur-md shadow-xl overflow-hidden z-50">
+				<div className="absolute mt-2 w-auto max-w-2xl rounded-lg border border-border/50 bg-card/95 backdrop-blur-md shadow-xl overflow-hidden z-50">
 					<div className="max-h-60 overflow-y-auto custom-scrollbar">
 						{filteredUsers.map((user) => (
 							<button
