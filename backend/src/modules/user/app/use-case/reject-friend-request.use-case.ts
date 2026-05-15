@@ -1,4 +1,9 @@
-import { ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
 import { FriendshipRepository } from "@modules/user/domain/repository/friendship.repo";
 import { UserRepository } from "@modules/user/domain/repository/user.repo";
 import { EventBusPort } from "@shared/adapters/event-bus/event-bus.port";
@@ -20,6 +25,10 @@ export class RejectFriendRequestUseCase {
 
     if (friendship.receiverId !== currentUserId) {
       throw new ForbiddenException("Só o destinatário pode rejeitar o pedido");
+    }
+
+    if (friendship.isRejected()) {
+      throw new BadRequestException("Pedido de amizade já rejeitado");
     }
 
     friendship.reject();

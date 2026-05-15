@@ -23,7 +23,9 @@ export class FriendshipEntity extends BaseEntity {
   // ─── Factory ────────────────────────────────────────────────
   static create(senderId: string, receiverId: string): FriendshipEntity {
     if (senderId === receiverId) {
-      throw new BadRequestException("Não podes enviar pedido de amizade a ti próprio");
+      throw new BadRequestException(
+        "Não podes enviar pedido de amizade a ti próprio",
+      );
     }
     return new FriendshipEntity({
       id: randomUUID(),
@@ -57,6 +59,10 @@ export class FriendshipEntity extends BaseEntity {
 
   isAccepted(): boolean {
     return this.props.status === FriendshipStatus.ACCEPTED;
+  }
+
+  isRejected(): boolean {
+    return this.props.status === FriendshipStatus.REJECTED;
   }
 
   accept(): void {
