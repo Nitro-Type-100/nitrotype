@@ -24,7 +24,7 @@ export function CountdownTimer({
   } | null>(null);
 
   useEffect(() => {
-    console.log("targetDate", targetDate);
+    // console.log("targetDate", targetDate);
     const target = new Date(targetDate).getTime();
 
     const interval = setInterval(() => {

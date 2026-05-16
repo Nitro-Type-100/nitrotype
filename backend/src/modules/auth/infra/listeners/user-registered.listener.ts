@@ -28,33 +28,36 @@ export class UserRegisteredListener {
   async handle(event: UserRegisteredEvent): Promise<void> {
     this.logger.log(`[Event] USER_REGISTERED — ${event.email}`);
 
-    const expiresSeconds = this.config.get<number>("otp.expiresSeconds") ?? 300;
-
-    await this.verificationRepo.deleteByIdentifier(event.email);
-    const verification = VerificationEntity.generate(
-      event.email,
-      expiresSeconds,
-      VerificationType.EMAIL_VERIFICATION,
-    );
-    await this.verificationRepo.save(verification);
-
     await this.community.addMemberInPulbicChannel(event.userId);
 
-    await this.authQueue.add(
-      "send-otp",
-      {
-        email: event.email,
-        name: event.name,
-        code: verification.value,
-      },
-      {
-        attempts: 3,
-        backoff: { type: "exponential", delay: 2000 },
-        removeOnComplete: true,
-        removeOnFail: false,
-      },
-    );
+    if (event.state === "OTP") {
+      const expiresSeconds =
+        this.config.get<number>("otp.expiresSeconds") ?? 300;
 
-    this.logger.debug(`[Event] OTP enfileirado para ${event.email}`);
+      await this.verificationRepo.deleteByIdentifier(event.email);
+      const verification = VerificationEntity.generate(
+        event.email,
+        expiresSeconds,
+        VerificationType.EMAIL_VERIFICATION,
+      );
+      await this.verificationRepo.save(verification);
+
+      await this.authQueue.add(
+        "send-otp",
+        {
+          email: event.email,
+          name: event.name,
+          code: verification.value,
+        },
+        {
+          attempts: 3,
+          backoff: { type: "exponential", delay: 2000 },
+          removeOnComplete: true,
+          removeOnFail: false,
+        },
+      );
+
+      this.logger.debug(`[Event] OTP enfileirado para ${event.email}`);
+    }
   }
 }

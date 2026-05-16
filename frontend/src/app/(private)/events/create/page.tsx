@@ -35,9 +35,13 @@ import { EventType } from "@/features/events/types";
 import { CursorGlow } from "@/components/cursor-glow";
 import { CreatePrivateEventInput, createPrivateEventSchema } from "@/features/events/actions/event.inputs";
 import { ApiClientError } from "@/features/apiClient";
+import { useTranslation } from "@/lib/i18n";
+import { labelsByLocale } from "@/app/(private)/events/constants/create.constants";
 
 export default function CreateEventPage() {
   const router = useRouter();
+  const { locale } = useTranslation();
+  const labels = labelsByLocale[locale as keyof typeof labelsByLocale] || labelsByLocale.en;
   const createEventMutation = useCreateEvent();
 
   const {
@@ -53,7 +57,7 @@ export default function CreateEventPage() {
       description: "",
       scheduledAt: "",
       betweenRoundsDelay: 10,
-      roundsCount: 3,
+      roundsCount: 1,
       category: EventCategory.ANIME,
       difficulty: EventDifficulty.EASY,
       maxParticipants: undefined,
@@ -69,7 +73,7 @@ export default function CreateEventPage() {
     if (apiError.getSuccess() === false && apiError.getError()) {
       toast.error(apiError.getError()?.message);
     } else {
-      toast.error("Ocorreu um erro inesperado. Tenta novamente.");
+      toast.error(labels.error);
     }
   };
 
@@ -88,7 +92,7 @@ export default function CreateEventPage() {
         difficulty: data.difficulty,
         maxParticipants: data.maxParticipants,
       });
-      toast.success("Evento criado com sucesso!");
+      toast.success(labels.createdSuccessfully);
       router.push(`/events/${event.data.id}`);
     } catch (error) {
       handleApiError(error);
@@ -106,10 +110,10 @@ export default function CreateEventPage() {
         <div className="mb-12 text-center">
           <h1 className="text-2xl md:text-3xl font-black uppercase tracking-tighter flex items-center justify-center gap-3 italic">
             <Plus className="w-8 h-8 text-primary shadow-glow" />
-            Criar Novo Evento
+            {labels.title}
           </h1>
           <p className="text-muted-foreground text-[10px] uppercase tracking-widest mt-2">
-            Configura a tua arena de dactilografia privada
+            {labels.subtitle}
           </p>
         </div>
 
@@ -127,17 +131,17 @@ export default function CreateEventPage() {
                 <div className="flex items-center gap-2 mb-2">
                   <FileText className="w-4 h-4 text-primary" />
                   <h2 className="text-[10px] font-black uppercase tracking-widest text-primary">
-                    Informação Básica
+                    {labels.basicInfo}
                   </h2>
                 </div>
 
                 <FieldGroup className="space-y-4">
                   <Field>
                     <FieldContent>
-                      <FieldLabel htmlFor="name">Nome do Evento</FieldLabel>
+                      <FieldLabel htmlFor="name">{labels.eventName}</FieldLabel>
                       <Input
                         id="name"
-                        placeholder="EX: TORNEIO_DE_VERAO_42"
+                        placeholder={labels.eventNamePlaceholder}
                         className="h-12   uppercase placeholder:text-muted-foreground/30"
                         {...register("name")}
                       />
@@ -147,36 +151,19 @@ export default function CreateEventPage() {
 
                   <Field>
                     <FieldContent>
-                      <FieldLabel htmlFor="description">Descrição</FieldLabel>
+                      <FieldLabel htmlFor="description">{labels.description}</FieldLabel>
                       <textarea
                         id="description"
-                        placeholder="OBJETIVOS E REGRAS..."
+                        placeholder={labels.descriptionPlaceholder}
                         className="min-h-24 w-full resize-none border border-input bg-transparent px-3 py-2 text-sm shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground   uppercase focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 aria-invalid:border-destructive"
                         {...register("description")}
                       />
                       <FieldDescription>
-                        Descreve o propósito do evento e as regras principais.
+                        {labels.descriptionHint}
                       </FieldDescription>
                       <FieldError errors={[errors.description]} />
                     </FieldContent>
                   </Field>
-
-                  {/* <Field>
-                    <FieldContent>
-                      <FieldLabel>Privacidade</FieldLabel>
-                      <div className="flex items-center gap-2   border border-primary/40 bg-primary/10 px-4 py-3 text-primary">
-                        <Shield className="h-4 w-4" />
-                        <span className="text-[10px] font-black uppercase tracking-widest">
-                          Apenas eventos privados
-                        </span>
-                      </div>
-                      <FieldDescription>
-                        Esta página cria eventos privados por padrão.
-                      </FieldDescription>
-                    </FieldContent>
-                  </Field> */}
-
-                  
                 </FieldGroup>
               </FieldSet>
 
@@ -184,16 +171,16 @@ export default function CreateEventPage() {
                 <div className="flex items-center gap-2 mb-2">
                   <Layers className="w-4 h-4 text-primary" />
                   <h2 className="text-[10px] font-black uppercase tracking-widest text-primary">
-                    Configuração da Arena
+                    {labels.arenaConfig}
                   </h2>
                 </div>
 
                 <FieldGroup className="space-y-5">
                   <Field>
                     <FieldContent>
-                      <FieldLabel>Número de Rodadas</FieldLabel>
+                      <FieldLabel>{labels.roundsCount}</FieldLabel>
                       <div className="flex items-center gap-2">
-                        {[1, 3, 5, 10, 20].map((num) => (
+                        {[1, 2, 3, 4, 5].map((num) => (
                           <button
                             key={num}
                             type="button"
@@ -229,29 +216,38 @@ export default function CreateEventPage() {
 
                   <Field>
                     <FieldContent>
-                      <FieldLabel>Categoria da Arena</FieldLabel>
+                      <FieldLabel>{labels.arenaCategory}</FieldLabel>
                       <div className="flex flex-wrap gap-2">
-                        {Object.values(EventCategory).map((value) => (
-                          <button
-                            key={value}
-                            type="button"
-                            onClick={() =>
-                              setValue("category", value, {
-                                shouldDirty: true,
-                                shouldTouch: true,
-                                shouldValidate: true,
-                              })
-                            }
-                            className={cn(
-                              "px-3 py-2 text-[9px] border transition-all uppercase font-black",
-                              category === value
-                                ? "bg-primary/20 border-primary text-primary shadow-glow"
-                                : "bg-card/40 border-border text-muted-foreground",
-                            )}
-                          >
-                            {value}
-                          </button>
-                        ))}
+                        {Object.values(EventCategory).map((value) => {
+                          const displayLabel = 
+                            value === EventCategory.ANIME ? labels.anime :
+                            value === EventCategory.FUNCTIONS ? labels.function :
+                            value === EventCategory.ALGORITHMS ? labels.algorithm :
+                            value === EventCategory.RANDOM ? labels.random :
+                            value;
+                          
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              onClick={() =>
+                                setValue("category", value, {
+                                  shouldDirty: true,
+                                  shouldTouch: true,
+                                  shouldValidate: true,
+                                })
+                              }
+                              className={cn(
+                                "px-3 py-2 text-[9px] border transition-all uppercase font-black",
+                                category === value
+                                  ? "bg-primary/20 border-primary text-primary shadow-glow"
+                                  : "bg-card/40 border-border text-muted-foreground",
+                              )}
+                            >
+                              {displayLabel}
+                            </button>
+                          );
+                        })}
                       </div>
                       <FieldError errors={[errors.category]} />
                     </FieldContent>
@@ -259,29 +255,39 @@ export default function CreateEventPage() {
 
                   <Field>
                     <FieldContent>
-                      <FieldLabel>Dificuldade</FieldLabel>
+                      <FieldLabel>{labels.difficulty}</FieldLabel>
                       <div className="flex flex-wrap gap-2">
-                        {Object.values(EventDifficulty).map((value) => (
-                          <button
-                            key={value}
-                            type="button"
-                            onClick={() =>
-                              setValue("difficulty", value, {
-                                shouldDirty: true,
-                                shouldTouch: true,
-                                shouldValidate: true,
-                              })
-                            }
-                            className={cn(
-                              "px-3 py-2 text-[9px] border transition-all uppercase font-black",
-                              difficulty === value
-                                ? "bg-primary/20 border-primary text-primary shadow-glow"
-                                : "bg-card/40 border-border text-muted-foreground",
-                            )}
-                          >
-                            {value}
-                          </button>
-                        ))}
+                        {Object.values(EventDifficulty).map((value) => {
+                          const displayLabel = 
+                            value === EventDifficulty.EASY ? labels.easy :
+                            value === EventDifficulty.MEDIUM ? labels.medium :
+                            value === EventDifficulty.HARD ? labels.hard :
+                            value === EventDifficulty.EXPERT ? labels.expert :
+                            value === EventDifficulty.RANDOM ? labels.random :
+                            value;
+                          
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              onClick={() =>
+                                setValue("difficulty", value, {
+                                  shouldDirty: true,
+                                  shouldTouch: true,
+                                  shouldValidate: true,
+                                })
+                              }
+                              className={cn(
+                                "px-3 py-2 text-[9px] border transition-all uppercase font-black",
+                                difficulty === value
+                                  ? "bg-primary/20 border-primary text-primary shadow-glow"
+                                  : "bg-card/40 border-border text-muted-foreground",
+                              )}
+                            >
+                              {displayLabel}
+                            </button>
+                          );
+                        })}
                       </div>
                       <FieldError errors={[errors.difficulty]} />
                     </FieldContent>
@@ -290,7 +296,7 @@ export default function CreateEventPage() {
                   <Field>
                     <FieldContent>
                       <FieldLabel htmlFor="betweenRoundsDelay">
-                        Delay entre Rodadas (Segundos)
+                        {labels.betweenRoundsDelay}
                       </FieldLabel>
                       <Input
                         id="betweenRoundsDelay"
@@ -302,7 +308,7 @@ export default function CreateEventPage() {
                         })}
                       />
                       <FieldDescription>
-                        Mínimo de 5 segundos entre rodadas.
+                        {labels.betweenRoundsDelayHint}
                       </FieldDescription>
                       <FieldError errors={[errors.betweenRoundsDelay]} />
                     </FieldContent>
@@ -323,7 +329,7 @@ export default function CreateEventPage() {
                   <Loader2 className="w-5 h-5 animate-spin" />
                 ) : (
                   <>
-                    INICIALIZAR_ARENA
+                    {labels.initialize}
                     <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </>
                 )}

@@ -48,7 +48,6 @@ export function EventsCarousel({ events, labels }: EventsCarouselProps) {
 
   if (events.length === 0) return null;
 
-  console.log(events);
   const currentEvent = events[currentIndex];
 
   return (

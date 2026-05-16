@@ -34,7 +34,11 @@ export class PrismaUserRepository extends UserRepository {
 
   async findAll(): Promise<UserEntity[]> {
     const raws = await this.prisma.user.findMany({
-      where: { role: Role.USER },
+      where: {
+        role: Role.USER,
+        status: UserStatus.ACTIVE,
+        emailVerified: true,
+      },
       include: {
         profile: true,
         accounts: true,
@@ -48,7 +52,12 @@ export class PrismaUserRepository extends UserRepository {
 
   async findRanking(): Promise<UserEntity[]> {
     const raws = await this.prisma.user.findMany({
-      where: { role: Role.USER },
+      where: {
+        role: Role.USER,
+        status: UserStatus.ACTIVE,
+        emailVerified: true,
+        userProgress: { totalXp: { gt: 0 } },
+      },
       include: {
         profile: true,
         accounts: true,
@@ -89,6 +98,8 @@ export class PrismaUserRepository extends UserRepository {
           { email: { contains: query, mode: "insensitive" } },
         ],
         role: Role.USER,
+        status: UserStatus.ACTIVE,
+        emailVerified: true,
       },
       include: {
         profile: true,

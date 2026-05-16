@@ -5,6 +5,7 @@ import { SystemNotificationEvent } from "../../domain/events/system-notification
 import { CommunityNotificationEvent } from "../../domain/events/community-notification.event";
 import { EventNotificationEvent } from "../../domain/events/event-notification.event";
 import { DmNotificationEvent } from "../../domain/events/dm-notification.event";
+import { FriendNotificationEvent } from "../../domain/events/friend-notification.event";
 import { SendNotificationUseCase } from "../../app/use-case/send-notification.use-case";
 import { NotificationType } from "../../domain/entities/enums/notification-type";
 import { NotificationCreatedEvent } from "@modules/notification/domain/events/notification-created.event";
@@ -104,6 +105,29 @@ export class NotificationListener {
       metadata: {
         senderId: event.senderId,
         senderUsername: event.senderUsername,
+      },
+    });
+  }
+
+  @OnEvent("friend.notification")
+  async handleFriend(event: FriendNotificationEvent): Promise<void> {
+    this.logger.log("[NotificationListener] handleFriend:", event);
+    const titles: Record<string, string> = {
+      FRIEND_REQUEST: `${event.senderName} quer ser teu amigo`,
+      FRIEND_ACCEPTED: `${event.senderName} aceitou o teu pedido de amizade`,
+      FRIEND_REJECTED: `${event.senderName} rejeitou o teu pedido de amizade`,
+      FRIEND_REMOVED: `${event.senderName} removeu-te da lista de amigos`,
+    };
+
+    await this.sendNotification.execute({
+      recipientId: event.recipientId,
+      type: NotificationType.FRIEND_REQUEST,
+      title: titles[event.action],
+      message: titles[event.action],
+      metadata: {
+        action: event.action,
+        senderName: event.senderName,
+        ...event.extra,
       },
     });
   }

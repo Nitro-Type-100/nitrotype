@@ -3,4 +3,5 @@ export enum NotificationType {
   COMMUNITY = "COMMUNITY",
   EVENT = "EVENT",
   DIRECT_MESSAGE = "DIRECT_MESSAGE",
+  FRIEND_REQUEST = "FRIEND_REQUEST",
 }

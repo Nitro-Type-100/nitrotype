@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
     }
 
     const { folder } = await req.json();
-    const resolvedFolder = folder ?? "42NHC/avatars";
+    const resolvedFolder = folder ?? "NT/avatars";
     const timestamp = Math.round(Date.now() / 1000);
 
     // Assina apenas folder + timestamp (sem upload_preset).

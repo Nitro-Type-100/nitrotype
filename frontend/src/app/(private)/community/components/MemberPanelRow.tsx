@@ -1,11 +1,12 @@
 "use client";
 
-import { Settings } from "lucide-react";
-import type { CommunityMember } from "@/data/community-mock";
 import { cn } from "@/lib/utils";
+import { RoleIcon } from "./RoleIcon";
 import { useTranslation } from "@/lib/i18n";
-import { memberPanelLabelsByLocale } from "./member-panel.labels";
-import { roleIcon, statusColor } from "./member-panel.utils";
+import { Settings } from "lucide-react";
+import { statusColor } from "../utils/member-panel.utils";
+import type { CommunityMember } from "../types/member.types";
+import { memberPanelLabelsByLocale } from "../locates/member-panel.labels";
 
 interface MemberPanelRowProps {
   member: CommunityMember;
@@ -24,17 +25,20 @@ export function MemberPanelRow({
     member.role === "MASTER_ADMIN" || member.role === "GROUP_OWNER";
   const showManage = canManage && !isProtected;
 
+  const roleBorder =
+    member.role === "MASTER_ADMIN" || member.role === "GROUP_OWNER"
+      ? "bg-amber-400/10 border-amber-400/30 text-amber-400"
+      : member.role === "GROUP_ADMIN"
+        ? "bg-blue-400/10 border-blue-400/30 text-blue-400"
+        : "bg-card border-border text-foreground";
+
   return (
     <div className="flex items-center gap-2 px-2 py-1.5 rounded-sm hover:bg-muted/30 group transition-colors">
       <div className="relative shrink-0">
         <div
           className={cn(
-            "w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-mono font-bold border",
-            member.role === "MASTER_ADMIN" || member.role === "GROUP_OWNER"
-              ? "bg-amber-400/10 border-amber-400/30 text-amber-400"
-              : member.role === "GROUP_ADMIN"
-                ? "bg-blue-400/10 border-blue-400/30 text-blue-400"
-                : "bg-card border-border text-foreground",
+            "w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-mono font-bold border shrink-0 overflow-hidden",
+            roleBorder,
           )}
         >
           {member.avatarInitials}
@@ -51,9 +55,8 @@ export function MemberPanelRow({
           <span className="font-mono text-[11px] text-foreground truncate">
             {member.name}
           </span>
-          {roleIcon(member.role)}
+          {<RoleIcon role={member.role} />}
         </div>
-
       </div>
       {showManage && (
         <button

@@ -2,16 +2,16 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "@/lib/i18n";
+import { labelsByLocale } from "../../components/details/constants";
 
 interface WaitingProps {
   delaySeconds: number;
-  labels: {
-    getReady: string;
-    autoStart: string;
-  };
 }
 
-export function Waiting({ delaySeconds, labels }: WaitingProps) {
+export function Waiting({ delaySeconds }: WaitingProps) {
+  const { locale } = useTranslation();
+  const labels = labelsByLocale[locale as keyof typeof labelsByLocale];
   const [timeLeft, setTimeLeft] = useState(delaySeconds);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export function Waiting({ delaySeconds, labels }: WaitingProps) {
 
         <div className="space-y-2">
           <h2 className="text-2xl font-bold uppercase tracking-tight">
-            Aguarde o início do evento
+            {labels.waitForEventStart}
           </h2>
           <div className="w-full h-1 bg-muted rounded-full overflow-hidden">
             <motion.div

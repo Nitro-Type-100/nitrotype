@@ -16,7 +16,7 @@ export function FilterActions({
     <div className="flex items-center gap-2">
       <Button
         size="sm"
-        className="h-9 px-3 font-mono text-xs gap-2"
+        className="h-9 px-3 font-mono text-xs gap-2 cursor-pointer"
         onClick={onCreateEvent}
       >
         <Plus className="h-3.5 w-3.5" />

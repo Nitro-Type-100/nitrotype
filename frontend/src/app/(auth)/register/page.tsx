@@ -41,10 +41,13 @@ export default function RegisterPage() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<RegisterInput>({
     resolver: zodResolver(registerInputSchema),
   });
+
+  const privacyAgreed = watch("privacyAgreed");
 
   const onSubmit = async (data: RegisterInput) => {
     setApiError(null);
@@ -53,8 +56,7 @@ export default function RegisterPage() {
     try {
       const response = await registerMutation.mutateAsync(data);
       setApiMessage(
-        response?.data?.message ||
-          "Conta criada. Verifica o teu email para activar a conta.",
+        response?.data?.message || t("auth.register2.account_created")
       );
       router.push(
         `/verify-otp?intent=verify-email&email=${encodeURIComponent(data.email)}`,
@@ -65,7 +67,7 @@ export default function RegisterPage() {
         setApiError(error.getMessage());
         return;
       }
-      setApiError("Falha na conexao. Tenta novamente.");
+      setApiError(t("auth.register2.connection_failed"));
     }
   };
 
@@ -150,7 +152,7 @@ export default function RegisterPage() {
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <input
                       type="email"
-                      placeholder="coder@nhc.io"
+                      placeholder="coder@nt.io"
                       {...register("email")}
                       className="w-full bg-card/40 border border-border rounded-xl py-3 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
                     />
@@ -191,13 +193,39 @@ export default function RegisterPage() {
                   )}
                 </div>
 
+                {/* Privacy Agreement Checkbox */}
+                <div className="space-y-2">
+                  <label className="flex items-center gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      {...register("privacyAgreed")}
+                      className="w-5 h-5 rounded border border-border bg-card/40 cursor-pointer accent-primary"
+                    />
+                    <span className="text-xs font-mono text-muted-foreground group-hover:text-foreground transition-colors">
+                      {t("auth.register2.privacy_agreement")}{" "}
+                      <Link
+                        href="/privacy-policy"
+                        target="_blank"
+                        className="text-primary font-bold hover:underline"
+                      >
+                        {t("auth.register2.privacy_policy")}
+                      </Link>
+                    </span>
+                  </label>
+                  {errors.privacyAgreed && (
+                    <p className="text-red-500 text-xs">
+                      {errors.privacyAgreed.message}
+                    </p>
+                  )}
+                </div>
+
                 <button
                   type="submit"
                   disabled={isSubmitting || registerMutation.isPending}
                   className="cursor-pointer w-full rounded-xl bg-primary py-3.5 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all shadow-lg shadow-primary/20 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   {isSubmitting || registerMutation.isPending
-                    ? "A processar..."
+                    ? t("auth.register2.processing")
                     : t("auth.register2.registerAndVlidate")}
                 </button>
                 {apiError && (

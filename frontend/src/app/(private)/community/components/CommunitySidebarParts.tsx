@@ -3,12 +3,12 @@
 import type { ReactNode } from "react";
 import { Hash, Lock, Megaphone, UserPlus } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { formatRelativeTime } from "@/data/community-mock";
+import { formatRelativeTime } from "../utils/format-relative-time";
 import type {
   CommunityChannel,
   DirectMessage,
   OnlineStatus,
-} from "@/data/community-mock";
+} from "../types";
 
 export function OnlineDot({ status }: { status: OnlineStatus }) {
   const colors = {
@@ -125,7 +125,7 @@ export function DMRow({
       )}
     >
       <div className="relative shrink-0">
-        <div className="w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] font-mono font-bold text-foreground">
+        <div className="w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] font-mono font-bold text-foreground overflow-hidden">
           {dm.initials}
         </div>
         <OnlineDot status={dm.status} />

@@ -26,18 +26,12 @@ export function useNotificationSocket() {
       });
 
       socket.on("connect", () => {
-        console.log("[NotificationSocket] Connected");
       });
 
       socket.on("disconnect", () => {
-        console.log("[NotificationSocket] Disconnected");
       });
 
       socket.on("notification", (notification: Notification) => {
-        console.log(
-          "[NotificationSocket] New notification received:",
-          notification,
-        );
         queryClient.invalidateQueries({ queryKey: notificationKeys.all });
         if (notification.type === NotificationType.EVENT) {
           const ky = `event-${notification.metadata.eventId}`
@@ -58,7 +52,7 @@ export function useNotificationSocket() {
             });
           } else {
             queryClient.invalidateQueries({
-              queryKey: ["events", ky],
+              queryKey: ["events"],
             });
           }
         }

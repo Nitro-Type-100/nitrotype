@@ -22,7 +22,7 @@ export function useImageUpload() {
       const signRes = await fetch("/api/upload/sign", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ folder: "42NHC/avatars" }),
+        body: JSON.stringify({ folder: "NT/avatars" }),
       });
 
       if (!signRes.ok) {

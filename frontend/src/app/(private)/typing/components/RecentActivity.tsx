@@ -47,7 +47,7 @@ export function RecentActivity({
             ))
         ) : (
           <div className="text-center py-8 text-xs text-muted-foreground uppercase tracking-widest opacity-50">
-            Nenhuma sessão recente
+            {labels.noRecentActivity}
           </div>
         )}
       </div>

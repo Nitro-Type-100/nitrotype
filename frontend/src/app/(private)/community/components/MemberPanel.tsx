@@ -8,11 +8,11 @@ import {
   Settings,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { CommunityMember, MemberRole } from "@/data/community-mock";
+import type { CommunityMember, MemberRole } from "../types/member.types";
 import { useEffect, useState } from "react";
 import { ManageRoleModal } from "./ManageRoleModal";
 import { useTranslation } from "@/lib/i18n";
-import { memberPanelLabelsByLocale } from "./member-panel.labels";
+import { memberPanelLabelsByLocale } from "../locates/member-panel.labels";
 import { MemberPanelRow } from "./MemberPanelRow";
 import { roleBadgeClass } from "./member-panel.utils";
 
@@ -58,8 +58,8 @@ export function MemberPanel({
 
   const canManage =
     (currentUserRole === "GROUP_OWNER" ||
-     currentUserRole === "GROUP_ADMIN" ||
-     currentUserRole === "MASTER_ADMIN") &&
+      currentUserRole === "GROUP_ADMIN" ||
+      currentUserRole === "MASTER_ADMIN") &&
     (!isPlatformManaged || currentUserRole === "MASTER_ADMIN");
 
   const online = members.filter(
@@ -109,7 +109,7 @@ export function MemberPanel({
               <button
                 onClick={onEditChannel}
                 className="p-1 rounded-sm hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors ml-auto"
-                title="Editar Canal"
+                title={labels.editChannel}
               >
                 <Settings className="h-3 w-3" />
               </button>

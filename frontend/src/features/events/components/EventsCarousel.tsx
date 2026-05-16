@@ -33,7 +33,8 @@ export function EventsCarousel({ labels }: EventsCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const router = useRouter();
   const { data: result } = useEvents();
-  const events = result?.data || [];
+  const allEvents = result?.data || [];
+  const events = allEvents.filter((event) => event.status !== "FINISHED");
 
   useEffect(() => {
     if (events.length <= 1) return;
@@ -51,6 +52,7 @@ export function EventsCarousel({ labels }: EventsCarouselProps) {
 
   const currentEvent = events[currentIndex];
 
+  // console.log("events:", events );
   if (result?.success === false) {
     return (
       <div className="p-8 rounded-sm border border-primary/30 bg-card/60 glass text-center">

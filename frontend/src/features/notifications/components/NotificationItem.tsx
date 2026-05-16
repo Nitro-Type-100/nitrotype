@@ -17,7 +17,10 @@ import {
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useReadNotification } from "../hooks/use-notifications";
+import { useTranslation } from "@/lib/i18n";
+import { NOTIFICATION_LABELS } from "./constants";
 
 interface NotificationItemProps {
   notification: Notification;
@@ -29,6 +32,11 @@ export function NotificationItem({
   onClose,
 }: NotificationItemProps) {
   const readMutation = useReadNotification();
+
+  const { locale } = useTranslation();
+  const labels = NOTIFICATION_LABELS[locale as keyof typeof NOTIFICATION_LABELS] || NOTIFICATION_LABELS["en"];
+
+  const router = useRouter();
 
   const getIcon = () => {
     switch (notification.type) {
@@ -50,15 +58,33 @@ export function NotificationItem({
       readMutation.mutate(notification.id);
     }
     onClose?.();
+
+    // Redirect logic for community and DM notifications
+    if (
+      notification.type === NotificationType.COMMUNITY ||
+      notification.type === NotificationType.DIRECT_MESSAGE
+    ) {
+      if (notification.metadata?.channelId) {
+        // Pre-select the channel if the user has access to it
+        try {
+          localStorage.setItem(
+            "community_selected_id",
+            notification.metadata.channelId
+          );
+        } catch (e) { }
+      }
+      router.push("/community");
+    }
   };
 
   const isInvite = notification.metadata?.action === "EVENT_INVITE";
   const eventId = notification.metadata?.eventId;
+  const friendRequest = notification.metadata?.action === "FRIEND_REQUEST";
 
   return (
     <div
       className={cn(
-        "group p-4 border-b border-border last:border-0 hover:bg-secondary/30 transition-colors relative font-mono",
+        "group p-4 border-b border-border last:border-0 hover:bg-secondary/30 transition-colors relative font-mono cursor-pointer",
         !notification.isRead && "bg-primary/5",
       )}
       onClick={handleRead}
@@ -99,7 +125,20 @@ export function NotificationItem({
                   handleRead();
                 }}
               >
-                Ver Evento
+                {labels.see_event}
+                <ChevronRight className="h-3 w-3 transition-transform group-hover/btn:translate-x-0.5" />
+              </Link>
+            )}
+            {friendRequest && (
+              <Link
+                href={`/friends/${notification.metadata?.senderId}`}
+                className="flex items-center gap-1 text-[10px] font-bold text-primary hover:underline group/btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleRead();
+                }}
+              >
+                {labels.see_user}
                 <ChevronRight className="h-3 w-3 transition-transform group-hover/btn:translate-x-0.5" />
               </Link>
             )}

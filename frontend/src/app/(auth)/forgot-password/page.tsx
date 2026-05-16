@@ -18,11 +18,13 @@ import {
   CheckCircle2,
   ShieldAlert,
 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n";
 
 export default function ForgotPasswordPage() {
   const [submittedEmail, setSubmittedEmail] = useState<string | null>(null);
   const [apiMessage, setApiMessage] = useState<string | null>(null);
   const [apiError, setApiError] = useState<string | null>(null);
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -41,7 +43,7 @@ export default function ForgotPasswordPage() {
 
       setSubmittedEmail(normalizedEmail);
       setApiMessage(
-        response.data.message || "Se o email existir, receberás um código em breve.",
+        response.data.message || t("auth.forgot_password.info_success"),
       );
     } catch (error) {
       if (error instanceof ApiRequestError) {
@@ -49,7 +51,7 @@ export default function ForgotPasswordPage() {
         return;
       }
 
-      setApiError("Falha na conexão. Tenta novamente.");
+      setApiError(t("auth.forgot_password.error_connection"));
     }
   };
 
@@ -63,7 +65,7 @@ export default function ForgotPasswordPage() {
           className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
         >
           <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          VOLTAR AO LOGIN
+          {t("auth.forgot_password.back_to_login")}
         </Link>
       </div>
 
@@ -74,11 +76,10 @@ export default function ForgotPasswordPage() {
               <ShieldAlert className="h-6 w-6 text-primary" />
             </div>
             <h1 className="text-3xl font-bold tracking-tight ">
-              Recuperação
+              {t("auth.forgot_password.title")}
             </h1>
             <p className="text-sm text-muted-foreground font-mono max-w-sm mx-auto">
-              Introduz o teu email. Se existir uma conta associada, enviamos um
-              código OTP para redefinir a password.
+              {t("auth.forgot_password.subtitle")}
             </p>
           </div>
 
@@ -93,13 +94,13 @@ export default function ForgotPasswordPage() {
 
                 <div className="space-y-2">
                   <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
-                    Email Registado
+                    {t("auth.forgot_password.email_label")}
                   </label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <input
                       type="email"
-                      placeholder="coder@nhc.io"
+                      placeholder="coder@nt.io"
                       {...register("email")}
                       className="w-full bg-card/40 border border-border rounded-xl py-4 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm"
                     />
@@ -114,7 +115,7 @@ export default function ForgotPasswordPage() {
                   disabled={isSubmitting}
                   className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3 disabled:opacity-60"
                 >
-                  {isSubmitting ? "A ENVIAR..." : "SOLICITAR OTP"}{" "}
+                  {isSubmitting ? t("auth.forgot_password.sending") : t("auth.forgot_password.submit")}{" "}
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </form>
@@ -124,14 +125,13 @@ export default function ForgotPasswordPage() {
                   <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
                   <div className="space-y-2">
                     <p className="text-sm text-foreground font-mono">
-                      Código solicitado para
+                      {t("auth.forgot_password.code_requested_for")}
                     </p>
                     <p className="text-xs text-primary font-mono break-all">
                       {submittedEmail}
                     </p>
                     <p className="text-sm text-muted-foreground font-mono leading-relaxed">
-                      {apiMessage ||
-                        "Se o email existir, receberás um código em breve."}
+                      {apiMessage || t("auth.forgot_password.info_success")}
                     </p>
                   </div>
                 </div>
@@ -140,7 +140,7 @@ export default function ForgotPasswordPage() {
                   href={`/verify-otp?intent=reset-password&email=${encodeURIComponent(submittedEmail)}`}
                   className="w-full rounded-xl bg-primary py-4 font-mono text-sm font-bold uppercase tracking-widest text-primary-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3"
                 >
-                  INSERIR CÓDIGO <ArrowRight className="h-4 w-4" />
+                  {t("auth.forgot_password.enter_code")} <ArrowRight className="h-4 w-4" />
                 </Link>
 
                 <button
@@ -152,7 +152,7 @@ export default function ForgotPasswordPage() {
                   }}
                   className="w-full rounded-xl border border-border bg-card/40 py-4 font-mono text-xs uppercase tracking-widest text-muted-foreground hover:text-primary transition-all"
                 >
-                  USAR OUTRO EMAIL
+                  {t("auth.forgot_password.use_other_email")}
                 </button>
               </div>
             )}

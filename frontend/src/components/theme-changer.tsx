@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { themes, type ThemeColor } from "@/lib/themes";
+import { useTranslation } from "@/lib/i18n";
 
 const STORAGE_KEY = "color-theme";
 
@@ -15,12 +16,21 @@ export function ThemeChanger() {
   const { resolvedTheme, systemTheme } = useTheme();
   const themeInitialized = useRef(false);
   const currentThemeRef = useRef<ThemeColor>("emerald");
+  const { t } = useTranslation();
+  const [isMobile, setIsMobile] = useState(false);
 
   // Initialize theme from localStorage only once on mount
   useEffect(() => {
     if (themeInitialized.current) return;
 
     setMounted(true);
+    // Check if mobile
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 1280);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+
     // Only read from localStorage after mount to avoid hydration mismatch
     if (typeof window !== "undefined") {
       const savedTheme = localStorage.getItem(STORAGE_KEY) as ThemeColor;
@@ -46,7 +56,10 @@ export function ThemeChanger() {
       }
     };
     window.addEventListener("storage", handleStorageChange);
-    return () => window.removeEventListener("storage", handleStorageChange);
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+      window.removeEventListener("resize", checkMobile);
+    };
   }, []);
 
   // Apply theme whenever resolvedTheme changes - always use ref to avoid state reset issues
@@ -153,53 +166,64 @@ export function ThemeChanger() {
 
       {isOpen && (
         <>
-          <div
-            className="fixed inset-0 z-40"
-            onClick={() => setIsOpen(false)}
-          />
+          {!isMobile && (
+            <div
+              className="fixed inset-0 z-40"
+              onClick={() => setIsOpen(false)}
+            />
+          )}
           <div
             className={cn(
-              "absolute right-0 top-12 z-50",
-              "w-48 rounded-lg border border-border",
+              "absolute z-50",
+              isMobile ? "right-0 top-12" : "right-0 top-12",
+              "rounded-lg border border-border",
               "bg-card/95 backdrop-blur-xl shadow-xl",
-              "p-3 animate-fade-in",
+              "animate-fade-in",
+              isMobile ? "p-2" : "p-3 w-48"
             )}
           >
-            <div className="mb-2 font-mono text-xs text-muted-foreground uppercase tracking-wider">
-              Select Theme
-            </div>
-            <div className="space-y-1.5">
+            {!isMobile && (
+              <div className="mb-2 font-mono text-xs text-muted-foreground uppercase tracking-wider">
+                {t("select_theme")}
+              </div>
+            )}
+            <div className={isMobile ? "flex gap-2 flex-row" : "space-y-1.5"}>
               {Object.entries(themes).map(([key, theme]) => (
                 <button
                   key={key}
                   onClick={() => handleThemeChange(key as ThemeColor)}
                   className={cn(
-                    "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg",
-                    "transition-all duration-200",
-                    "hover:bg-secondary/80",
+                    isMobile ? " flex items-center justify-center" : "w-full flex items-center gap-3 px-3 py-2.5",
+                    "rounded-lg transition-all duration-200",
+                    !isMobile && "hover:bg-secondary/80",
                     currentTheme === key
-                      ? "bg-primary/10 border border-primary/50"
-                      : "border border-transparent",
+                      ? isMobile ? "ring-2 ring-primary" : "bg-primary/10 border border-primary/50"
+                      : isMobile ? "" : "border border-transparent",
                   )}
                 >
                   <div
                     className={cn(
-                      "h-5 w-5 rounded-full border-2 border-border shadow-sm",
+                      isMobile ? "h-6 w-6" : "h-5 w-5",
+                      "rounded-full border-2 border-border shadow-sm",
                       themeColors[key as ThemeColor],
                     )}
                   />
-                  <span
-                    className={cn(
-                      "font-mono text-sm flex-1 text-left",
-                      currentTheme === key
-                        ? "text-foreground font-medium"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    {theme.name}
-                  </span>
-                  {currentTheme === key && (
-                    <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  {!isMobile && (
+                    <>
+                      <span
+                        className={cn(
+                          "font-mono text-sm flex-1 text-left",
+                          currentTheme === key
+                            ? "text-foreground font-medium"
+                            : "text-muted-foreground",
+                        )}
+                      >
+                        {theme.name}
+                      </span>
+                      {currentTheme === key && (
+                        <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+                      )}
+                    </>
                   )}
                 </button>
               ))}

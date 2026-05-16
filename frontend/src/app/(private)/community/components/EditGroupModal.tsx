@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Save, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
-import { editGroupLabelsByLocale } from "./edit-group.labels";
+import { editGroupLabelsByLocale } from "../locates/edit-group.labels";
 
 interface Props {
   open: boolean;
@@ -178,7 +178,7 @@ export function EditGroupModal({
                     )}
                   >
                     <Save className="h-3.5 w-3.5" />
-                    {updating ? "Saving..." : labels.save}
+                    {updating ? labels.saving : labels.save}
                   </button>
                 </div>
               </div>

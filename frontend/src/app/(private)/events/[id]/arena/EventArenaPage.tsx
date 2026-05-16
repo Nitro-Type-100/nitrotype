@@ -12,6 +12,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { TypingArenaContent } from "@/features/typing/components/TypingArenaContent";
 import { ParticipantsProgress } from "./ParticipantsProgress";
 import { Header } from "@/components/header";
+import { useTranslation } from "@/lib/i18n";
+import { labelsByLocale } from "../../components/details/constants";
 
 interface EventArenaPageProps {
   event: TypingEvent;
@@ -34,6 +36,8 @@ export function EventArenaPage({
   sendProgress,
   roundStartTime,
 }: EventArenaPageProps) {
+  const { locale } = useTranslation();
+  const labels = labelsByLocale[locale as keyof typeof labelsByLocale];
   const [timeLeft, setTimeLeft] = useState<number>(roundStarted.timeLimit);
 
   // Use refs to keep handleFinish stable (avoid new ref every timer tick)
@@ -77,12 +81,12 @@ export function EventArenaPage({
   }, [roundStartTime, roundStarted.timeLimit]);
 
   if (!user) {
-    return <div className="p-4 text-center">Carregando usuário...</div>;
+    return <div className="p-4 text-center">{labels.loadingUser}</div>;
   }
 
   if (!roundStarted) {
     return (
-      <div className="p-4 text-center">Aguardando início do evento...</div>
+      <div className="p-4 text-center">{labels.waitingEventStart}</div>
     );
   }
 

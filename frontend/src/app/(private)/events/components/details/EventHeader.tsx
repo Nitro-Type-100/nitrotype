@@ -69,7 +69,7 @@ export function EventHeader({
         <div className="flex items-center gap-2">
           <span className="text-foreground/40">{labels.organizedBy}</span>
           {eventData.type === "PUBLIC" ? (
-            <span className="text-primary font-bold">42NHC</span>
+            <span className="text-primary font-bold">NT</span>
           ) : (
             <span className="text-foreground">{getCreatorName()}</span>
           )}

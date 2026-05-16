@@ -68,7 +68,7 @@ export class SendOtpProcessor extends WorkerHost {
 
     await this.email.send({
       to: data.email,
-      subject: "42NHC — Código de recuperação de conta",
+      subject: "NT — Código de recuperação de conta",
       html: `
         <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
           <h2>Olá, ${data.name}!</h2>
@@ -80,7 +80,7 @@ export class SendOtpProcessor extends WorkerHost {
           </div>
           <p style="color: #666;">Este código expira em 5 minutos e só pode ser usado uma vez.</p>
           <p style="color: #999; font-size: 12px;">
-            Se não criaste conta na 42NHC, ignora este email.
+            Se não criaste conta na NT, ignora este email.
           </p>
         </div>
       `,

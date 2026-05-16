@@ -22,7 +22,7 @@ export function FilterTabs({
             key={labelKey}
             onClick={() => onFilterChange(filter)}
             className={cn(
-              "px-4 py-1.5 rounded-sm text-xs font-mono font-bold transition-all",
+              "px-4 py-1.5 rounded-sm text-xs font-mono font-bold transition-all cursor-pointer",
               isActive
                 ? "bg-card text-foreground shadow-sm border border-border"
                 : "text-muted-foreground hover:text-foreground hover:bg-muted/30",

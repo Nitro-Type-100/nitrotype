@@ -52,4 +52,20 @@ export class UserNotificationGateway
       );
     }
   }
+
+  notifyFriendRequest(
+    userId: string,
+    data: { action: string; senderId: string; senderName: string },
+  ) {
+    const socketId = this.connectedUsers.get(userId);
+    if (socketId) {
+      this.server.to(socketId).emit("friend_request", data);
+      this.logger.debug(`Friend notification sent to user ${userId}: ${data.action}`);
+    } else {
+      this.logger.warn(
+        `User ${userId} not connected, friend notification not sent via WS`,
+      );
+    }
+  }
 }
+

@@ -6,8 +6,8 @@ import { MessageCircle, Plus, Search, Check, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { InviteMemberModal } from "./InviteMemberModal";
 import { useTranslation } from "@/lib/i18n";
-import { formatRelativeTime } from "@/data/community-mock";
-import { communitySidebarLabelsByLocale } from "./community-sidebar.labels";
+import { formatRelativeTime } from "../utils/format-relative-time";
+import { communitySidebarLabelsByLocale } from "../locates/community-sidebar.labels";
 import {
   ChannelRow,
   DMRow,
@@ -17,7 +17,7 @@ import type {
   CommunityChannel,
   DirectMessage,
   CommunityUser,
-} from "@/data/community-mock";
+} from "../types";
 
 interface Props {
   platformChannels: CommunityChannel[];
@@ -101,10 +101,10 @@ export function CommunitySidebar({
         !normalizedQuery
           ? localUsers
           : localUsers.filter(
-              (user) =>
-                user.name.toLowerCase().includes(normalizedQuery) ||
-                user.username.toLowerCase().includes(normalizedQuery),
-            ),
+            (user) =>
+              user.name.toLowerCase().includes(normalizedQuery) ||
+              user.username.toLowerCase().includes(normalizedQuery)
+          ),
       );
       return;
     }
@@ -248,8 +248,8 @@ export function CommunitySidebar({
                       className="w-full flex items-center gap-2 px-2 py-1.5 rounded-sm text-left transition-colors text-muted-foreground hover:text-foreground hover:bg-muted/50"
                       title={labels.openDm}
                     >
-                      <div className="w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] font-mono font-bold text-foreground shrink-0">
-                        {user.initials}
+                      <div className="w-6 h-6 rounded-full bg-card border border-border flex items-center justify-center text-[9px] font-mono font-bold text-foreground shrink-0 overflow-hidden">
+                        {user.avatarUrl ? <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" /> : user.initials}
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="font-mono text-xs text-foreground truncate">
@@ -336,7 +336,7 @@ export function CommunitySidebar({
                 </div>
                 <button
                   onClick={() => {
-                    Promise.resolve(onAcceptInvite?.(invite.code)).catch(() => {});
+                    Promise.resolve(onAcceptInvite?.(invite.code)).catch(() => { });
                   }}
                   className="inline-flex items-center gap-1 px-1.5 py-1 rounded-sm border border-primary/30 text-primary hover:bg-primary/10 transition-colors"
                   title={labels.acceptInvite}
@@ -346,13 +346,13 @@ export function CommunitySidebar({
                 </button>
                 <button
                   onClick={() => {
-                    Promise.resolve(onRejectInvite?.(invite.code)).catch(() => {});
+                    Promise.resolve(onRejectInvite?.(invite.code)).catch(() => { });
                   }}
                   className="inline-flex items-center gap-1 px-1.5 py-1 rounded-sm border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors shrink-0"
-                  title="Recusar"
+                  title={labels.rejectInvite}
                 >
                   <X className="h-3 w-3" />
-                  <span className="text-[9px] font-mono">Recusar</span>
+                  <span className="text-[9px] font-mono">{labels.rejectInvite}</span>
                 </button>
               </div>
             ))
@@ -383,11 +383,11 @@ export function CommunitySidebar({
               className={cn(
                 "flex items-start gap-2 rounded-sm border px-2 py-1.5",
                 actionNotice.kind === "success" &&
-                  "border-green-500/30 bg-green-500/10 text-green-400",
+                "border-green-500/30 bg-green-500/10 text-green-400",
                 actionNotice.kind === "error" &&
-                  "border-red-500/30 bg-red-500/10 text-red-400",
+                "border-red-500/30 bg-red-500/10 text-red-400",
                 actionNotice.kind === "info" &&
-                  "border-blue-500/30 bg-blue-500/10 text-blue-400",
+                "border-blue-500/30 bg-blue-500/10 text-blue-400",
               )}
             >
               <p className="flex-1 font-mono text-[10px] leading-4">
@@ -396,7 +396,7 @@ export function CommunitySidebar({
               <button
                 onClick={() => onClearNotice?.()}
                 className="shrink-0 text-[10px] font-mono opacity-70 hover:opacity-100"
-                title="Fechar"
+                title={labels.close}
               >
                 x
               </button>

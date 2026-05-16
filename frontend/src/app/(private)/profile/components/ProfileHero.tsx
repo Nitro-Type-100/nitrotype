@@ -11,6 +11,7 @@ import type { ApiUser } from "@/features/users/type";
 import { ProfileEditModal } from "./ProfileEditModal";
 import { PROFILE_LABELS } from "./constants";
 import { useImageUpload } from "@/features/users/hooks/use-image-upload";
+import { AvatarImage } from "@/components/ui/avatar";
 
 export interface ProfileHeroProps {
   user: ApiUser | undefined;
@@ -96,7 +97,12 @@ export function ProfileHero({
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
               />
             ) : (
-              <User className="h-14 w-14 text-primary/40" />
+              <Image
+                alt="default avatar"
+                src="/default-image.png"
+                fill
+                className="object-cover"
+              />
             )}
             <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>

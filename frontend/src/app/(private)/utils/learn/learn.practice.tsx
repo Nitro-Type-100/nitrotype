@@ -2,6 +2,8 @@ import { motion } from "framer-motion";
 import { VirtualKeyboard } from "../keyboard";
 import { MOCK_SESSION_DATA } from "./monkeyLearnSetion";
 import { Lesson } from "./stages";
+import { useTranslation } from "@/lib/i18n";
+import { typingArenaLabels } from "@/app/(private)/typing/arena/constants";
 
 interface LearnPracticeProps {
     selectedLesson: Lesson | null;
@@ -28,6 +30,8 @@ export const LearnPractice = ({
     shiftPressed,
     capsLock = false
 }: LearnPracticeProps) => {
+    const { locale } = useTranslation();
+    const labels = typingArenaLabels[locale as keyof typeof typingArenaLabels];
     return (
         <motion.div
             key="practice"
@@ -40,13 +44,13 @@ export const LearnPractice = ({
             <div className="w-full max-w-4xl mb-12 text-center my-[-50px]">
                 <p className="text-[10px] font-mono uppercase tracking-[0.3em] text-primary/60 mb-2">
                     {selectedLesson?.title.includes("Intro")
-                        ? "INTRODUÇÃO À NOVA TECLA"
-                        : "PRÁTICA DE DIGITAÇÃO"}{" "}
-                    / LIÇÃO {selectedLesson?.number}
+                        ? labels.introductionNewKey
+                        : labels.typingPractice}{" "}
+                    / {labels.lesson} {selectedLesson?.number}
                 </p>
                 <h1 className="text-3xl font-bold mb-4">
                     {selectedLesson?.title.includes("Teclas")
-                        ? `Pratique as teclas ${selectedLesson.title.split("Teclas ")[1]}`
+                        ? `${labels.practiceKeys} ${selectedLesson.title.split("Teclas ")[1]}`
                         : selectedLesson?.title}
                 </h1>
                 <div className="w-full h-1 bg-border/20 rounded-full overflow-hidden mt-8 max-w-sm mx-auto">
@@ -63,15 +67,15 @@ export const LearnPractice = ({
             {/* Stats Overlay (Floating Left) */}
             <div className="fixed left-24 top-1/2 -translate-y-1/2 hidden xl:flex flex-col gap-8 text-[10px] font-mono text-muted-foreground/40 font-bold uppercase tracking-widest bg-card/20 glass p-6 rounded-2xl border border-border/10">
                 <div>
-                    <p className="mb-1">WPM</p>
+                    <p className="mb-1">{labels.wpm}</p>
                     <p className="text-3xl text-primary">{wpm}</p>
                 </div>
                 <div>
-                    <p className="mb-1">ERROS</p>
+                    <p className="mb-1">{labels.errors}</p>
                     <p className="text-3xl text-destructive">{errors}</p>
                 </div>
                 <div>
-                    <p className="mb-1">RESTANTES</p>
+                    <p className="mb-1">{labels.remaining}</p>
                     <p className="text-3xl text-foreground">
                         {currentText.length - input.length}
                     </p>

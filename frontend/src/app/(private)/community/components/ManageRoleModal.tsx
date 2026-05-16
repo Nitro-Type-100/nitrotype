@@ -13,9 +13,9 @@ import {
   Check,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import type { CommunityMember, MemberRole } from "@/data/community-mock";
+import type { CommunityMember, MemberRole } from "../types/member.types";
 import { useTranslation } from "@/lib/i18n";
-import { manageRoleLabelsByLocale } from "./manage-role.labels";
+import { manageRoleLabelsByLocale } from "../locates/manage-role.labels";
 
 interface Props {
   member: CommunityMember | null;
@@ -191,7 +191,7 @@ export function ManageRoleModal({
                 <div className="flex items-center gap-3 p-3 rounded-sm bg-muted/20 border border-border/50">
                   <div
                     className={cn(
-                      "w-9 h-9 rounded-full flex items-center justify-center text-xs font-mono font-bold border shrink-0",
+                      "w-9 h-9 rounded-full flex items-center justify-center text-xs font-mono font-bold border shrink-0 overflow-hidden",
                       avatarColor(member.role),
                     )}
                   >
@@ -260,8 +260,8 @@ export function ManageRoleModal({
                                     ? "border-primary/50 bg-primary/5"
                                     : "hover:border-border hover:bg-muted/20",
                                 !isSelected &&
-                                  !isCurrentRole &&
-                                  "border-border/50",
+                                !isCurrentRole &&
+                                "border-border/50",
                               )}
                             >
                               <span
@@ -310,6 +310,14 @@ export function ManageRoleModal({
                     <div className="flex items-center gap-2">
                       {!confirmAction ? (
                         <>
+                          <button
+                            onClick={() => setConfirmAction("remove")}
+                            disabled={isSubmitting}
+                            className="flex items-center gap-1.5 px-3 py-2 rounded-sm border border-red-500/30 text-red-400 text-[10px] font-mono hover:bg-red-500/10 transition-colors disabled:opacity-50"
+                          >
+                            <UserMinus className="h-3.5 w-3.5" />
+                            {labels.remove}
+                          </button>
 
                           {onBan && (
                             <button

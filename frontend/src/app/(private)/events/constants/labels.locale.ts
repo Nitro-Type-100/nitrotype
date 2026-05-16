@@ -23,6 +23,7 @@ export const labelsByLocale = {
     noEventsTitle: "Nenhum evento encontrado",
     noEventsDesc:
       "Tenta ajustar os teus filtros ou pesquisa para encontrar o que procuras.",
+    place: "Lugar",
   },
   en: {
     featuredOfficial: "Official Highlight",
@@ -47,6 +48,7 @@ export const labelsByLocale = {
     noEventsTitle: "No events found",
     noEventsDesc:
       "Try adjusting your filters or search to find what you are looking for.",
+    place: "Place",
   },
   fr: {
     featuredOfficial: "Sélection officielle",
@@ -71,5 +73,6 @@ export const labelsByLocale = {
     noEventsTitle: "Aucun événement trouvé",
     noEventsDesc:
       "Essayez d'ajuster vos filtres ou votre recherche pour trouver ce que vous cherchez.",
+    place: "Place",
   },
 } as const;

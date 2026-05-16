@@ -1,16 +1,16 @@
 "use client";
 
-import type { CommunityMessage, MemberRole } from "@/data/community-mock";
+import type { CommunityMessage, MemberRole } from "../types/message.types";
 import { useMemo, useState, useRef, useEffect } from "react";
 import { useTranslation } from "@/lib/i18n";
 import { useSession } from "next-auth/react";
-import { channelViewLabelsByLocale } from "./channel-view.labels";
+import { channelViewLabelsByLocale } from "../locates/channel-view.labels";
 import {
   type MentionCandidate,
   type MentionTarget,
   type MessageAttachment,
   type RenderMessage,
-} from "./channel-view.types";
+} from "../types/channel-view.types";
 import { ChannelViewHeader } from "./ChannelViewHeader";
 import { ChannelMessageFeed } from "./ChannelMessageFeed";
 import { ChannelComposer } from "./ChannelComposer";
@@ -99,13 +99,29 @@ export function ChannelView({
 
   const prevLengthRef = useRef(localMessages.length);
   const lastChannelIdRef = useRef(channelId);
+  const feedContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const isNewChannel = channelId !== lastChannelIdRef.current;
     const isNewMessage = localMessages.length > prevLengthRef.current;
 
-    if (isNewChannel || isNewMessage) {
-      bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    if (isNewChannel) {
+      requestAnimationFrame(() => {
+        bottomRef.current?.scrollIntoView({
+          behavior: "instant",
+          block: "end",
+        });
+      });
+    } else if (isNewMessage) {
+      // Only auto-scroll if user is already near the bottom
+      const container = feedContainerRef.current ?? bottomRef.current?.parentElement;
+      if (container) {
+        const distanceFromBottom =
+          container.scrollHeight - container.scrollTop - container.clientHeight;
+        if (distanceFromBottom < 200) {
+          bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+        }
+      }
     }
 
     lastChannelIdRef.current = channelId;
@@ -229,6 +245,11 @@ export function ChannelView({
     setActiveMentionIndex(0);
     setEmojiPickerOpen(false);
     inputRef.current?.focus();
+
+    // Auto-scroll to the bottom when the user sends a new message explicitly.
+    requestAnimationFrame(() => {
+      bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    });
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {

@@ -152,7 +152,7 @@ export function useEventSocket({
 
     socket.on("connect", () => {
       patch({ connected: true });
-      console.log("[WS] connect");
+      // console.log("[WS] connect");
       if (autoJoin) socket.emit("event:join", { eventId });
     });
 

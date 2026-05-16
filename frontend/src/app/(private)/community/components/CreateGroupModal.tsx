@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Lock, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "@/lib/i18n";
-import { createGroupLabelsByLocale } from "./create-group.labels";
+import { createGroupLabelsByLocale } from "../locates/create-group.labels";
 
 interface Props {
   open: boolean;
@@ -31,6 +31,8 @@ export function CreateGroupModal({ open, onClose, onCreate }: Props) {
 
       setName("");
       setDescription("");
+    } catch {
+      // Error already handled and toasted by useGroupManagement
     } finally {
       setCreating(false);
     }
@@ -132,7 +134,7 @@ export function CreateGroupModal({ open, onClose, onCreate }: Props) {
                     )}
                   >
                     <Plus className="h-3.5 w-3.5" />
-                    {creating ? "Creating..." : labels.create}
+                    {creating ? labels.creating : labels.create}
                   </button>
                 </div>
               </div>

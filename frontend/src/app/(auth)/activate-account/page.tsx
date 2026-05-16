@@ -55,7 +55,7 @@ export default function ActivateAccountPage() {
           className="group flex items-center gap-2 font-mono text-xs text-muted-foreground hover:text-primary transition-all"
         >
           <ChevronLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-          VOLTAR AO LOGIN xxxxxxxxxx
+          {t("auth.activate.back_to_login")}
         </Link>
       </div>
 
@@ -65,9 +65,9 @@ export default function ActivateAccountPage() {
             <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-orange-500/10 border border-orange-500/20 mb-4 mx-auto">
               <ShieldAlert className="h-6 w-6 text-orange-500" />
             </div>
-            <h1 className="text-3xl font-bold tracking-tight">Ativação</h1>
+            <h1 className="text-3xl font-bold tracking-tight">{t("auth.activate.title")}</h1>
             <p className="text-sm text-muted-foreground font-mono italic text-center">
-              Revalida a tua conta no 42 NHC
+              {t("auth.activate.subtitle")}
             </p>
           </div>
 
@@ -81,7 +81,7 @@ export default function ActivateAccountPage() {
                   : "border-border bg-card/40 text-muted-foreground",
               )}
             >
-              <Eye className="h-3 w-3 inline mr-2" /> Visual
+              <Eye className="h-3 w-3 inline mr-2" /> {t("auth.activate.visual")}
             </button>
             <button
               onClick={() => setViewMode("terminal")}
@@ -92,7 +92,7 @@ export default function ActivateAccountPage() {
                   : "border-border bg-card/40 text-muted-foreground",
               )}
             >
-              <TerminalIcon className="h-3 w-3 inline mr-2" /> Terminal
+              <TerminalIcon className="h-3 w-3 inline mr-2" /> {t("auth.activate.terminal")}
             </button>
           </div>
 
@@ -102,7 +102,7 @@ export default function ActivateAccountPage() {
                 <form className="space-y-6" onSubmit={handleSubmit}>
                   <div className="space-y-2">
                     <label className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pl-1">
-                      Email de Registo
+                      {t("auth.activate.email_label")}
                     </label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -111,7 +111,7 @@ export default function ActivateAccountPage() {
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="coder@nhc.io"
+                        placeholder="coder@nt.io"
                         disabled={isLoading}
                         className="w-full bg-card/40 border border-border rounded-xl py-4 pl-10 pr-4 outline-none focus:border-primary/50 transition-all font-mono text-sm disabled:opacity-50"
                       />
@@ -130,11 +130,11 @@ export default function ActivateAccountPage() {
                     {isLoading ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        ENVIANDO...
+                        {t("auth.activate.sending")}
                       </>
                     ) : (
                       <>
-                        SOLICITAR ATIVAÇÃO <ArrowRight className="h-4 w-4" />
+                        {t("auth.activate.submit")} <ArrowRight className="h-4 w-4" />
                       </>
                     )}
                   </button>
@@ -157,8 +157,8 @@ export default function ActivateAccountPage() {
                     />
                     <p className="text-sm text-muted-foreground font-mono leading-relaxed">
                       {success
-                        ? "Link de ativação reenviado com sucesso."
-                        : error || "Erro ao reenviar o link de ativação."}
+                        ? t("auth.activate.success_message")
+                        : error || t("auth.activate.error_message")}
                     </p>
                   </div>
                   <button
@@ -168,7 +168,7 @@ export default function ActivateAccountPage() {
                     }}
                     className="w-full rounded-xl bg-secondary py-4 font-mono text-sm font-bold uppercase tracking-widest text-foreground hover:opacity-90 transition-all flex items-center justify-center gap-3"
                   >
-                    TENTAR NOVAMENTE <ArrowRight className="h-4 w-4" />
+                    {t("auth.activate.try_again")} <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
               )}
