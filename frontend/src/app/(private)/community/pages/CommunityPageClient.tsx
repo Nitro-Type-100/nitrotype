@@ -68,7 +68,7 @@ export default function CommunityPageClient() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <p className="font-mono text-sm text-muted-foreground">
-          A carregar canais...
+          {labels.loadingChannels}
         </p>
       </div>
     );

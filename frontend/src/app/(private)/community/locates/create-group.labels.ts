@@ -11,6 +11,7 @@ export const createGroupLabelsByLocale = {
     inviteOnly: "por convite",
     cancel: "Cancelar",
     create: "Criar grupo",
+    creating: "A criar...",
   },
   en: {
     title: "Create private group",
@@ -24,6 +25,7 @@ export const createGroupLabelsByLocale = {
     inviteOnly: "invite-only",
     cancel: "Cancel",
     create: "Create group",
+    creating: "Creating...",
   },
   fr: {
     title: "Creer un groupe prive",
@@ -37,5 +39,6 @@ export const createGroupLabelsByLocale = {
     inviteOnly: "sur invitation uniquement",
     cancel: "Annuler",
     create: "Creer le groupe",
+    creating: "Creation...",
   },
 } as const;

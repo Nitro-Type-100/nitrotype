@@ -14,6 +14,7 @@ export const memberPanelLabelsByLocale = {
     admin: "Admin",
     member: "Membro",
     viewer: "Leitor",
+    editChannel: "Editar Canal",
   },
   en: {
     managePermissions: "Manage permissions",
@@ -30,6 +31,7 @@ export const memberPanelLabelsByLocale = {
     admin: "Admin",
     member: "Member",
     viewer: "Viewer",
+    editChannel: "Edit Channel",
   },
   fr: {
     managePermissions: "Gerer les permissions",
@@ -46,5 +48,6 @@ export const memberPanelLabelsByLocale = {
     admin: "Admin",
     member: "Membre",
     viewer: "Lecteur",
+    editChannel: "Modifier le canal",
   },
 } as const;

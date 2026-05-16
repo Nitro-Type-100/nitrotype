@@ -349,10 +349,10 @@ export function CommunitySidebar({
                     Promise.resolve(onRejectInvite?.(invite.code)).catch(() => { });
                   }}
                   className="inline-flex items-center gap-1 px-1.5 py-1 rounded-sm border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors shrink-0"
-                  title="Recusar"
+                  title={labels.rejectInvite}
                 >
                   <X className="h-3 w-3" />
-                  <span className="text-[9px] font-mono">Recusar</span>
+                  <span className="text-[9px] font-mono">{labels.rejectInvite}</span>
                 </button>
               </div>
             ))
@@ -396,7 +396,7 @@ export function CommunitySidebar({
               <button
                 onClick={() => onClearNotice?.()}
                 className="shrink-0 text-[10px] font-mono opacity-70 hover:opacity-100"
-                title="Fechar"
+                title={labels.close}
               >
                 x
               </button>

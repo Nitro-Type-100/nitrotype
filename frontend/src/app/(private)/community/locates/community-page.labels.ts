@@ -2,14 +2,17 @@ export const communityPageLabelsByLocale = {
   pt: {
     channels: "Canais",
     empty: "Seleciona um canal para comecar",
+    loadingChannels: "A carregar canais...",
   },
   en: {
     channels: "Channels",
     empty: "Select a channel to get started",
+    loadingChannels: "Loading channels...",
   },
   fr: {
     channels: "Canaux",
     empty: "Selectionnez un canal pour commencer",
+    loadingChannels: "Chargement des canaux...",
   },
 } as const;
 

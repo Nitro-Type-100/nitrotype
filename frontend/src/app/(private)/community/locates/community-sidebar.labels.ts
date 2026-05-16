@@ -21,6 +21,8 @@ export const communitySidebarLabelsByLocale = {
     startDm: "Iniciar DM",
     noResults: "Sem resultados",
     online: "Online",
+    rejectInvite: "Recusar",
+    close: "Fechar",
   },
   en: {
     community: "Community",
@@ -44,6 +46,8 @@ export const communitySidebarLabelsByLocale = {
     startDm: "Start DM",
     noResults: "No results",
     online: "Online",
+    rejectInvite: "Decline",
+    close: "Close",
   },
   fr: {
     community: "Communaute",
@@ -67,5 +71,7 @@ export const communitySidebarLabelsByLocale = {
     startDm: "Demarrer DM",
     noResults: "Aucun resultat",
     online: "En ligne",
+    rejectInvite: "Refuser",
+    close: "Fermer",
   },
 } as const;

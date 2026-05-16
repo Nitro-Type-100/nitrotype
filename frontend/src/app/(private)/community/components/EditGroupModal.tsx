@@ -178,7 +178,7 @@ export function EditGroupModal({
                     )}
                   >
                     <Save className="h-3.5 w-3.5" />
-                    {updating ? "Saving..." : labels.save}
+                    {updating ? labels.saving : labels.save}
                   </button>
                 </div>
               </div>

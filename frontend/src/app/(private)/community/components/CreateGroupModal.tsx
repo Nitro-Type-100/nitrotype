@@ -134,7 +134,7 @@ export function CreateGroupModal({ open, onClose, onCreate }: Props) {
                     )}
                   >
                     <Plus className="h-3.5 w-3.5" />
-                    {creating ? "Creating..." : labels.create}
+                    {creating ? labels.creating : labels.create}
                   </button>
                 </div>
               </div>

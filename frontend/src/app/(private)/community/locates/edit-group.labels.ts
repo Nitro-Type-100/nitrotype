@@ -10,6 +10,7 @@ export const editGroupLabelsByLocale = {
     save: "Guardar Alterações",
     delete: "Remover Grupo",
     deleteConfirm: "Tens a certeza que queres remover este grupo? Esta ação não pode ser desfeita.",
+    saving: "A guardar...",
   },
   en: {
     title: "Edit Group",
@@ -22,6 +23,7 @@ export const editGroupLabelsByLocale = {
     save: "Save Changes",
     delete: "Remove Group",
     deleteConfirm: "Are you sure you want to remove this group? This action cannot be undone.",
+    saving: "Saving...",
   },
   fr: {
     title: "Modifier le Groupe",
@@ -34,5 +36,6 @@ export const editGroupLabelsByLocale = {
     save: "Enregistrer",
     delete: "Supprimer le Groupe",
     deleteConfirm: "Êtes-vous sûr de vouloir supprimer ce groupe? Cette action est irréversible.",
+    saving: "Enregistrement...",
   },
 } as const;

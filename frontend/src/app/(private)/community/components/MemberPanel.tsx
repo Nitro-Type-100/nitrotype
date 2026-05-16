@@ -109,7 +109,7 @@ export function MemberPanel({
               <button
                 onClick={onEditChannel}
                 className="p-1 rounded-sm hover:bg-muted/50 text-muted-foreground hover:text-foreground transition-colors ml-auto"
-                title="Editar Canal"
+                title={labels.editChannel}
               >
                 <Settings className="h-3 w-3" />
               </button>
