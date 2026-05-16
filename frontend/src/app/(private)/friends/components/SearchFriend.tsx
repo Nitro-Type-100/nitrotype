@@ -53,7 +53,7 @@ export function SearchFriend({ users }: SearchFriendProps) {
 			setMessageError("");
 		} catch (err) {
 			if (err instanceof ApiClientError) {
-				console.log("Erro ao enviar pedido de amizade:", err.getMessage());
+				// console.log("Erro ao enviar pedido de amizade:", err.getMessage());
 				setMessageError(err.getMessage());
 			}
 		}
