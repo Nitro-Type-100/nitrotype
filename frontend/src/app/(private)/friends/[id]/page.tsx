@@ -9,7 +9,7 @@ import { useUserResults } from "@/hooks/use-typing";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useState } from "react";
 import { Footer } from "@/components/footer";
-import { ProfileHero } from "../../profile/components/ProfileHero";
+import { ProfileHero } from "../../profile/components/ProfileHeroFriend";
 import { ProfileSections } from "../../profile/components/ProfileSections";
 import { userGetUserHook } from "@/features/users/hooks/user-get.hook";
 import { useParams, useRouter } from "next/navigation";
@@ -64,8 +64,7 @@ export default function Profile() {
   if (isLoadingUser) {
     return <ProfileLoading />;
   }
-  
-  console.log("User data:", user);
+
   if (!user) {
     router.back();
     return

@@ -7,6 +7,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import Image from "next/image";
 import type { ApiUser } from "@/features/users/type";
+import { useTranslation } from "@/lib/i18n";
+import { FRIENDS_LABEL } from "./constants";
 
 interface UserProfileModalProps {
   user: ApiUser | null;
@@ -54,6 +56,8 @@ export function UserProfileModal({
 
   const profile = user?.profile;
   const progress = user?.progress;
+  const { locale } = useTranslation();
+    const labels = FRIENDS_LABEL[locale as keyof typeof FRIENDS_LABEL] || FRIENDS_LABEL.pt;
 
   const nextLevelXp = (progress?.level ?? 0) * 1000 + 1000;
   const currentLevelXp = (progress?.level ?? 0) * 1000;
@@ -143,7 +147,7 @@ export function UserProfileModal({
                             variant="outline"
                             className="text-[9px] h-4 border-primary/50 text-primary uppercase font-bold"
                           >
-                            Admin
+                            {labels.admin}
                           </Badge>
                         )}
                       </div>
@@ -188,7 +192,7 @@ export function UserProfileModal({
                   {/* Contact & Info */}
                   <div className="mb-6 pb-6 border-b border-border/30">
                     <p className="text-xs text-muted-foreground font-mono uppercase tracking-widest mb-3">
-                      Informações
+                      {labels.informations}
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div className="flex items-center gap-2 text-sm text-muted-foreground font-mono">

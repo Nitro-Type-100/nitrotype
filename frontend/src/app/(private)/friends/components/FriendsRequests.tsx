@@ -6,7 +6,9 @@ import { useFriendPendentsFriendsHook } from "@/features/friends/hooks/friend-pe
 import { friendAcceptFriendshipHook } from "@/features/friends/hooks/friend-accept-friendship.hook";
 import { friendRejectFriendshipHook } from "@/features/friends/hooks/friend-reject-friendship.hook";
 import { ApiUser } from "@/features/users/type";
-import { UserResponse } from "@/features/users/response/user.response";
+import { useRouter } from "next/navigation";
+import { useTranslation } from "@/lib/i18n";
+import { FRIENDS_LABEL } from "./constants";
 
 type FriendRequest = {
   id: string;
@@ -39,7 +41,9 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
   const rejectMutation = friendRejectFriendshipHook();
 
   const requests = data?.data?.received || [];
-  console.log("Requests data:", requests);
+  const router = useRouter();
+  const { locale } = useTranslation();
+  const labels = FRIENDS_LABEL[locale as keyof typeof FRIENDS_LABEL] || FRIENDS_LABEL.pt;
 
 
   const handleAccept = async (id: string, request: FriendRequest) => {
@@ -64,7 +68,7 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
           <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
-            Carregando pedidos...
+            {labels.loadingRequests}
           </p>
         </div>
       </div>
@@ -75,7 +79,7 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
     return (
       <div className="rounded-lg border border-red-500/20 bg-red-500/5 p-6 text-center">
         <p className="font-mono text-sm text-red-500">
-          Erro ao carregar pedidos de amizade
+          {labels.errorLoadingRequests}
         </p>
       </div>
     );
@@ -85,11 +89,12 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
     return (
       <div className="rounded-lg border border-border/30 bg-card/20 p-12 text-center">
         <p className="font-mono text-sm text-muted-foreground uppercase tracking-widest">
-          Nenhum pedido de amizade pendente
+          {labels.noPendentsRequests}
         </p>
       </div>
     );
   }
+
 
   return (
     <div className="space-y-3">
@@ -117,12 +122,17 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
             </div>
 
             <div className="flex-1 min-w-0">
-              <p className="font-mono text-xs sm:text-sm font-medium text-foreground truncate">
-                {request.sender.name}
-              </p>
-              <p className="font-mono text-xs text-muted-foreground truncate">
-                {request.sender.email}
-              </p>
+              <button
+                className="text-left w-full flex flex-col items-start gap-1 cursor-pointer"
+                onClick={() => router.push(`/friends/${request.sender.id}`)}
+              >
+                <span className="font-mono text-xs sm:text-sm font-medium text-foreground truncate">
+                  {request.sender.name}
+                </span>
+                <span className="font-mono text-xs text-muted-foreground truncate">
+                  {request.sender.email}
+                </span>
+              </button>
             </div>
           </div>
 
@@ -144,7 +154,7 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
               ) : (
                 <>
                   <Check className="h-4 w-4" />
-                  <span className="sm:hidden">Aceitar</span>
+                  <span className="sm:hidden">{labels.accept}</span>
                 </>
               )}
             </button>
@@ -165,7 +175,7 @@ export function FriendsRequests({ users }: FriendsRequestsProps) {
               ) : (
                 <>
                   <X className="h-4 w-4" />
-                  <span className="sm:hidden">Rejeitar</span>
+                  <span className="sm:hidden">{labels.reject}</span>
                 </>
               )}
             </button>

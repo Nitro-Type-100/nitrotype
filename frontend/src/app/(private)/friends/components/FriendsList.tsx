@@ -1,10 +1,16 @@
 "use client";
 
 import { Trash2, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useFriendListAllHook } from "@/features/friends/hooks/friend-list-all.hook";
 import { usefriendDeleteHook } from "@/features/friends/hooks/friend-delete.hook";
 import { ApiUser } from "@/features/users/type";
+import { FRIENDS_LABEL } from "./constants";
+import { useTranslation } from "@/lib/i18n";
+import { ApiClientError } from "@/features/apiClient";
+import { toast } from "sonner";
+
 
 type Friend = {
   friendshipId: string;
@@ -22,16 +28,23 @@ interface FriendsListProps {
 export function FriendsList({ users }: FriendsListProps) {
   const { data, isLoading, error } = useFriendListAllHook();
   const deleteMutation = usefriendDeleteHook();
+  const { locale } = useTranslation();
+  const labels = FRIENDS_LABEL[locale as keyof typeof FRIENDS_LABEL] || FRIENDS_LABEL.pt;
 
   const friends = data?.data;
+  const router = useRouter();
 
-  console.log("Friends data:", data?.data);
-
-  const handleDeleteFriend = async (friendshipId: string) => {
+  const handleDeleteFriend = async (e: React.MouseEvent, friendshipId: string) => {
+    e.stopPropagation();
     try {
       await deleteMutation.mutateAsync(friendshipId);
     } catch (err) {
-      console.error("Erro ao deletar amigo:", err);
+      if (err instanceof ApiClientError) {
+        if (err.status === 404) {
+          toast.error(labels.friendNotFound);
+          return;
+        }
+      }
     }
   };
 
@@ -41,7 +54,7 @@ export function FriendsList({ users }: FriendsListProps) {
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
           <p className="font-mono text-xs text-muted-foreground uppercase tracking-widest">
-            Carregando amigos...
+            {labels.loadingFriends}
           </p>
         </div>
       </div>
@@ -52,7 +65,7 @@ export function FriendsList({ users }: FriendsListProps) {
     return (
       <div className="rounded-lg border border-red-500/20 bg-red-500/5 p-6 text-center">
         <p className="font-mono text-sm text-red-500">
-          Erro ao carregar lista de amigos
+          {labels.errorLoadingFriends}
         </p>
       </div>
     );
@@ -62,7 +75,7 @@ export function FriendsList({ users }: FriendsListProps) {
     return (
       <div className="rounded-lg border border-border/30 bg-card/20 p-12 text-center">
         <p className="font-mono text-sm text-muted-foreground uppercase tracking-widest">
-          Você ainda não tem amigos
+          {labels.noFriends}
         </p>
       </div>
     );
@@ -73,7 +86,8 @@ export function FriendsList({ users }: FriendsListProps) {
       {friends.map((friend: Friend) => (
         <div
           key={friend.friendshipId}
-          className="group rounded-lg border border-border/50 bg-card/40 p-4 transition-all hover:bg-card/60 hover:border-border/80"
+          className="group cursor-pointer rounded-lg border border-border/50 bg-card/40 p-4 transition-all hover:bg-card/60 hover:border-border/80"
+          onClick={() => router.push(`/friends/${friend.id}`)}
         >
           {/* Friend Card */}
           <div className="flex flex-col items-center gap-3 text-center">
@@ -106,15 +120,15 @@ export function FriendsList({ users }: FriendsListProps) {
 
             {/* Creation Date */}
             <p className="font-mono text-[10px] text-muted-foreground/70">
-              Amigo desde {new Date(friend.friendshipCreatedAt).toLocaleDateString("pt-BR")}
+              {labels.friendsSince} {new Date(friend.friendshipCreatedAt).toLocaleDateString("pt-BR")}
             </p>
 
             {/* Delete Button */}
             <button
-              onClick={() => handleDeleteFriend(friend.friendshipId)}
+              onClick={(e) => handleDeleteFriend(e, friend.friendshipId)}
               disabled={deleteMutation.isPending}
               className={cn(
-                "w-full mt-2 flex h-8 items-center justify-center gap-2 rounded-lg transition-all duration-200 font-mono text-xs uppercase tracking-widest",
+                "w-full mt-2 cursor-pointer flex h-8 items-center justify-center gap-2 rounded-lg transition-all duration-200 font-mono text-xs uppercase tracking-widest",
                 deleteMutation.isPending
                   ? "bg-red-500/20 text-red-500"
                   : "bg-red-500/10 text-red-500 hover:bg-red-500/20 border border-red-500/20"
@@ -124,12 +138,12 @@ export function FriendsList({ users }: FriendsListProps) {
               {deleteMutation.isPending ? (
                 <>
                   <Loader2 className="h-3 w-3 animate-spin" />
-                  <span>Removendo...</span>
+                  <span>{labels.removing}</span>
                 </>
               ) : (
                 <>
                   <Trash2 className="h-3 w-3" />
-                  <span>Remover</span>
+                  <span>{labels.remove}</span>
                 </>
               )}
             </button>

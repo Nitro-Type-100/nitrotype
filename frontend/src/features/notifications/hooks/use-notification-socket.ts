@@ -34,10 +34,6 @@ export function useNotificationSocket() {
       });
 
       socket.on("notification", (notification: Notification) => {
-        console.log(
-          "[NotificationSocket] New notification received:",
-          notification,
-        );
         queryClient.invalidateQueries({ queryKey: notificationKeys.all });
         if (notification.type === NotificationType.EVENT) {
           const ky = `event-${notification.metadata.eventId}`
