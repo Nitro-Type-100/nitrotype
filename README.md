@@ -2,11 +2,11 @@
 
 ---
 
-## TypeWars: Real-Time Competitive Typing Platform
+## NitroType: Real-Time Competitive Typing Platform
 
 ### Description
 
-**TypeWars** is a competitive typing platform where users can test their typing skills against each other in real-time, join an active community, participate in competitive events, and climb a global ranking ladder. The platform combines gaming mechanics with social interaction, offering a complete ecosystem for typing enthusiasts to compete, collaborate, and showcase their skills.
+**NitroType** is a competitive typing platform where users can test their typing skills against each other in real-time, join an active community, participate in competitive events, and climb a global ranking ladder. The platform combines gaming mechanics with social interaction, offering a complete ecosystem for typing enthusiasts to compete, collaborate, and showcase their skills.
 
 **Key Features:**
 - Real-time multiplayer typing games with instant feedback
@@ -15,6 +15,7 @@
 - Event management system for tournaments and special competitions
 - Comprehensive user management with profile customization
 - Advanced notification system for real-time updates
+- Friend system with friend requests, profiles, and online status
 - Internationalization support (English, French, Portuguese)
 - Responsive design optimized for all devices
 
@@ -120,11 +121,11 @@ ft_transcendece/
 
 | Name | Role | Responsibilities |
 |------|------|-----------------|
-| **sde-carv** | Project Manager (PM) | Task distribution, timeline management, team coordination via meetings, QA testing, and monorepo setup |
-| **ptchipoc** | Frontend Developer | UI/UX implementation, component development, typing game interface, events and ranking frontend |
+| **sde-carv** | Project Manager (PM) | Task distribution, timeline management, team coordination via meetings, QA testing, monorepo setup, community frontend, and notification frontend contributions |
+| **ptchipoc** | Frontend Developer | UI/UX implementation, component development, typing game interface, events and ranking frontend, friends frontend |
 | **taguinal** | Backend Developer | Server logic, database modeling, community module, API endpoint development |
 | **mausilva** | Product Owner (PO) | Product vision, feature prioritization, authentication integration, community features |
-| **xjose** | Technical Lead / Architect | System architecture, authentication system, ranking implementation, technical decisions |
+| **xjose** | Technical Lead / Architect | System architecture, authentication system, ranking implementation, friends backend, technical decisions |
 
 **Note:** All team members actively contributed across all modules and features. The roles listed above represent primary responsibilities.
 
@@ -135,7 +136,7 @@ ft_transcendece/
 ### Organization & Workflow
 
 - **Task Distribution:** Team responsibilities were distributed during weekly planning meetings. Each sprint included feature breakdown and individual assignment.
-- **Meetings:** 
+- **Meetings:**
   - Weekly synchronization via Google Meet
   - Quick coordination and urgent decisions via WhatsApp calls
   - Ad-hoc discussions on Slack
@@ -154,7 +155,7 @@ ft_transcendece/
 ## Technical Stack
 
 ### Frontend
-- **Framework:** Next.js 14+ with TypeScript
+- **Framework:** Next.js 14+ with TypeScript (SSR enabled)
 - **Styling:** Tailwind CSS with custom design system
 - **Real-Time Communication:** WebSockets via Socket.io
 - **State Management:** React Query + Context API
@@ -162,6 +163,7 @@ ft_transcendece/
 - **Internationalization:** i18next (EN, FR, PT)
 - **UI Components:** Custom design system (10+ reusable components)
 - **Build Tool:** Webpack (via Next.js)
+- **PWA:** Service worker with offline support and installability
 
 ### Backend
 - **Framework:** NestJS with TypeScript
@@ -186,13 +188,13 @@ ft_transcendece/
 
 ### Why These Choices?
 
-1. **Next.js + NestJS:** Full-stack TypeScript for type safety and developer experience
+1. **Next.js + NestJS:** Full-stack TypeScript for type safety and developer experience; Next.js also provides built-in SSR support
 2. **PostgreSQL:** Reliable relational database with strong consistency guarantees for competitive rankings
 3. **Nginx:** Industry-standard reverse proxy for routing and SSL termination
 4. **Docker:** Environment consistency across development, testing, and potential deployment
 5. **Prisma:** Type-safe ORM with excellent developer experience and automatic migrations
 6. **Redis:** Fast caching layer for real-time features and session management
-7. **WebSockets:** Essential for real-time typing game synchronization
+7. **WebSockets:** Essential for real-time typing game synchronization and collaborative features
 
 ---
 
@@ -225,6 +227,10 @@ ft_transcendece/
 - `community_message` table: Channel messages
   - `id`, `channel_id` (FK), `author_id` (FK), `content`, `created_at`
 
+#### Friends
+- `user_friendship` table: Friend relationships
+  - `id`, `user_id` (FK), `friend_id` (FK), `status` (PENDING/ACCEPTED), `created_at`
+
 #### Typing Game & Events
 - `typing_session` table: Individual game sessions
   - `id`, `user_id` (FK), `duration`, `wpm`, `accuracy`, `created_at`
@@ -247,9 +253,7 @@ ft_transcendece/
 - `match_history` table: Historical record
   - `id`, `user_id` (FK), `opponent_id` (FK), `result` (WIN/LOSS), `timestamp`
 
-#### Social Features
-- `user_friendship` table: Friend relationships
-  - `id`, `user_id` (FK), `friend_id` (FK), `status` (PENDING/ACCEPTED), `created_at`
+#### Social & Notifications
 - `notification` table: User notifications
   - `id`, `user_id` (FK), `type`, `content`, `related_entity_id`, `read`, `created_at`
 
@@ -265,6 +269,7 @@ User ──┬── UserRanking (1:1)
        ├── TypingMatch (1:M as player)
        ├── Notification (1:M)
        ├── CommunityMessage (1:M)
+       ├── UserFriendship (1:M)
        ├── Event (1:M as creator)
        └── EventParticipant (1:M)
 
@@ -287,24 +292,35 @@ CommunityChannel ├── CommunityMessage (1:M)
 - **User Registration** (mausilva - frontend, xjose - backend)
   - Email/password authentication with secure hashing
   - Email verification via OTP
-  
+
 - **User Login** (mausilva - frontend, xjose - backend)
   - Persistent JWT-based sessions
   - Remember me functionality
-  
+
 - **OAuth 2.0 Integration** (xjose)
   - Google authentication
   - GitHub authentication
   - 42 School authentication
-  
+
 - **Two-Factor Authentication (2FA)** (xjose)
   - TOTP-based 2FA setup and verification
   - Recovery codes for account recovery
-  
+
 - **User Profile Management** (mausilva - frontend, xjose - backend)
   - Profile picture upload with image validation
   - Bio and username editing
   - Account settings and preferences
+
+- **Organization System** (mausilva - frontend, taguinal - backend)
+  - Create and manage organizations (communities)
+  - Add and remove users from organizations
+  - Role-based actions within organizations
+
+### Friend System
+- **Friend Requests** (xjose - backend, ptchipoc - frontend)
+  - Send, accept, and decline friend requests
+  - Friend list with online status indicators
+  - View friend profiles
 
 ### Typing Game Experience
 - **Real-Time Typing Game** (ptchipoc - frontend, xjose - backend)
@@ -312,62 +328,62 @@ CommunityChannel ├── CommunityMessage (1:M)
   - Words Per Minute (WPM) calculation
   - Accuracy tracking
   - Real-time synchronization via WebSockets
-  
+
 - **Single-Player Practice Mode** (ptchipoc)
   - Typing challenges with various difficulty levels
   - Performance statistics
-  
+
 - **Multiplayer Match System** (ptchipoc - frontend, taguinal - backend)
   - 1v1 real-time matches
   - Automatic matchmaking
   - Match history and results tracking
-  
+
 - **3+ Player Support** (ptchipoc - frontend, taguinal - backend)
   - Multi-player tournament support
   - Fair synchronization across clients
   - Leaderboard within matches
 
+- **Remote Players** (ptchipoc - frontend, xjose - backend)
+  - Two players on separate computers playing in real-time
+  - Graceful handling of network latency and disconnections
+  - Reconnection logic with exponential backoff
+
 ### Community & Social Features
-- **Community Groups** (mausilva - frontend, taguinal - backend)
+- **Community Groups** (mausilva - frontend, sde-carv - frontend, taguinal - backend)
   - Create and manage communities
   - Community avatars and descriptions
   - Community directory with search
-  
-- **Community Channels** (mausilva - frontend, taguinal - backend)
+
+- **Community Channels** (mausilva - frontend, sde-carv - frontend, taguinal - backend)
   - Channels within communities for organized discussions
   - Channel membership management
   - Read receipt tracking
-  
-- **Real-Time Messaging** (mausilva - frontend, taguinal - backend)
+
+- **Real-Time Messaging** (mausilva - frontend, sde-carv - frontend, taguinal - backend)
   - Instant message delivery
   - Message history
   - Typing indicators
   - Message persistence in database
-  
-- **Advanced Chat Features** (mausilva - frontend, taguinal - backend)
+
+- **Advanced Chat Features** (mausilva - frontend, sde-carv - frontend, taguinal - backend)
   - User presence indicators (online/offline)
   - Read receipts for messages
   - Block users from messaging
   - Direct messaging between users
   - Game invitations from chat
-  
-- **Friend System** (xjose)
-  - Add/remove friends
-  - Friend list with online status
-  - Friend request management
 
 ### Events & Tournaments
 - **Event Management** (ptchipoc - frontend, xjose - backend)
   - Create events with custom rules
   - Event scheduling and time management
   - Event descriptions and rules
-  
+
 - **Tournament System** (xjose)
   - Bracket-style tournaments
   - Round-based progression
   - Automatic matchmaking for fairness
   - Tournament registration
-  
+
 - **Event Participation** (ptchipoc - frontend, xjose - backend)
   - Register for events
   - Track participation status
@@ -378,17 +394,16 @@ CommunityChannel ├── CommunityMessage (1:M)
   - Dynamic ranking based on wins/losses
   - Rating system (ELO-style)
   - Leaderboard with top players
-  
+
 - **User Statistics** (xjose - backend, ptchipoc - frontend)
   - Lifetime WPM and accuracy statistics
   - Total games played and time invested
   - Best performance tracking
   - Match history with detailed results
-  
-- **Match History** (xjose - backend, ptchipoc - frontend)
-  - Complete record of all competitive matches
-  - Performance comparison across time
-  - Opponent history tracking
+
+- **User Analytics Dashboard** (xjose - backend, ptchipoc - frontend)
+  - Personal activity insights
+  - Performance trends over time
 
 ### Internationalization & Accessibility
 - **Multi-Language Support** (mausilva - frontend)
@@ -397,13 +412,13 @@ CommunityChannel ├── CommunityMessage (1:M)
   - Portuguese (PT)
   - Language switcher in UI
   - Persistent language preference
-  
+
 - **Responsive Design** (ptchipoc - frontend)
   - Mobile-optimized interface
   - Tablet support
   - Desktop experience
   - Touch-friendly controls
-  
+
 - **Browser Compatibility** (ptchipoc - frontend, sde-carv - testing)
   - Chrome (latest)
   - Firefox (latest)
@@ -411,14 +426,14 @@ CommunityChannel ├── CommunityMessage (1:M)
   - Edge (latest)
 
 ### Notifications
-- **Real-Time Notifications** (taguinal - backend, mausilva - frontend)
+- **Real-Time Notifications** (taguinal - backend, mausilva - frontend, sde-carv - frontend)
   - Match invitations
   - Friend requests
   - Tournament registrations
   - Event reminders
   - Message notifications
-  
-- **Notification Management** (mausilva - frontend)
+
+- **Notification Management** (mausilva - frontend, sde-carv - frontend)
   - Mark as read
   - Delete notifications
   - Notification preferences
@@ -430,11 +445,11 @@ CommunityChannel ├── CommunityMessage (1:M)
   - Image validation (size, format)
   - Automatic resizing
   - CDN storage
-  
+
 - **Community Avatars** (mausilva - frontend, taguinal - backend)
   - Upload and manage community images
   - Image preview functionality
-  
+
 - **Progress Indicators** (ptchipoc - frontend)
   - Upload progress display
   - Download progress for typing challenges
@@ -453,7 +468,7 @@ CommunityChannel ├── CommunityMessage (1:M)
   10. Dropdown Menu
   11. Ranking Table
   12. Loading Spinner
-  
+
 - **Design Tokens**
   - Color palette (primary, secondary, success, error, warning)
   - Typography system (headings, body, captions)
@@ -466,15 +481,28 @@ CommunityChannel ├── CommunityMessage (1:M)
   - Filter communities by name/description
   - Search events by title or date range
   - Filter friends by status
-  
+
 - **Sorting Options** (ptchipoc - frontend)
   - Sort rankings by rating, wins, WPM
   - Sort match history by date, result, opponent
   - Sort leaderboards by various metrics
-  
+
 - **Pagination** (ptchipoc - frontend)
   - Implement pagination for large result sets
   - Configurable items per page
+
+### Progressive Web App
+- **PWA Support** (ptchipoc - frontend)
+  - Service worker for offline support
+  - Installable on desktop and mobile
+  - Push notifications support
+  - Fast loading with caching strategies
+
+### Server-Side Rendering
+- **SSR via Next.js** (ptchipoc - frontend)
+  - Improved initial page load performance
+  - Better SEO for public-facing pages
+  - Hydration for interactive components
 
 ### API Documentation
 - **Swagger/OpenAPI** (xjose)
@@ -488,124 +516,89 @@ CommunityChannel ├── CommunityMessage (1:M)
 
 ## Modules & Points Breakdown
 
-### Chosen Modules (Total: 16 Points)
+### Chosen Modules
 
-#### 1. **Web Module** (8 Points)
-- **Major: Use frameworks for frontend and backend** (2 pts)
-  - Next.js 14 with TypeScript for frontend
-  - NestJS with TypeScript for backend
-  - Implementation: Full-stack type-safe development
+#### IV.1 Web — 12 Points
 
-- **Major: Real-time features via WebSockets** (2 pts)
-  - Socket.io implementation for live typing game synchronization
-  - Real-time message delivery in chat
-  - Live presence indicators
-  - Implementation: WebSocket server in NestJS, client in Next.js
+| Module | Type | Points | Team |
+|--------|------|--------|------|
+| Use frameworks for frontend and backend (Next.js + NestJS) | Major | 2 | xjose, ptchipoc, mausilva, sde-carv |
+| Real-time features via WebSockets | Major | 2 | xjose, ptchipoc, taguinal |
+| User interaction (chat, profiles, friends) | Major | 2 | xjose, ptchipoc, mausilva, sde-carv, taguinal |
+| Use an ORM for the database (Prisma) | Minor | 1 | taguinal, xjose |
+| Real-time collaborative features | Minor | 1 | taguinal, mausilva, sde-carv |
+| Server-Side Rendering (SSR) | Minor | 1 | ptchipoc |
+| Progressive Web App (PWA) | Minor | 1 | ptchipoc |
+| Custom-made design system (12+ components) | Minor | 1 | ptchipoc, mausilva |
+| Advanced search with filters, sorting, pagination | Minor | 1 | ptchipoc, sde-carv |
 
-- **Major: User interaction (chat, profiles, friends)** (2 pts)
-  - Advanced real-time chat system with message persistence
-  - User profile pages with detailed statistics
-  - Friend system with request management
-  - Implementation: Community messaging, user endpoints, friendship API
+**Web Subtotal: 12 pts**
 
-- **Minor: Complete notification system** (1 pt)
-  - Real-time notifications for events, matches, friends requests
-  - Notification persistence in database
-  - User notification preferences
-  - Implementation: Bull queue for notification jobs
+#### IV.2 Accessibility and Internationalization — 2 Points
 
-- **Minor: File upload and management** (1 pt)
-  - Profile image upload with validation
-  - Community avatar management
-  - Progress indicators for uploads
-  - Implementation: Multer middleware, cloud storage integration
+| Module | Type | Points | Team |
+|--------|------|--------|------|
+| Multiple language support (EN, FR, PT) | Minor | 1 | mausilva |
+| Support for additional browsers (Firefox, Safari, Edge) | Minor | 1 | ptchipoc, sde-carv |
 
-**Team:** xjose, ptchipoc, mausilva, sde-carv
+**Accessibility Subtotal: 2 pts**
 
-#### 2. **Accessibility & Internationalization Module** (2 Points)
+#### IV.3 User Management — 7 Points
 
-- **Minor: Multiple language support** (1 pt)
-  - i18next implementation with 3 languages: English, French, Portuguese
-  - Language switcher in UI
-  - Persistent language preference
-  - Complete translation of all user-facing text
-  - Implementation: i18next with translation files
+| Module | Type | Points | Team |
+|--------|------|--------|------|
+| Standard user management & authentication | Major | 2 | xjose, mausilva |
+| Game statistics and match history | Minor | 1 | xjose, ptchipoc |
+| OAuth 2.0 remote authentication (Google, GitHub, 42) | Minor | 1 | xjose |
+| Organization system (communities) | Major | 2 | taguinal, mausilva, sde-carv |
+| User activity analytics and insights dashboard | Minor | 1 | xjose, ptchipoc |
 
-- **Minor: Multi-browser support** (1 pt)
-  - Full compatibility with Chrome, Firefox, Safari, Edge
-  - Responsive design across all browsers
-  - Browser-specific testing and fixes
-  - Implementation: Cross-browser testing suite
+**User Management Subtotal: 7 pts**
 
-**Team:** mausilva, ptchipoc (testing)
+#### IV.6 Gaming and User Experience — 6 Points
 
-#### 3. **User Management Module** (4 Points)
+| Module | Type | Points | Team |
+|--------|------|--------|------|
+| Complete web-based typing game | Major | 2 | ptchipoc, xjose |
+| Remote players (separate computers, real-time) | Major | 2 | ptchipoc, xjose |
+| Multiplayer game (3+ players simultaneously) | Major | 2 | ptchipoc, taguinal |
 
-- **Major: Standard user management & authentication** (2 pts)
-  - Email/password registration and login
-  - Secure password hashing (bcrypt with salt)
-  - Profile information management
-  - Avatar upload with defaults
-  - Online status tracking
-  - Implementation: User entity, auth service, JWT strategy
-
-- **Major: Advanced permissions system** (2 pts)
-  - Role-based access control (User, Admin, Moderator)
-  - Community-specific permissions (member, moderator, admin)
-  - Resource-level permissions (what users can edit/delete)
-  - Implementation: Role guards, permission decorators, policy enforcement
-
-**Team:** xjose, mausilva
-
-#### 4. **Gaming & User Experience Module** (2 Points)
-
-- **Major: Complete web-based typing game** (2 pts)
-  - Real-time 1v1 typing competition
-  - Live WPM and accuracy calculation
-  - Match result tracking
-  - Win/loss visibility
-  - Implementation: WebSocket on-demand connections, match state management
-
-**Team:** ptchipoc (frontend), xjose (backend)
+**Gaming Subtotal: 6 pts**
 
 ---
 
-### Bonus Modules (Not Counted, Demonstrates Excellence)
+### Point Summary
 
-1. **OAuth 2.0 Integration** (customization)
-   - Google, GitHub, and 42 School authentication
-   - Automatic account linking
-   - Implementation: Passport.js strategies
+| Category | Points |
+|----------|--------|
+| Web | 12 |
+| Accessibility & Internationalization | 2 |
+| User Management | 7 |
+| Gaming & User Experience | 6 |
+| **Total Implemented** | **27** |
+| **Mandatory minimum required** | **14** |
+| **Bonus (capped at 5 per subject rules)** | **5** |
+| **Final Score** | **19** |
 
-2. **2FA (Two-Factor Authentication)** (enhancement)
-   - TOTP-based 2FA
-   - Recovery codes
-   - Implementation: Speakeasy library
+The project implements 27 points worth of modules, which exceeds the mandatory 14-point requirement. The subject allows a maximum of 5 bonus points beyond the mandatory score (Chapter VII), yielding a final score of **14 mandatory + 5 bonus = 19 points**.
 
-3. **3+ Player Multiplayer** (game enhancement)
-   - Support for 3+ concurrent players in matches
-   - Fair synchronization
-   - Implementation: Room-based multiplayer logic
+---
 
-4. **Tournament System** (game feature)
-   - Bracket management
-   - Round progression
-   - Automatic matchmaking
-   - Implementation: Tournament service with scheduling
+### Bonus Modules (Implemented Beyond Mandatory Requirement)
 
-5. **Advanced Chat Features** (social enhancement)
-   - Typing indicators
-   - Read receipts
-   - Message history
-   - User blocking
-   - Implementation: WebSocket events and persistence
+The following features were implemented additionally and contribute to the bonus score:
+
+1. **Advanced Chat Features** — block users, game invitations from chat, typing indicators, read receipts, chat history persistence (Gaming & UX minor)
+2. **Tournament System** — bracket management, round progression, automatic matchmaking (Gaming & UX minor)
+3. **OAuth 2.0 / 2FA** — Google, GitHub, 42 authentication; TOTP-based two-factor authentication (User Management enhancements)
+4. **Friend System with Profiles** — friend requests, friend list, online status, profile viewing
 
 ---
 
 ## Individual Contributions
 
 ### sde-carv (Project Manager)
-- **Responsibilities:** Task distribution, timeline management, team coordination, monorepo setup, QA testing
+- **Responsibilities:** Task distribution, timeline management, team coordination, monorepo setup, QA testing, frontend contributions
 - **Contributions:**
   - Monorepo architecture and Docker Compose configuration
   - Nginx SSL certificate generation and reverse proxy setup
@@ -613,6 +606,8 @@ CommunityChannel ├── CommunityMessage (1:M)
   - Database migration management and verification
   - Created and maintained Makefile for easy project execution
   - Coordinated weekly team meetings and tracked progress
+  - Community frontend UI improvements and enhancements
+  - Notification system frontend integration and development
   - Verified all features work correctly before deployment
 
 ### ptchipoc (Frontend Developer)
@@ -624,7 +619,10 @@ CommunityChannel ├── CommunityMessage (1:M)
   - Community channels interface with messaging
   - Ranking and leaderboard visualization
   - Events management frontend
+  - Friends system frontend (friend requests, friend list, profiles)
   - Multi-language support implementation (i18next)
+  - PWA configuration (service worker, offline support, installability)
+  - SSR setup and optimization via Next.js
   - Cross-browser testing and compatibility fixes
   - Responsive design for mobile, tablet, and desktop
 
@@ -639,16 +637,18 @@ CommunityChannel ├── CommunityMessage (1:M)
   - WebSocket gateway for chat and real-time features
   - Database migration management
   - Bull queue setup for background jobs
+  - Multiplayer (3+) game backend synchronization
 
 ### mausilva (Product Owner)
 - **Responsibilities:** Product vision, feature prioritization, user interaction design
 - **Contributions:**
   - Authentication integration with frontend API
   - User registration and login flow development
-  - Community feature UI and interaction design
+  - Community feature UI and interaction design (initial implementation)
   - Profile management and avatar upload
   - Chat interface and user experience refinement
   - Notification system frontend integration
+  - Organization system frontend
   - Internationalization translations (EN, FR, PT)
   - Product feature prioritization and backlog management
 
@@ -656,13 +656,15 @@ CommunityChannel ├── CommunityMessage (1:M)
 - **Responsibilities:** Technical decisions, system design, critical implementations
 - **Contributions:**
   - Overall system architecture design
-  - Authentication system (JWT + OAuth 2.0)
+  - Authentication system (JWT + OAuth 2.0 + 2FA)
   - User management and RBAC implementation
   - Ranking system with ELO-style rating
   - User statistics aggregate service
+  - Friend system backend (requests, acceptance, status)
   - API documentation with Swagger
   - Backend security measures (password hashing, HTTPS, rate limiting)
   - WebSocket architecture for real-time features
+  - Remote player support (latency handling, reconnection logic)
   - Critical code reviews for all modules
   - TypeScript configuration and linting rules
 
@@ -679,6 +681,8 @@ CommunityChannel ├── CommunityMessage (1:M)
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/)
 - [OAuth 2.0 Specification](https://tools.ietf.org/html/rfc6749)
 - [FT 42 OAuth Documentation](https://docs.intra.42.fr/)
+- [Next.js SSR Documentation](https://nextjs.org/docs/pages/building-your-application/rendering/server-side-rendering)
+- [PWA with Next.js](https://nextjs.org/docs/app/building-your-application/optimizing/progressive-web-apps)
 
 ### Tools & Libraries
 - [Prisma Client](https://www.prisma.io/client/)
@@ -738,6 +742,7 @@ CommunityChannel ├── CommunityMessage (1:M)
 - **UI component implementations** (design system components)
 - **Real-time synchronization logic** (WebSocket message handling)
 - **Community module backend** (message persistence, channel management)
+- **Friend system** (request handling, status tracking, profile logic)
 
 ### AI as a Helper
 
@@ -799,6 +804,7 @@ The project was tested for:
 - ✅ WebSocket connection stability
 - ✅ Cross-browser compatibility
 - ✅ Mobile responsiveness
+- ✅ Friend request and management flows
 
 ---
 
@@ -820,5 +826,3 @@ For questions or issues regarding this project, please contact the development t
 **Last Updated:** May 2026
 
 **Project Status:** ✅ Complete and Functional
-
----
