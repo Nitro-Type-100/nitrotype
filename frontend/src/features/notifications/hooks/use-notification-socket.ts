@@ -26,11 +26,9 @@ export function useNotificationSocket() {
       });
 
       socket.on("connect", () => {
-        console.log("[NotificationSocket] Connected");
       });
 
       socket.on("disconnect", () => {
-        console.log("[NotificationSocket] Disconnected");
       });
 
       socket.on("notification", (notification: Notification) => {

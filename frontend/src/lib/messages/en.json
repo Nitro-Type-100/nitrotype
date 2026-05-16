@@ -93,7 +93,10 @@
       "or_register_with": "or register with",
       "message": "After registering, we'll send an OTP code to validate your identity.",
       "account_created": "Account created. Check your email to activate the account.",
-      "connection_failed": "Connection failed. Please try again."
+      "connection_failed": "Connection failed. Please try again.",
+      "privacy_agreement": "I agree to the",
+      "privacy_policy": "Privacy Policy",
+      "privacy_required": "You must agree to the Privacy Policy to continue."
     },
     "invalid_credentials": "Invalid credentials.",
     "login_failed": "Failed to sign in. Try again.",

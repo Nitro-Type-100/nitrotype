@@ -6,7 +6,6 @@ export const useRegister = () => {
         mutationFn: registerAction,
         onSuccess: (data) => {
             // Handle successful registration, e.g., show a success message or redirect
-            console.log("Registration successful:", data);
         }
     });
 

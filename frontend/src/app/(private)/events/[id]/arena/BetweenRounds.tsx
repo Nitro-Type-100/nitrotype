@@ -2,21 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslation } from "@/lib/i18n";
+import { labelsByLocale } from "../../components/details/constants";
 
 interface BetweenRoundsProps {
   delaySeconds: number;
   nextRoundNumber: number;
-  labels: {
-    getReady: string;
-    autoStart: string;
-  };
 }
 
 export function BetweenRounds({
   delaySeconds,
   nextRoundNumber,
-  labels,
 }: BetweenRoundsProps) {
+  const { locale } = useTranslation();
+  const labels = labelsByLocale[locale as keyof typeof labelsByLocale];
   const [timeLeft, setTimeLeft] = useState(delaySeconds);
 
   useEffect(() => {
@@ -49,7 +48,7 @@ export function BetweenRounds({
 
         <div className="space-y-2">
           <h2 className="text-2xl font-bold uppercase tracking-tight">
-            Próxima Ronda: #{nextRoundNumber}
+            {labels.nextRound}: #{nextRoundNumber}
           </h2>
           <div className="w-full h-1 bg-muted rounded-full overflow-hidden">
             <motion.div

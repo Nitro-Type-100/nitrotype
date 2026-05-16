@@ -23,10 +23,15 @@ import {
 } from "./components";
 import { usePathname } from "next/navigation";
 import { Header } from "@/components/header";
+import { toast } from "sonner";
+import { useTranslation } from "@/lib/i18n";
+import { typingArenaLabels } from "./constants";
 
 function ArenaContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { locale } = useTranslation();
+  const labels = typingArenaLabels[locale as keyof typeof typingArenaLabels];
   const sectionId = searchParams.get("sectionId");
   const pathname = usePathname();
 
@@ -263,13 +268,11 @@ function ArenaContent() {
         incorrectTypedChars: errors,
       };
 
-      console.log("📤 Enviando payload:", payload);
 
       const result = await fetchSubmitSession(payload);
       router.push(`/typing/results/${result.id}`);
     } catch (err) {
-      toast.error("Erro ao submeter sessão");
-      console.error("Erro ao submeter:", err);
+      toast.error(labels.errorSubmitting);
       setSubmitFailed(true); // ← MARCA que houve erro
       setHasSubmitted(false); // ← Se der erro, permite tentar de novo
       setIsSubmitting(false);
@@ -300,7 +303,7 @@ function ArenaContent() {
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
         <div className="h-12 w-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
         <p className="font-mono text-xs uppercase tracking-widest text-primary animate-pulse">
-          Initializing Arena...
+          {labels.initializingArena}
         </p>
       </div>
     );
@@ -311,7 +314,6 @@ function ArenaContent() {
   }
 
   const currentText = section.textContent.text;
-  console.log("Texto do desafio:", currentText);
 
   return (
     <div className="max-w-6xl mx-auto flex flex-col items-center pt-10">
@@ -326,13 +328,13 @@ function ArenaContent() {
       {/* Stats Sidebar */}
       <div className="fixed left-4 lg:left-12 xl:left-24 top-1/2 -translate-y-1/2 hidden xl:flex flex-col gap-8 text-[10px] font-mono text-muted-foreground/40 font-bold uppercase tracking-widest bg-card/20 glass p-8 rounded-2xl border border-border/10">
         <div>
-          <p className="mb-1">WPM</p>
+          <p className="mb-1">{labels.wpm}</p>
           <p className="text-4xl text-primary drop-shadow-[0_0_10px_rgba(var(--primary),0.3)]">
             {wpm}
           </p>
         </div>
         <div>
-          <p className="mb-1">ERROS</p>
+          <p className="mb-1">{labels.errors}</p>
           <p
             className={`text-4xl ${errors > 0 ? "text-destructive" : "text-foreground/40"}`}
           >
@@ -340,13 +342,13 @@ function ArenaContent() {
           </p>
         </div>
         <div>
-          <p className="mb-1">RESTANTES</p>
+          <p className="mb-1">{labels.remaining}</p>
           <p className="text-4xl text-foreground/80">
             {currentText.length - input.length}
           </p>
         </div>
         <div>
-          <p className="mb-1">ERROS SEGUIDOS</p>
+          <p className="mb-1">{labels.consecutiveErrors}</p>
           <p
             className={`text-4xl ${consecutiveErrors > 0 ? "text-amber-500" : "text-foreground/40"
               } ${isKeyboardLocked ? "text-destructive animate-pulse" : ""}`}

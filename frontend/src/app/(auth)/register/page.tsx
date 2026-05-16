@@ -41,10 +41,13 @@ export default function RegisterPage() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<RegisterInput>({
     resolver: zodResolver(registerInputSchema),
   });
+
+  const privacyAgreed = watch("privacyAgreed");
 
   const onSubmit = async (data: RegisterInput) => {
     setApiError(null);
@@ -186,6 +189,32 @@ export default function RegisterPage() {
                   {errors.password && (
                     <p className="text-red-500 text-xs">
                       {errors.password.message}
+                    </p>
+                  )}
+                </div>
+
+                {/* Privacy Agreement Checkbox */}
+                <div className="space-y-2">
+                  <label className="flex items-center gap-3 cursor-pointer group">
+                    <input
+                      type="checkbox"
+                      {...register("privacyAgreed")}
+                      className="w-5 h-5 rounded border border-border bg-card/40 cursor-pointer accent-primary"
+                    />
+                    <span className="text-xs font-mono text-muted-foreground group-hover:text-foreground transition-colors">
+                      {t("auth.register2.privacy_agreement")}{" "}
+                      <Link
+                        href="/privacy-policy"
+                        target="_blank"
+                        className="text-primary font-bold hover:underline"
+                      >
+                        {t("auth.register2.privacy_policy")}
+                      </Link>
+                    </span>
+                  </label>
+                  {errors.privacyAgreed && (
+                    <p className="text-red-500 text-xs">
+                      {errors.privacyAgreed.message}
                     </p>
                   )}
                 </div>

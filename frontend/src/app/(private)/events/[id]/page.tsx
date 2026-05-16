@@ -36,8 +36,6 @@ import { RoundFinishResults } from "./result/RoundFinishResults";
 import { BetweenRounds } from "./arena/BetweenRounds";
 import EventFinishResults from "./result/EventFinishResults";
 import { useSubmitRoundResults } from "@/features/events/hooks/use-submit-round-results";
-import { set } from "date-fns";
-import { time } from "console";
 
 function handleApiError(error: unknown) {
   if (error instanceof ApiClientError) {
@@ -131,7 +129,6 @@ export default function EventDetailPage() {
       const timeToSend =
         (eventSocket.roundStarted?.timeLimit ?? timeLimitRef.current) -
         timeLeft;
-      console.log("Current round: ", roundNumberRef.current);
       try {
         const data = {
           eventId: event.id,
@@ -146,7 +143,6 @@ export default function EventDetailPage() {
         };
         toast.success("Round finalizado! Aguardando resultados...");
 
-        console.log("Submitting round results with data:", data);
         await submitRoundRef.current.mutateAsync(
           {
             eventId: event.id,
@@ -161,7 +157,7 @@ export default function EventDetailPage() {
           },
         );
       } catch (error) {
-        console.error("Error submitting round results 2:", error);
+        toast.error("Erro ao enviar resultados!");
         handleApiError(error);
       }
     },
@@ -257,7 +253,6 @@ export default function EventDetailPage() {
 
   const participants = event.participants ?? [];
   const participant = participants.find((p) => p.userId === user?.id);
-  // console.log("Participant!!!!!:", participant);
   const isParticipant = participant?.status !== ParticipantStatus.INVITED;
   const isCreator = event.creatorId === user?.id;
 
@@ -348,7 +343,6 @@ export default function EventDetailPage() {
       <BetweenRounds
         delaySeconds={eventSocket.roundBetween.delaySeconds}
         nextRoundNumber={eventSocket.roundBetween.nextRoundNumber}
-        labels={labels}
       />
     );
   }

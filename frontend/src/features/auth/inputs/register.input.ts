@@ -10,6 +10,9 @@ export const registerInputSchema = z.object({
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
       "A senha deve conter letras maiúsculas, minúsculas, números e caracteres especiais"
     ),
+  privacyAgreed: z.boolean().refine((val) => val === true, {
+    message: "Você deve concordar com a Política de Privacidade",
+  }),
 });
 
 export type RegisterInput = z.infer<typeof registerInputSchema>;

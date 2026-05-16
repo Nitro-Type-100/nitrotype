@@ -6,6 +6,8 @@ import { TypingText } from "./TypingText";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SendProgressInput } from "@/features/events/hooks/use-event-socket";
+import { useTranslation } from "@/lib/i18n";
+import { typingArenaLabels } from "@/app/(private)/typing/arena/constants";
 
 interface ArenaContentProps {
   eventId: string;
@@ -29,6 +31,8 @@ export function TypingArenaContent({
   hasSubmitted,
 }: ArenaContentProps) {
   const router = useRouter();
+  const { locale } = useTranslation();
+  const labels = typingArenaLabels[locale as keyof typeof typingArenaLabels];
 
   const [error] = useState<string | null>(null);
   const [input, setInput] = useState("");
@@ -193,13 +197,13 @@ export function TypingArenaContent({
     <div className="max-w-6xl mx-auto flex flex-col items-center pt-10">
       <div className="fixed left-4 lg:left-12 xl:left-24 top-1/2 -translate-y-1/2 hidden xl:flex flex-col gap-8 text-[10px] font-mono text-muted-foreground/40 font-bold uppercase tracking-widest bg-card/20 glass p-8 rounded-2xl border border-border/10">
         <div>
-          <p className="mb-1">WPM</p>
+          <p className="mb-1">{labels.wpm}</p>
           <p className="text-4xl text-primary drop-shadow-[0_0_10px_rgba(var(--primary),0.3)]">
             {wpm}
           </p>
         </div>
         <div>
-          <p className="mb-1">ERROS</p>
+          <p className="mb-1">{labels.errors}</p>
           <p
             className={`text-4xl ${errors > 0 ? "text-destructive" : "text-foreground/40"}`}
           >
@@ -207,13 +211,13 @@ export function TypingArenaContent({
           </p>
         </div>
         <div>
-          <p className="mb-1">RESTANTES</p>
+          <p className="mb-1">{labels.remaining}</p>
           <p className="text-4xl text-foreground/80">
             {currentText.length - input.length}
           </p>
         </div>
         <div>
-          <p className="mb-1">ERROS SEGUIDOS</p>
+          <p className="mb-1">{labels.consecutiveErrors}</p>
           <p
             className={`text-4xl ${
               consecutiveErrors > 0 ? "text-amber-500" : "text-foreground/40"

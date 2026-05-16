@@ -36,7 +36,7 @@ function VerifyOtpPageContent() {
   
   const [email, setEmail] = useState(emailParam);
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
-  const [timer, setTimer] = useState(60);
+  const [timer, setTimer] = useState(300);
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPasswords, setShowPasswords] = useState(false);
@@ -244,6 +244,11 @@ function VerifyOtpPageContent() {
     }
   };
 
+  const getTimerDisplay = () => {
+    const minutes = Math.floor(timer / 60);
+    const seconds = timer % 60;
+    return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+  }
   const handleResend = async () => {
     if (!email) {
       setError(t("auth.verify_otp.error_missing_email"));
@@ -449,7 +454,7 @@ function VerifyOtpPageContent() {
               <div className="text-center space-y-2">
                 {timer > 0 ? (
                   <p className="text-[10px] font-mono text-muted-foreground">
-                    {t("auth.verify_otp.resend_in")} <span className="text-primary">{timer}s</span>
+                    {t("auth.verify_otp.resend_in")} <span className="text-primary">{getTimerDisplay()}</span>
                   </p>
                 ) : (
                   <button

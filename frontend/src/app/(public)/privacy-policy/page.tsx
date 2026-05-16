@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
 
           {/* Header */}
           <div className="mb-12">
-            <h1 className="text-4xl font-bold font-mono mb-4 text-gradient">
+            <h1 className="text-4xl font-bold font-mono mb-4 ">
               {t("privacy_policy.title")}
             </h1>
             <p className="text-sm text-muted-foreground font-mono">

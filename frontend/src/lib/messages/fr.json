@@ -93,7 +93,10 @@
       "or_register_with": "ou s'inscrire avec",
       "message": "Après l'inscription, nous enverrons un code OTP pour valider votre identité.",
       "account_created": "Compte créé. Vérifiez votre e-mail pour activer le compte.",
-      "connection_failed": "Échec de la connexion. Veuillez réessayer."
+      "connection_failed": "Échec de la connexion. Veuillez réessayer.",
+      "privacy_agreement": "J'accepte la",
+      "privacy_policy": "Politique de confidentialité",
+      "privacy_required": "Vous devez accepter la Politique de confidentialité pour continuer."
     },
     "invalid_credentials": "Identifiants invalides.",
     "login_failed": "Échec de connexion. Réessayez.",

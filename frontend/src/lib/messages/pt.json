@@ -92,7 +92,10 @@
       "or_register_with": "ou registar com",
       "message": "Após o registo, enviaremos um código OTP para validar a tua identidade.",
       "account_created": "Conta criada. Verifica o teu email para activar a conta.",
-      "connection_failed": "Falha na conexão. Tenta novamente."
+      "connection_failed": "Falha na conexão. Tenta novamente.",
+      "privacy_agreement": "Concordo com a",
+      "privacy_policy": "Política de Privacidade",
+      "privacy_required": "Deve concordar com a Política de Privacidade para continuar."
     },
     "invalid_credentials": "Credenciais inválidas.",
     "login_failed": "Falha ao iniciar sessão. Tenta novamente.",

@@ -1,6 +1,8 @@
 import { ParticipantProgressPayload } from "@/features/events/hooks/use-event-socket";
 import { TypingEvent } from "@/features/events/types";
 import { motion } from "framer-motion";
+import { useTranslation } from "@/lib/i18n";
+import { labelsByLocale } from "../../components/details/constants";
 
 interface ArenaHeaderProps {
   userId: string;
@@ -13,6 +15,8 @@ export function ParticipantsProgress({
   event,
   participantsProgress,
 }: ArenaHeaderProps) {
+  const { locale } = useTranslation();
+  const labels = labelsByLocale[locale as keyof typeof labelsByLocale];
   const myProgress = participantsProgress[userId]?.progress ?? 0;
 
   const otherParticipants = event.participants.filter(
@@ -45,7 +49,7 @@ export function ParticipantsProgress({
       {/* O teu próprio progresso */}
       <div className="space-y-1">
         <div className="flex justify-between text-[10px] items-center font-mono uppercase text-primary font-bold">
-          <span>TU (VOCÊ)</span>
+          <span>{labels.you}</span>
           <span>{Math.round(myProgress)}%</span>
         </div>
         <div className="w-full h-2 bg-primary/10 rounded-full overflow-hidden">
