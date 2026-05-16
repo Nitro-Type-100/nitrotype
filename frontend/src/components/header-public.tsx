@@ -63,6 +63,9 @@ export function HeaderPublic() {
           <Link href="/" className="group flex items-center gap-3">
             <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-primary/50 bg-primary/10 font-mono text-sm text-primary transition-all duration-400 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-primary/25">
               <span className="glitch">{"⚡"}</span>
+              {/* <span className="glitch">
+                <Image src="../../public/nt/icone.png" alt="Icone" width={24} height={24} />
+              </span> */}
             </div>
             <span className="font-mono text-sm tracking-tight">
               <span className="bg-linear-to-l from-primary/50 to-accent bg-clip-text text-transparent font-semibold">
@@ -84,8 +87,8 @@ export function HeaderPublic() {
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground hover:bg-secondary/50",
                     hoveredIndex === index &&
-                      !isActive(item.href) &&
-                      "text-foreground",
+                    !isActive(item.href) &&
+                    "text-foreground",
                   )}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
@@ -106,7 +109,7 @@ export function HeaderPublic() {
                     className={cn(
                       "transition-transform duration-200",
                       (hoveredIndex === index || isActive(item.href)) &&
-                        "translate-x-2",
+                      "translate-x-2",
                     )}
                   >
                     {item.label}
@@ -180,7 +183,7 @@ export function HeaderPublic() {
                     Ghost
                   </span>
                   <div className="h-7 w-7 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center overflow-hidden">
-                    
+
                     <User className="h-4 w-4 text-primary" />
                   </div>
                   <ChevronDown
