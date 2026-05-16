@@ -10,13 +10,16 @@ import { SearchFriend } from "./components/SearchFriend";
 import { Header } from "@/components/header";
 import { useUserGetAll } from "@/features/users/hooks/user-get-all.hook";
 import { Footer } from "@/components/footer";
+import { FRIENDS_LABEL } from "./components/constants";
 
 type TabType = "requests" | "friends";
 
 export default function FriendsPage() {
-	const { t } = useTranslation();
+	const { locale } = useTranslation();
 	const [activeTab, setActiveTab] = useState<TabType>("requests");
 	const { data: usersData, isLoading: usersLoading } = useUserGetAll();
+	const labels = FRIENDS_LABEL[locale as keyof typeof FRIENDS_LABEL] || FRIENDS_LABEL.pt;
+	
 
 	// Extrair o array de usuários corretamente
 	const users: ApiUser[] = Array.isArray(usersData?.data) ? usersData?.data : [];
@@ -27,10 +30,10 @@ export default function FriendsPage() {
 				{/* Header */}
 				<div className="mb-8">
 					<h1 className="font-mono text-2xl sm:text-3xl font-bold tracking-widest mb-2">
-						{t("nav.friends")}
+						{labels.friends}
 					</h1>
 					<p className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
-						Gerencie seus amigos e pedidos de amizade
+						{labels.subtitle}
 					</p>
 				</div>
 
@@ -50,7 +53,7 @@ export default function FriendsPage() {
 								: "border-b-transparent text-muted-foreground hover:text-foreground"
 						)}
 					>
-						Pedidos
+						{labels.requests}
 					</button>
 					<button
 						onClick={() => setActiveTab("friends")}
@@ -61,7 +64,7 @@ export default function FriendsPage() {
 								: "border-b-transparent text-muted-foreground hover:text-foreground"
 						)}
 					>
-						Amigos
+						{labels.friends}
 					</button>
 				</div>
 

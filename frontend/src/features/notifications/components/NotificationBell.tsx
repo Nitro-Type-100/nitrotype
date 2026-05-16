@@ -12,12 +12,16 @@ import {
   useReadAllNotifications,
 } from "../hooks/use-notifications";
 import { useNotificationSocket } from "../hooks/use-notification-socket";
+import { NOTIFICATION_LABELS } from "./constants";
+import { useTranslation } from "@/lib/i18n";
 
 export function NotificationBell() {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const { data: results, isLoading } = useNotifications();
   const readAllMutation = useReadAllNotifications();
+  const { locale } = useTranslation();
+  const labels = NOTIFICATION_LABELS[locale as keyof typeof NOTIFICATION_LABELS] || NOTIFICATION_LABELS["en"];
 
   const notificationData = results?.data;
   // Activate socket listener
@@ -69,11 +73,11 @@ export function NotificationBell() {
           <div className="p-4 border-b border-border flex items-center justify-between bg-card/20">
             <div className="flex items-center gap-2">
               <h3 className="text-xs font-mono font-bold uppercase tracking-widest leading-none">
-                Notificações
+                {labels.notification}
               </h3>
               {unreadCount > 0 && (
                 <span className="px-1.5 py-0.5 rounded-full bg-primary/10 text-primary text-[8px] font-bold border border-primary/20">
-                  {unreadCount} Novas
+                  {unreadCount} {labels.new}
                 </span>
               )}
             </div>
@@ -85,7 +89,7 @@ export function NotificationBell() {
                 disabled={readAllMutation.isPending}
               >
                 <CheckCheck className="h-3 w-3" />
-                Marcar todas
+                {labels.mark_all}
               </button>
             )}
           </div>
@@ -95,7 +99,7 @@ export function NotificationBell() {
               <div className="p-8 text-center space-y-3">
                 <div className="h-4 w-4 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
                 <p className="text-[10px] font-mono text-muted-foreground animate-pulse uppercase tracking-tighter">
-                  A sincronizar...
+                  {labels.syncing}
                 </p>
               </div>
             ) : notifications.length > 0 ? (
@@ -114,7 +118,7 @@ export function NotificationBell() {
                   <Inbox className="h-6 w-6 text-muted-foreground" />
                 </div>
                 <p className="text-xs font-mono uppercase tracking-widest italic">
-                  Vazio. Nada a reportar.
+                  {labels.empty}
                 </p>
               </div>
             )}
@@ -129,7 +133,7 @@ export function NotificationBell() {
                 asChild
               >
                 <Link href="/notifications" onClick={() => setIsOpen(false)}>
-                  Ver histórico completo
+                  {labels.see_history}
                 </Link>
               </Button>
             </div>

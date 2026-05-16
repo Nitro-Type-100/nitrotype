@@ -19,6 +19,8 @@ import { ptBR } from "date-fns/locale";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useReadNotification } from "../hooks/use-notifications";
+import { useTranslation } from "@/lib/i18n";
+import { NOTIFICATION_LABELS } from "./constants";
 
 interface NotificationItemProps {
   notification: Notification;
@@ -30,6 +32,9 @@ export function NotificationItem({
   onClose,
 }: NotificationItemProps) {
   const readMutation = useReadNotification();
+
+  const { locale } = useTranslation();
+  const labels = NOTIFICATION_LABELS[locale as keyof typeof NOTIFICATION_LABELS] || NOTIFICATION_LABELS["en"];
 
   const router = useRouter();
 
@@ -74,6 +79,7 @@ export function NotificationItem({
 
   const isInvite = notification.metadata?.action === "EVENT_INVITE";
   const eventId = notification.metadata?.eventId;
+  const friendRequest = notification.metadata?.action === "FRIEND_REQUEST";
 
   return (
     <div
@@ -119,7 +125,20 @@ export function NotificationItem({
                   handleRead();
                 }}
               >
-                Ver Evento
+                {labels.see_event}
+                <ChevronRight className="h-3 w-3 transition-transform group-hover/btn:translate-x-0.5" />
+              </Link>
+            )}
+            {friendRequest && (
+              <Link
+                href={`/friends/${notification.metadata?.senderId}`}
+                className="flex items-center gap-1 text-[10px] font-bold text-primary hover:underline group/btn"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleRead();
+                }}
+              >
+                {labels.see_user}
                 <ChevronRight className="h-3 w-3 transition-transform group-hover/btn:translate-x-0.5" />
               </Link>
             )}
