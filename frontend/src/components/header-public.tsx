@@ -9,6 +9,7 @@ import { ThemeChanger } from "./theme-changer";
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
 import { useTranslation } from "@/lib/i18n";
+import Image from "next/image";
 // import { NotificationBell } from "@/features/notifications/components/NotificationBell";
 import { useUser } from "@/hooks/use-user";
 import { userGetMeHook } from "@/features/users/hooks/user-get-me.hook";
@@ -62,10 +63,20 @@ export function HeaderPublic() {
         <nav className="flex items-center justify-between">
           <Link href="/" className="group flex items-center gap-3">
             <div className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-primary/50 bg-primary/10 font-mono text-sm text-primary transition-all duration-400 group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground group-hover:scale-105 group-hover:shadow-lg group-hover:shadow-primary/25">
-              <span className="glitch">{"⚡"}</span>
-              {/* <span className="glitch">
-                <Image src="../../public/nt/icone.png" alt="Icone" width={24} height={24} />
-              </span> */}
+              {/* <span className="glitch">{"⚡"}</span> */}
+              <span className="glitch">
+                <Image
+                  src="/nt/icone.png"
+                  alt="Icone"
+                  width={20}
+                  height={15}
+                  priority
+                  style={{
+                    width: "20x",
+                    height: "15px",
+                  }}
+                />
+              </span>
             </div>
             <span className="font-mono text-sm tracking-tight">
               <span className="bg-linear-to-l from-primary/50 to-accent bg-clip-text text-transparent font-semibold">

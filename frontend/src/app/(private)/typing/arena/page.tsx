@@ -268,6 +268,7 @@ function ArenaContent() {
       const result = await fetchSubmitSession(payload);
       router.push(`/typing/results/${result.id}`);
     } catch (err) {
+      toast.error("Erro ao submeter sessão");
       console.error("Erro ao submeter:", err);
       setSubmitFailed(true); // ← MARCA que houve erro
       setHasSubmitted(false); // ← Se der erro, permite tentar de novo

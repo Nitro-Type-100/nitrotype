@@ -16,14 +16,6 @@ export async function fetchSection(id: string) {
   return response.data;
 }
 
-export async function fetchCreateSection(input: CreateSectionInput) {
-  const response = await createSection(input);
-  if (!response.success) {
-    console.log(response);
-    throw new Error("Failed to create section");
-  }
-  return response.data;
-}
 
 export async function fetchSubmitSession(input: SubmitSessionInput) {
   const response = await submitSession(input);
