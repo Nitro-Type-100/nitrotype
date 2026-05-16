@@ -92,7 +92,7 @@ import { AddMemberPublicChannelUseCase } from "./app/use-cases/add-member-public
     BanMemberUseCase,
     UpdateMemberRoleUseCase,
 
-    // Use Cases - Messages
+    // Use Cases - Messages Community 
     SendMessageUseCase,
     GetChannelMessagesUseCase,
     EditMessageUseCase,
@@ -102,7 +102,7 @@ import { AddMemberPublicChannelUseCase } from "./app/use-cases/add-member-public
     AddReactionUseCase,
     RemoveReactionUseCase,
 
-    // Use Cases - DMs
+    // Use Cases - DMs Community 
     SendDMUseCase,
     GetDMConversationsUseCase,
     GetDMMessagesUseCase,
